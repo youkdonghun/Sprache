@@ -255,7 +255,8 @@ class HomeScreen extends ConsumerWidget {
     final recommendedRoute =
         state.preferences.preferredMode == StudyMode.pronunciation
         ? '/pronunciation'
-        : '/study?mode=${state.preferences.preferredMode.name}';
+        : '/study?mode=${state.preferences.preferredMode.name}'
+              '${hasCompletedCourseSession ? '' : '&limit=3'}';
 
     void runHomeQuickAction(HomeQuickAction action) {
       switch (action) {
