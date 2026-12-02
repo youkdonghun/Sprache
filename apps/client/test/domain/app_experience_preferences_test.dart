@@ -2,7 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:sprache/src/domain/app_experience_preferences.dart';
 
 void main() {
-  test('legacy-compatible defaults remain stable', () {
+  test('new learner defaults keep feedback audible', () {
     const preferences = AppExperiencePreferences();
 
     expect(preferences.colorMode, AppColorMode.system);
@@ -57,7 +57,7 @@ void main() {
     expect(preferences.accentPaletteBySubject, isEmpty);
     expect(preferences.reduceMotion, isFalse);
     expect(preferences.hapticsEnabled, isFalse);
-    expect(preferences.soundEffectsEnabled, isFalse);
+    expect(preferences.soundEffectsEnabled, isTrue);
     expect(preferences.effectiveReduceMotion, isFalse);
   });
 
@@ -341,6 +341,7 @@ void main() {
     expect(legacy.textScale, AppTextScale.large);
     expect(legacy.motionLevel, AppMotionLevel.off);
     expect(legacy.effectiveReduceMotion, isTrue);
+    expect(legacy.soundEffectsEnabled, isFalse);
 
     expect(malformed.colorMode, AppColorMode.system);
     expect(malformed.accentPalette, AppAccentPalette.sprache);

@@ -454,7 +454,7 @@ class AppExperiencePreferences {
     this.accentPaletteBySubject = const {},
     this.reduceMotion = false,
     this.hapticsEnabled = false,
-    this.soundEffectsEnabled = false,
+    this.soundEffectsEnabled = true,
     this.updatedAt,
   });
 

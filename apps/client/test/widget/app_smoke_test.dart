@@ -7,6 +7,7 @@ import 'package:sprache/src/app.dart';
 import 'package:sprache/src/data/sample_content.dart';
 import 'package:sprache/src/data/study_store.dart';
 import 'package:sprache/src/domain/active_study_session.dart';
+import 'package:sprache/src/domain/app_experience_preferences.dart';
 import 'package:sprache/src/domain/language.dart';
 import 'package:sprache/src/domain/learning_item.dart';
 import 'package:sprache/src/domain/study_preferences.dart';
@@ -136,7 +137,10 @@ void main() {
           overrides: [
             studyStoreProvider.overrideWithValue(
               MemoryStudyStore(
-                preferences: const StudyPreferences(onboardingCompleted: true),
+                preferences: const StudyPreferences(
+                  onboardingCompleted: true,
+                  experience: AppExperiencePreferences(reduceMotion: true),
+                ),
               ),
             ),
           ],
@@ -437,6 +441,7 @@ void main() {
                 preferences: const StudyPreferences(
                   onboardingCompleted: true,
                   activeSubjectId: 'language:ja',
+                  experience: AppExperiencePreferences(reduceMotion: true),
                 ),
               ),
             ),
@@ -646,6 +651,39 @@ void main() {
           matching: find.text('+10 XP'),
         ),
         findsOneWidget,
+      );
+      await tester.tap(find.byKey(const Key('next-question-from-feedback')));
+      await tester.pumpAndSettle();
+      final nextVisibleTexts = tester
+          .widgetList<Text>(find.byType(Text))
+          .map((widget) => widget.data)
+          .whereType<String>()
+          .toSet();
+      final nextItem = sampleContent.firstWhere(
+        (item) =>
+            item.learningLanguage == LanguageTag.english &&
+            nextVisibleTexts.contains(item.text),
+      );
+      await tester.tap(find.text(nextItem.translations.first));
+      await tester.tap(find.text('정답 확인'));
+      await tester.pumpAndSettle();
+      tester.view.physicalSize = const Size(360, 800);
+      await tester.pumpAndSettle();
+      final secondPopup = find.byKey(const Key('study-feedback-popup'));
+      final comboTitle = find.descendant(
+        of: secondPopup,
+        matching: find.textContaining('2콤보'),
+      );
+      final xpBadge = find.descendant(
+        of: secondPopup,
+        matching: find.byKey(const Key('feedback-xp-badge')),
+      );
+      expect(comboTitle, findsOneWidget);
+      expect(xpBadge, findsOneWidget);
+      expect(find.byKey(const Key('feedback-combo-sparkle')), findsOneWidget);
+      expect(
+        tester.getBottomLeft(comboTitle).dy,
+        lessThan(tester.getTopLeft(xpBadge).dy),
       );
       expect(tester.takeException(), isNull);
     } finally {

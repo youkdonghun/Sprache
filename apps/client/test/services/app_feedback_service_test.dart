@@ -7,10 +7,22 @@ import 'package:sprache/src/services/app_feedback_service.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
+  test('a new learner hears the two-combo stamp cue by default', () async {
+    final sounds = <AppFeedbackCue>[];
+    final service = AppFeedbackService(
+      readPreferences: () => const AppExperiencePreferences(),
+      emitSound: (cue) async => sounds.add(cue),
+    );
+    await service.stamp();
+    expect(sounds, [AppFeedbackCue.stamp]);
+  });
+
   test(
     'haptic and sound channels follow the latest settings independently',
     () async {
-      var preferences = const AppExperiencePreferences();
+      var preferences = const AppExperiencePreferences(
+        soundEffectsEnabled: false,
+      );
       final haptics = <AppFeedbackCue>[];
       final sounds = <AppFeedbackCue>[];
       final service = AppFeedbackService(
@@ -35,41 +47,38 @@ void main() {
     },
   );
 
-  test(
-    'success and error use distinct, gentle haptic mappings',
-    () async {
-      final platformCalls = <MethodCall>[];
-      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-          .setMockMethodCallHandler(SystemChannels.platform, (call) async {
-            platformCalls.add(call);
-            return null;
-          });
-      addTearDown(
-        () => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-            .setMockMethodCallHandler(SystemChannels.platform, null),
-      );
+  test('success and error use distinct, gentle haptic mappings', () async {
+    final platformCalls = <MethodCall>[];
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(SystemChannels.platform, (call) async {
+          platformCalls.add(call);
+          return null;
+        });
+    addTearDown(
+      () => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(SystemChannels.platform, null),
+    );
 
-      final service = AppFeedbackService(
-        readPreferences: () => const AppExperiencePreferences(
-          hapticsEnabled: true,
-          soundEffectsEnabled: false,
-        ),
-      );
+    final service = AppFeedbackService(
+      readPreferences: () => const AppExperiencePreferences(
+        hapticsEnabled: true,
+        soundEffectsEnabled: false,
+      ),
+    );
 
-      await service.success();
-      await service.error();
-      await service.selection();
+    await service.success();
+    await service.error();
+    await service.selection();
 
-      expect(
-        platformCalls.map((call) => (call.method, call.arguments)),
-        unorderedEquals([
-          ('HapticFeedback.vibrate', 'HapticFeedbackType.mediumImpact'),
-          ('HapticFeedback.vibrate', 'HapticFeedbackType.selectionClick'),
-          ('HapticFeedback.vibrate', 'HapticFeedbackType.selectionClick'),
-        ]),
-      );
-    },
-  );
+    expect(
+      platformCalls.map((call) => (call.method, call.arguments)),
+      unorderedEquals([
+        ('HapticFeedback.vibrate', 'HapticFeedbackType.mediumImpact'),
+        ('HapticFeedback.vibrate', 'HapticFeedbackType.selectionClick'),
+        ('HapticFeedback.vibrate', 'HapticFeedbackType.selectionClick'),
+      ]),
+    );
+  });
 
   test('a failed feedback channel never interrupts the interaction', () async {
     final sounds = <AppFeedbackCue>[];

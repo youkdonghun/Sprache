@@ -5827,26 +5827,65 @@ class _FeedbackCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   ...[
                     if (defaultTargetPlatform != TargetPlatform.windows &&
                         MediaQuery.sizeOf(context).width < 600)
-                      ShuraCharacter(
-                        pose: !correct
-                            ? ShuraPose.encourage
-                            : combo >= 5
-                            ? ShuraPose.sticker
-                            : combo >= 3
-                            ? ShuraPose.combo
-                            : combo == 2
-                            ? ShuraPose.praise
-                            : ShuraPose.correct,
-                        width: 70,
-                        height: 70,
-                        reduceMotion:
-                            reduceMotion ||
-                            StudyAccessibilityTheme.of(context).reduceMotion,
+                      SizedBox(
+                        width: 78,
+                        height: 78,
+                        child: Stack(
+                          clipBehavior: Clip.none,
+                          children: [
+                            ShuraCharacter(
+                              pose: !correct
+                                  ? ShuraPose.encourage
+                                  : combo >= 5
+                                  ? ShuraPose.sticker
+                                  : combo >= 3
+                                  ? ShuraPose.combo
+                                  : combo == 2
+                                  ? ShuraPose.praise
+                                  : ShuraPose.correct,
+                              width: 70,
+                              height: 70,
+                              reduceMotion:
+                                  reduceMotion ||
+                                  StudyAccessibilityTheme.of(
+                                    context,
+                                  ).reduceMotion,
+                            ),
+                            if (correct &&
+                                combo >= 2 &&
+                                celebrationLevel != AppCelebrationLevel.off)
+                              Positioned(
+                                right: 0,
+                                top: 0,
+                                child: TweenAnimationBuilder<double>(
+                                  key: const Key('feedback-combo-sparkle'),
+                                  tween: Tween(
+                                    begin: reduceMotion ? 1 : 0.5,
+                                    end: 1,
+                                  ),
+                                  duration: reduceMotion
+                                      ? Duration.zero
+                                      : const Duration(milliseconds: 420),
+                                  curve: Curves.easeOutBack,
+                                  builder: (context, value, child) =>
+                                      Transform.scale(
+                                        scale: value,
+                                        child: child,
+                                      ),
+                                  child: Icon(
+                                    Icons.auto_awesome_rounded,
+                                    size: 20,
+                                    color: colors.tertiary,
+                                  ),
+                                ),
+                              ),
+                          ],
+                        ),
                       )
                     else
                       DecoratedBox(
@@ -5887,20 +5926,53 @@ class _FeedbackCard extends StatelessWidget {
                     const SizedBox(width: 11),
                   ],
                   Expanded(
-                    child: Text(
-                      title,
-                      style: TextStyle(
-                        color: resultForeground,
-                        fontSize: 16,
-                        fontWeight: FontWeight.w900,
-                      ),
-                    ),
-                  ),
-                  Text(
-                    recordProgress ? '+$xp XP' : '진도 비기록',
-                    style: TextStyle(
-                      color: resultForeground,
-                      fontWeight: FontWeight.w900,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        SizedBox(
+                          width: double.infinity,
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            alignment: Alignment.centerLeft,
+                            child: Text(
+                              title,
+                              softWrap: false,
+                              maxLines: 1,
+                              style: TextStyle(
+                                color: resultForeground,
+                                fontSize: 16,
+                                fontWeight: FontWeight.w900,
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 7),
+                        Align(
+                          alignment: Alignment.centerRight,
+                          child: DecoratedBox(
+                            key: const Key('feedback-xp-badge'),
+                            decoration: BoxDecoration(
+                              color: color.withValues(alpha: 0.12),
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 9,
+                                vertical: 4,
+                              ),
+                              child: Text(
+                                recordProgress ? '+$xp XP' : '진도 비기록',
+                                style: TextStyle(
+                                  color: resultForeground,
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w900,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ],
