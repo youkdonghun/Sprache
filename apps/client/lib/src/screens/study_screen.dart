@@ -173,6 +173,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen>
   String? _submittedAnswer;
   var _hintLevel = 0;
   var _speechPlayCount = 0;
+  String? _speechError;
   var _remainingTokens = <String>[];
   var _orderedTokens = <String>[];
   final _wrongItemIds = <String>{};
@@ -993,6 +994,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen>
     _submittedAnswer = null;
     _hintLevel = 0;
     _speechPlayCount = 0;
+    _speechError = null;
     _showListeningTextFallback = false;
     _answerController.clear();
     _orderedTokens = [];
@@ -1088,17 +1090,32 @@ class _StudyScreenState extends ConsumerState<StudyScreen>
         .read(devicePreferencesControllerProvider)
         .preferences
         .voice;
-    await _baseTtsService.speak(
-      language: language,
-      text: text,
-      rate: rate,
-      preferOfflineVoice: _interaction.preferOfflineVoice,
-      repeatCount: repeatCount,
-      preferredVoiceId: voice.voiceIdByLanguage[language.code],
-      pitch: voice.pitch,
-    );
+    try {
+      await _baseTtsService.speak(
+        language: language,
+        text: text,
+        rate: rate,
+        preferOfflineVoice: _interaction.preferOfflineVoice,
+        repeatCount: repeatCount,
+        preferredVoiceId: voice.voiceIdByLanguage[language.code],
+        pitch: voice.pitch,
+      );
+    } catch (_) {
+      if (!mounted || request != _speechGeneration) return;
+      setState(() {
+        _speechError = '소리를 재생할 수 없어요. 글자 단서를 보고 계속 풀어 주세요.';
+        if (_mode == _ExerciseMode.listening ||
+            _mode == _ExerciseMode.listeningDiscrimination) {
+          _showListeningTextFallback = true;
+        }
+      });
+      return;
+    }
     if (!mounted || request != _speechGeneration) return;
-    setState(() => _speechPlayCount += repeatCount);
+    setState(() {
+      _speechPlayCount += repeatCount;
+      _speechError = null;
+    });
   }
 
   String _newSessionId() => 'session-${_uuid.v4()}';
@@ -1966,7 +1983,9 @@ class _StudyScreenState extends ConsumerState<StudyScreen>
     _sessionSaved = true;
     _saveAnnouncement = '학습 결과를 저장하고 있어요.';
     final controller = ref.read(appControllerProvider.notifier);
-    final previousLearningDays = controller.state.learningDayEvents
+    final previousLearningDays = ref
+        .read(appControllerProvider)
+        .learningDayEvents
         .map((event) => event.learningDate)
         .toSet();
     await controller.finishSession(
@@ -2000,9 +2019,10 @@ class _StudyScreenState extends ConsumerState<StudyScreen>
       ),
     );
     if (!mounted) return;
-    final awardedAttendance = controller.state.learningDayEvents.any(
-      (event) => !previousLearningDays.contains(event.learningDate),
-    );
+    final awardedAttendance = ref
+        .read(appControllerProvider)
+        .learningDayEvents
+        .any((event) => !previousLearningDays.contains(event.learningDate));
     setState(() {
       _attendanceAwardedThisSession = awardedAttendance;
       _sessionSavedAt = _now.toUtc();
@@ -3283,7 +3303,13 @@ class _StudyScreenState extends ConsumerState<StudyScreen>
                                                   ? CrossAxisAlignment.start
                                                   : CrossAxisAlignment.center,
                                               children: [
-                                                if (!PrivacyModeScope.enabledOf(
+                                                if (_mode !=
+                                                        _ExerciseMode
+                                                            .listening &&
+                                                    _mode !=
+                                                        _ExerciseMode
+                                                            .listeningDiscrimination &&
+                                                    !PrivacyModeScope.enabledOf(
                                                       context,
                                                     ) &&
                                                     elementaryPictureSymbol(
@@ -3401,8 +3427,11 @@ class _StudyScreenState extends ConsumerState<StudyScreen>
                                                         ),
                                                       ),
                                                     if (_mode ==
-                                                        _ExerciseMode
-                                                            .listeningDiscrimination)
+                                                            _ExerciseMode
+                                                                .listening ||
+                                                        _mode ==
+                                                            _ExerciseMode
+                                                                .listeningDiscrimination)
                                                       TextButton.icon(
                                                         key: const Key(
                                                           'listening-text-fallback',
@@ -3424,6 +3453,16 @@ class _StudyScreenState extends ConsumerState<StudyScreen>
                                                       ),
                                                   ],
                                                 ),
+                                                if (_speechError != null) ...[
+                                                  const SizedBox(height: 8),
+                                                  Text(
+                                                    _speechError!,
+                                                    key: const Key(
+                                                      'study-speech-error',
+                                                    ),
+                                                    textAlign: TextAlign.center,
+                                                  ),
+                                                ],
                                                 if (_mode ==
                                                     _ExerciseMode
                                                         .listeningDiscrimination) ...[
@@ -3628,7 +3667,10 @@ class _StudyScreenState extends ConsumerState<StudyScreen>
     _ExerciseMode.recognition => _item.text,
     _ExerciseMode.production ||
     _ExerciseMode.sentenceOrder => _item.primaryTranslation,
-    _ExerciseMode.listening => '재생 버튼을 눌러 듣고 입력하세요',
+    _ExerciseMode.listening =>
+      _showListeningTextFallback
+          ? '글자 단서: ${_item.primaryTranslation}'
+          : '재생 버튼을 눌러 듣고 입력하세요',
     _ExerciseMode.listeningDiscrimination =>
       _showListeningTextFallback
           ? '소리 대체 단서: ${_item.primaryTranslation}'

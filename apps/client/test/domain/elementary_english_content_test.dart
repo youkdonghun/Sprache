@@ -1,10 +1,21 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:sprache/src/app.dart';
+import 'package:sprache/src/data/study_store.dart';
 import 'package:sprache/src/data/elementary_english_content.dart';
 import 'package:sprache/src/domain/course_path.dart';
 import 'package:sprache/src/domain/learning_item.dart';
 import 'package:sprache/src/domain/progress.dart';
+import 'package:sprache/src/domain/study_preferences.dart';
 import 'package:sprache/src/domain/study_subject.dart';
+import 'package:sprache/src/routing/app_router.dart';
+import 'package:sprache/src/screens/study_screen.dart';
+import 'package:sprache/src/services/app_clock.dart';
+import 'package:sprache/src/services/tts_service.dart';
+import 'package:sprache/src/state/app_state.dart';
 import 'package:sprache/src/widgets/elementary_picture_cue.dart';
 
 void main() {
@@ -61,6 +72,14 @@ void main() {
           .where((item) => elementaryPictureSymbol(item) != null),
       hasLength(120),
     );
+    expect(
+      elementaryEnglishContent.where(
+        (item) =>
+            item.example?.isNotEmpty == true &&
+            item.exampleTranslation?.isNotEmpty == true,
+      ),
+      hasLength(201),
+    );
     expect(elementaryPictureSymbol(elementaryEnglishContent[120]), isNull);
     expect(
       elementaryEnglishContent
@@ -107,6 +126,7 @@ void main() {
       'waiter': '식당 종업원',
       'wall': '벽',
       'well': '잘',
+      'alright': '알겠어요',
     };
     for (final entry in corrected.entries) {
       final item = elementaryEnglishContent.singleWhere(
@@ -161,4 +181,83 @@ void main() {
     expect(path.units.first.masteryCheckpoint.achieved, isFalse);
     expect(path.recommendedUnit.index, 1);
   });
+
+  testWidgets(
+    'picture helps meaning study without revealing listening answers',
+    (tester) async {
+      final speech = _SilentTtsAdapter();
+      debugDefaultTargetPlatformOverride = TargetPlatform.android;
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(390, 844);
+      addTearDown(() {
+        debugDefaultTargetPlatformOverride = null;
+        tester.view.reset();
+      });
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            studyStoreProvider.overrideWithValue(
+              MemoryStudyStore(
+                preferences: const StudyPreferences(
+                  onboardingCompleted: true,
+                  activeSubjectId: elementaryEnglishSubjectId,
+                ),
+              ),
+            ),
+            appClockProvider.overrideWithValue(() => DateTime(2026, 7, 30)),
+            studyTtsServiceProvider.overrideWithValue(
+              TtsService(platform: speech),
+            ),
+          ],
+          child: const SpracheApp(),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final container = ProviderScope.containerOf(
+        tester.element(find.byType(SpracheApp)),
+      );
+      container
+          .read(appControllerProvider.notifier)
+          .selectSubject(elementaryEnglishSubjectId);
+      final router = container.read(appRouterProvider);
+      router.go('/study?mode=meaning&unit=0&limit=1');
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('elementary-picture-cue')), findsOneWidget);
+      router.go('/study?mode=listening&unit=0&limit=1');
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('끝내고 새로 시작'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('elementary-picture-cue')), findsNothing);
+      speech.failSpeech = true;
+      await tester.tap(find.text('발음 듣기'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('study-speech-error')), findsOneWidget);
+      expect(find.textContaining('글자 단서:'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+}
+
+class _SilentTtsAdapter implements TtsPlatformAdapter {
+  bool failSpeech = false;
+
+  @override
+  Future<List<Object?>> loadVoices() async => const [];
+
+  @override
+  Future<void> setLanguage(String locale) async {}
+
+  @override
+  Future<void> setVoice(Map<String, String> voice) async {}
+
+  @override
+  Future<void> setSpeechRate(double rate) async {}
+
+  @override
+  Future<void> speak(String text) async {
+    if (failSpeech) throw StateError('simulated speech failure');
+  }
+
+  @override
+  Future<void> stop() async {}
 }
