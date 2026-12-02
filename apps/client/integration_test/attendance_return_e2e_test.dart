@@ -132,6 +132,18 @@ void main() {
       }
       await hold(day == 7 ? 5 : 2);
     }
+    final earnedXp = controller.state.totalXp;
+    final returnAction = find.byKey(const Key('completion-return'));
+    await tester.ensureVisible(returnAction);
+    await tester.tap(returnAction);
+    await tester.pumpAndSettle();
+    expect(controller.state.learningDayEvents, hasLength(7));
+    await hold(2);
+    await tester.pumpWidget(const SizedBox.shrink());
+    controller = await openApp();
+    expect(controller.state.learningDayEvents, hasLength(7));
+    expect(controller.state.totalXp, earnedXp);
+    await hold(3);
     expect(tester.takeException(), isNull);
   }, timeout: const Timeout(Duration(minutes: 6)));
 }
