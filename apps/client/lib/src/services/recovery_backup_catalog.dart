@@ -204,11 +204,11 @@ class RecoveryBackupCatalogService {
           !item.eligibleForCleanup ||
           item.modifiedAt != original.modifiedAt ||
           item.byteLength != original.byteLength) {
-        throw StateError('복구 사본 목록이 바뀌었습니다. 새로 확인한 뒤 다시 정리해 주세요.');
+        throw StateError('복구 사본 목록이 바뀌었어요. 새로 확인한 뒤 다시 정리해 주세요.');
       }
       final target = Directory(item.path).absolute;
       if (_normalized(target.parent.path) != _normalized(root.path)) {
-        throw StateError('복구 폴더 밖의 경로는 정리할 수 없습니다.');
+        throw StateError('복구 폴더 밖의 파일은 정리할 수 없어요.');
       }
       await target.delete(recursive: true);
       deletedCount++;

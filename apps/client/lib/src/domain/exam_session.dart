@@ -32,7 +32,7 @@ class ExamAnswerRecord {
         selectedIndex > 3 ||
         json['correct'] is! bool ||
         answeredAt == null) {
-      throw const FormatException('시험 답안 기록이 올바르지 않습니다.');
+      throw const FormatException('시험 답안 기록을 읽을 수 없어요.');
     }
     return ExamAnswerRecord(
       questionId: json['questionId']! as String,
@@ -94,18 +94,18 @@ class ExamAttemptSummary {
         completedAt == null ||
         rawIds is! List<Object?> ||
         rawAnswers is! Map) {
-      throw const FormatException('시험 결과가 올바르지 않습니다.');
+      throw const FormatException('시험 결과를 읽을 수 없어요.');
     }
     final mode = ExamSessionMode.values
         .where((value) => value.name == modeName)
         .firstOrNull;
     if (mode == null || rawIds.any((id) => id is! String)) {
-      throw const FormatException('시험 결과가 올바르지 않습니다.');
+      throw const FormatException('시험 결과를 읽을 수 없어요.');
     }
     final answers = <String, ExamAnswerRecord>{};
     for (final entry in rawAnswers.entries) {
       if (entry.key is! String || entry.value is! Map) {
-        throw const FormatException('시험 답안이 올바르지 않습니다.');
+        throw const FormatException('시험 답안을 읽을 수 없어요.');
       }
       answers[entry.key as String] = ExamAnswerRecord.fromJson(
         Map<String, Object?>.from(entry.value as Map),
@@ -209,16 +209,16 @@ class ActiveExamSession {
         currentIndex is! int ||
         durationMinutes is! int ||
         durationMinutes < 0) {
-      throw const FormatException('진행 중인 시험이 올바르지 않습니다.');
+      throw const FormatException('진행 중인 시험 기록을 읽을 수 없어요.');
     }
     final ids = rawIds.cast<String>();
     if (ids.isEmpty || currentIndex < 0 || currentIndex >= ids.length) {
-      throw const FormatException('진행 중인 시험 위치가 올바르지 않습니다.');
+      throw const FormatException('진행 중인 시험의 문제 위치를 읽을 수 없어요.');
     }
     final answers = <String, ExamAnswerRecord>{};
     for (final entry in rawAnswers.entries) {
       if (entry.key is! String || entry.value is! Map) {
-        throw const FormatException('진행 중인 시험 답안이 올바르지 않습니다.');
+        throw const FormatException('진행 중인 시험 답안을 읽을 수 없어요.');
       }
       answers[entry.key as String] = ExamAnswerRecord.fromJson(
         Map<String, Object?>.from(entry.value as Map),
@@ -262,7 +262,7 @@ class ExamSessionBuilder {
             .toList(),
       ExamSessionMode.quick || ExamSessionMode.mock => [...pack.questions],
     };
-    if (pool.isEmpty) throw StateError('선택한 시험 문제가 없습니다.');
+    if (pool.isEmpty) throw StateError('선택한 시험 문제가 없어요.');
     final seeded = [...pool]
       ..sort(
         (left, right) =>
@@ -300,7 +300,7 @@ class ExamSessionBuilder {
 
   List<ExamQuestion> _mockQuestions(ExamPack pack) {
     if (!pack.supportsFullMock) {
-      throw StateError('이 문제팩은 200문제 모의고사를 지원하지 않습니다.');
+      throw StateError('이 문제팩에서는 200문제 모의고사를 풀 수 없어요.');
     }
     return [
       for (final part in ExamPart.values)

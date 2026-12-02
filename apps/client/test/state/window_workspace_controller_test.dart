@@ -36,7 +36,7 @@ void main() {
 
       expect(controller.state.compact, isFalse);
       expect(controller.state.busy, isFalse);
-      expect(controller.state.errorMessage, contains('창 설정을 변경하지 못했습니다'));
+      expect(controller.state.errorMessage, contains('창 설정을 변경하지 못했어요'));
     },
   );
 }

@@ -174,7 +174,7 @@ class MissionProgressCheckpoint {
         (rawDecision != null && decision == null) ||
         !validChoice ||
         (selectedOptionId?.runes.length ?? 0) > 240) {
-      throw const FormatException('미션 진행 체크포인트가 올바르지 않습니다.');
+      throw const FormatException('미션 진행 기록을 읽을 수 없어요.');
     }
     return MissionProgressCheckpoint(
       courseId: courseId.trim(),

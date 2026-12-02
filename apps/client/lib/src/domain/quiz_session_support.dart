@@ -55,7 +55,7 @@ extension StudyGradingStrictnessLabel on StudyGradingStrictness {
   String get description => switch (this) {
     StudyGradingStrictness.lenient => '문장부호와 한 글자 오타를 허용해요.',
     StudyGradingStrictness.balanced => '입력형 문제의 긴 답에서 한 글자 오타를 허용해요.',
-    StudyGradingStrictness.strict => '문장부호를 포함해 정확히 일치해야 합니다.',
+    StudyGradingStrictness.strict => '문장부호까지 정확히 맞아야 해요.',
   };
 
   AnswerPolicy answerPolicy({required bool typedResponse}) => switch (this) {

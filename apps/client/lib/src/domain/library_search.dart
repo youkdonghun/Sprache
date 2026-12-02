@@ -111,14 +111,13 @@ class LibrarySearchCriteria {
     Set<T> enumSet<T extends Enum>(Object? raw, List<T> values, String field) {
       if (raw == null) return {};
       if (raw is! List || raw.any((value) => value is! String)) {
-        throw FormatException('$field 값은 문자열 배열이어야 합니다.');
+        throw FormatException('문자열 배열을 입력해 주세요: $field');
       }
       return {
         for (final name in raw.cast<String>())
           values.firstWhere(
             (value) => value.name == name,
-            orElse: () =>
-                throw FormatException('$field에 지원하지 않는 값이 있습니다: $name'),
+            orElse: () => throw FormatException('지원하지 않는 값이에요: $field · $name'),
           ),
       };
     }
@@ -126,7 +125,7 @@ class LibrarySearchCriteria {
     Set<String> stringSet(Object? raw, String field) {
       if (raw == null) return {};
       if (raw is! List || raw.any((value) => value is! String)) {
-        throw FormatException('$field 값은 문자열 배열이어야 합니다.');
+        throw FormatException('문자열 배열을 입력해 주세요: $field');
       }
       return raw
           .cast<String>()
@@ -143,17 +142,17 @@ class LibrarySearchCriteria {
     ) {
       if (raw == null) return fallback;
       if (raw is! String) {
-        throw FormatException('$field 값은 문자열이어야 합니다.');
+        throw FormatException('문자열을 입력해 주세요: $field');
       }
       return values.firstWhere(
         (value) => value.name == raw,
-        orElse: () => throw FormatException('$field에 지원하지 않는 값이 있습니다: $raw'),
+        orElse: () => throw FormatException('지원하지 않는 값이에요: $field · $raw'),
       );
     }
 
     final rawQuery = json['query'];
     if (rawQuery != null && rawQuery is! String) {
-      throw const FormatException('query 값은 문자열이어야 합니다.');
+      throw const FormatException('query에는 문자열을 입력해 주세요.');
     }
     return LibrarySearchCriteria(
       query: (rawQuery as String?) ?? '',

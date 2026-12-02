@@ -312,7 +312,7 @@ class LearningContentValidator {
       );
     }
     if (item.level.length > 30) {
-      _error(issues, 'level_limit', 'level', '난이도 이름은 30자 이하여야 합니다.');
+      _error(issues, 'level_limit', 'level', '난이도 이름은 30자 이하여야 해요.');
     }
     _requiredLength(
       issues,
@@ -373,7 +373,7 @@ class LearningContentValidator {
         issues,
         'source_url_format',
         'source.sourceUrl',
-        '원문 URL은 http 또는 https 주소여야 합니다.',
+        '원문 URL에는 http 또는 https 주소를 입력해 주세요.',
       );
     }
     if (item.source.contentVersion < 1 ||
@@ -382,11 +382,11 @@ class LearningContentValidator {
         issues,
         'content_version_range',
         'source.contentVersion',
-        '콘텐츠 버전은 1부터 1,000,000 사이여야 합니다.',
+        '콘텐츠 버전은 1부터 1,000,000 사이여야 해요.',
       );
     }
     if (item.priority < 0 || item.priority > 10) {
-      _error(issues, 'priority_range', 'priority', '학습 우선순위는 0부터 10 사이여야 합니다.');
+      _error(issues, 'priority_range', 'priority', '학습 우선순위는 0부터 10 사이여야 해요.');
     }
     if (item.capabilities.isEmpty) {
       _error(
@@ -601,7 +601,7 @@ class LearningContentValidator {
     if (value.isEmpty) {
       _error(issues, '${field}_required', field, '필수 항목을 입력해 주세요: $label');
     } else if (value.runes.length > max) {
-      _error(issues, '${field}_length', field, '$label은 $max자 이하여야 합니다.');
+      _error(issues, '${field}_length', field, '$max자 이하여야 해요: $label');
     }
   }
 
@@ -613,7 +613,7 @@ class LearningContentValidator {
     required int max,
   }) {
     if (value != null && value.runes.length > max) {
-      _error(issues, '${field}_length', field, '$label은 $max자 이하여야 합니다.');
+      _error(issues, '${field}_length', field, '$max자 이하여야 해요: $label');
     }
   }
 

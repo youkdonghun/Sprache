@@ -21,9 +21,12 @@ class _FallbackReleaseUpdateInstaller implements ReleaseUpdateInstaller {
 
   @override
   Future<ReleaseInstallResult> openReleasePage(Uri releasePageUrl) async {
-    if (!await launchUrl(releasePageUrl, mode: LaunchMode.externalApplication)) {
-      throw const ReleaseUpdateException('릴리스 페이지를 열지 못했습니다.');
+    if (!await launchUrl(
+      releasePageUrl,
+      mode: LaunchMode.externalApplication,
+    )) {
+      throw const ReleaseUpdateException('릴리스 페이지를 열지 못했어요.');
     }
-    return const ReleaseInstallResult(message: '릴리스 페이지를 열었습니다.');
+    return const ReleaseInstallResult(message: '릴리스 페이지를 열었어요.');
   }
 }

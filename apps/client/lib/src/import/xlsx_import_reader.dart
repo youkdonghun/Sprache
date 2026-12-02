@@ -33,7 +33,7 @@ class XlsxImportReader {
       throw const FormatException('올바른 .xlsx 파일이 아닙니다.');
     }
     if (archive.files.length > 1000) {
-      throw const FormatException('엑셀 파일 안의 항목이 너무 많습니다.');
+      throw const FormatException('엑셀 파일에 항목이 너무 많아요.');
     }
     final expandedSize = archive.files.fold<int>(
       0,
@@ -69,7 +69,7 @@ class XlsxImportReader {
         (path: entry.key, name: entry.key.split('/').last, file: entry.value),
     ]);
     if (worksheetFiles.isEmpty) {
-      throw const FormatException('엑셀에 워크시트가 없습니다.');
+      throw const FormatException('엑셀 파일에 워크시트가 없어요.');
     }
     return [
       for (final entry in worksheetFiles)
@@ -162,7 +162,7 @@ class XlsxImportReader {
     )) {
       if (rows.length >= limits.maxRows + 30) {
         throw ImportLimitException(
-          '엑셀은 헤더를 포함해 ${limits.maxRows + 30}행까지만 읽을 수 있습니다. '
+          '엑셀은 머리글을 포함해 ${limits.maxRows + 30}행까지만 읽을 수 있어요. '
           '파일을 나누어 다시 가져와 주세요.',
         );
       }
@@ -223,7 +223,7 @@ class XlsxImportReader {
     try {
       return XmlDocument.parse(utf8.decode(file.content as List<int>));
     } catch (_) {
-      throw const FormatException('엑셀 내부 XML을 읽을 수 없습니다.');
+      throw const FormatException('엑셀 파일의 내부 데이터를 읽을 수 없어요.');
     }
   }
 

@@ -134,7 +134,7 @@ void main() {
         isA<LanguagePackCatalogException>().having(
           (error) => error.message,
           'message',
-          contains('무결성'),
+          contains('파일이 올바른지 확인하지 못했어요'),
         ),
       ),
     );

@@ -246,7 +246,7 @@ void main() {
       expect(summary, isNotNull);
       expect(summary!.id, isNotEmpty);
       expect(summary.completedAt.isUtc, isTrue);
-      expect(summary.message, contains('안전하게'));
+      expect(summary.message, contains('Drive와 확인했어요'));
 
       controller.dismissReconnectSummary('another-operation');
       expect(controller.state.reconnectSummary, same(summary));

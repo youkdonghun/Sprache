@@ -28,12 +28,11 @@ extension DatabaseRecoveryCodeLabel on DatabaseRecoveryCode {
 
   String get title => switch (this) {
     DatabaseRecoveryCode.newerSchema => '더 새로운 앱에서 만든 데이터입니다',
-    DatabaseRecoveryCode.invalidDatabase => '학습 데이터 파일을 확인해야 합니다',
-    DatabaseRecoveryCode.migrationBackupFailed => '안전 사본을 만들지 못했습니다',
-    DatabaseRecoveryCode.migrationFailed => '업그레이드를 마치지 못했습니다',
-    DatabaseRecoveryCode.databaseOpenFailed => '브라우저 학습 데이터를 열지 못했습니다',
-    DatabaseRecoveryCode.databaseLocationUnavailable =>
-      '브라우저 저장 공간에 접근하지 못했습니다',
+    DatabaseRecoveryCode.invalidDatabase => '학습 데이터 파일을 확인해 주세요',
+    DatabaseRecoveryCode.migrationBackupFailed => '데이터 사본을 만들지 못했어요',
+    DatabaseRecoveryCode.migrationFailed => '데이터 업그레이드를 마치지 못했어요',
+    DatabaseRecoveryCode.databaseOpenFailed => '브라우저 학습 데이터를 열지 못했어요',
+    DatabaseRecoveryCode.databaseLocationUnavailable => '브라우저 저장 공간에 접근하지 못했어요',
   };
 }
 
@@ -123,7 +122,7 @@ class DatabaseBootstrapService implements DatabaseBootstrapper {
       return DatabaseRecoveryRequired(
         DatabaseRecoveryDiagnostic(
           code: DatabaseRecoveryCode.databaseOpenFailed,
-          summary: '브라우저 저장 공간을 열지 못해 기존 자료를 변경하지 않았습니다.',
+          summary: '브라우저 저장 공간을 열지 못했어요. 기존 학습 자료는 그대로예요.',
           expectedSchemaVersion: AppDatabase.currentSchemaVersion,
           detectedSchemaVersion: null,
           databaseByteLength: null,

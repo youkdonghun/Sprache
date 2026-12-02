@@ -278,8 +278,8 @@ void main() {
       final stored = await vault.read(GoogleTokenKind.drive);
 
       expect(browserResponse.statusCode, 200);
-      expect(browserResponse.body, contains('Drive 권한을 확인했습니다'));
-      expect(browserResponse.body, contains('Sprache로 돌아가면 됩니다'));
+      expect(browserResponse.body, contains('Drive 권한을 확인했어요'));
+      expect(browserResponse.body, contains('Sprache로 돌아가세요'));
       expect(result.tokens.accessToken, 'test-access-token');
       expect(result.tokens.refreshToken, 'test-refresh-token');
       expect(result.tokens.idToken, 'test-id-token');

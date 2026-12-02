@@ -59,11 +59,11 @@ class LearningItemCodec {
     final readings = <Reading>[];
     final rawReadings = json['readings'];
     if (rawReadings != null && rawReadings is! List<Object?>) {
-      throw const FormatException('readings는 배열이어야 합니다.');
+      throw const FormatException('readings는 배열이어야 해요.');
     }
     for (final raw in (rawReadings as List<Object?>?) ?? const []) {
       if (raw is! Map) {
-        throw const FormatException('readings 항목은 객체여야 합니다.');
+        throw const FormatException('readings 항목은 객체여야 해요.');
       }
       final reading = Map<String, Object?>.from(raw);
       final schemeName = _requiredString(reading, 'scheme');
@@ -91,7 +91,7 @@ class LearningItemCodec {
     final partOfSpeech = switch (rawPartOfSpeech) {
       null => null,
       final String value => parsePartOfSpeech(value),
-      _ => throw const FormatException('partOfSpeech 값은 문자열이어야 합니다.'),
+      _ => throw const FormatException('partOfSpeech에는 문자열을 입력해 주세요.'),
     };
     final rawSource = json['source'];
     final source = switch (rawSource) {
@@ -99,7 +99,7 @@ class LearningItemCodec {
       final Map value => ContentSource.fromJson(
         Map<String, Object?>.from(value),
       ),
-      _ => throw const FormatException('source 값은 객체여야 합니다.'),
+      _ => throw const FormatException('source는 객체여야 해요.'),
     };
 
     return validator.ensureValid(
@@ -139,7 +139,7 @@ class LearningItemCodec {
   String _requiredString(Map<String, Object?> json, String field) {
     final value = json[field];
     if (value is! String || value.trim().isEmpty) {
-      throw FormatException('$field 값이 필요합니다.');
+      throw FormatException('필수 값을 입력해 주세요: $field');
     }
     return value;
   }
@@ -148,7 +148,7 @@ class LearningItemCodec {
     final value = json[field];
     if (value == null) return null;
     if (value is! String) {
-      throw FormatException('$field 값은 문자열이어야 합니다.');
+      throw FormatException('문자열을 입력해 주세요: $field');
     }
     return value;
   }
@@ -160,7 +160,7 @@ class LearningItemCodec {
   }) {
     if (raw == null && !required) return const [];
     if (raw is! List<Object?> || raw.any((value) => value is! String)) {
-      throw FormatException('$field 값은 문자열 배열이어야 합니다.');
+      throw FormatException('문자열 배열을 입력해 주세요: $field');
     }
     return raw.cast<String>();
   }
@@ -168,7 +168,7 @@ class LearningItemCodec {
   int? _integer(Object? raw, {required String field}) {
     if (raw == null) return null;
     if (raw is! num || raw.isNaN || raw.isInfinite || raw != raw.round()) {
-      throw FormatException('$field 값은 정수여야 합니다.');
+      throw FormatException('정수를 입력해 주세요: $field');
     }
     return raw.toInt();
   }
@@ -177,7 +177,7 @@ class LearningItemCodec {
     final raw = json[field];
     if (raw == null) return null;
     if (raw is! String || DateTime.tryParse(raw) == null) {
-      throw FormatException('$field 값은 ISO 8601 날짜 문자열이어야 합니다.');
+      throw FormatException('ISO 8601 형식의 날짜를 입력해 주세요: $field');
     }
     return DateTime.parse(raw).toUtc();
   }

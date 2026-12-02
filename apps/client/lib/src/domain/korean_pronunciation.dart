@@ -58,7 +58,7 @@ String deriveKoreanPronunciation({
     throw ArgumentError.value(
       romanization ?? reading ?? text,
       'source',
-      '${language.code} 한국어 발음 보조표기를 안전하게 만들 수 없습니다.',
+      '${language.code}의 한국어 발음 표기를 만들 수 없어요.',
     );
   }
   return result;

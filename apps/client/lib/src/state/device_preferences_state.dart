@@ -62,7 +62,7 @@ class DevicePreferencesController
       if (!mounted) return;
       state = const DevicePreferencesState(
         isHydrated: true,
-        error: '이 기기의 설정을 읽지 못해 안전한 기본값을 사용합니다.',
+        error: '이 기기의 설정을 읽지 못해 기본 설정으로 열었어요.',
       );
     }
   }
@@ -101,7 +101,7 @@ class DevicePreferencesController
         completer.complete();
       } catch (_) {
         if (mounted) {
-          state = state.copyWith(error: '기기 설정을 저장하지 못했습니다.');
+          state = state.copyWith(error: '기기 설정을 저장하지 못했어요.');
         }
         completer.completeError(StateError('Device preferences save failed'));
       }

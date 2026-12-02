@@ -180,11 +180,11 @@ class DesktopGoogleOAuth {
       final code = query['code'];
       final isSuccess = isValidState && error == null && code != null;
       final successHeading = usePicker
-          ? 'Drive 저장 위치를 연결했습니다.'
-          : 'Drive 권한을 확인했습니다.';
+          ? 'Drive 저장 위치를 연결했어요.'
+          : 'Drive 권한을 확인했어요.';
       final successBody = usePicker
-          ? '이 창을 닫고 Sprache로 돌아가면 됩니다.'
-          : '이 창을 닫고 Sprache로 돌아가면 됩니다.';
+          ? '이 창을 닫고 Sprache로 돌아가세요.'
+          : '이 창을 닫고 Sprache로 돌아가세요.';
 
       request.response
         ..statusCode = isSuccess ? 200 : 400

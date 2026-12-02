@@ -19,12 +19,12 @@ class _WebReleaseUpdateInstaller implements ReleaseUpdateInstaller {
     required ReleaseDownloadProgress onProgress,
   }) async {
     web.window.location.reload();
-    return const ReleaseInstallResult(message: '새 버전을 불러오고 있습니다.');
+    return const ReleaseInstallResult(message: '새 버전을 불러오고 있어요.');
   }
 
   @override
   Future<ReleaseInstallResult> openReleasePage(Uri releasePageUrl) async {
     web.window.location.href = releasePageUrl.toString();
-    return const ReleaseInstallResult(message: '릴리스 페이지를 열었습니다.');
+    return const ReleaseInstallResult(message: '릴리스 페이지를 열었어요.');
   }
 }

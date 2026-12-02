@@ -144,10 +144,10 @@ class DataHealthReportBuilder {
               ? 'Drive 동기화 일시 중지'
               : connection.displayStatus.label,
           detail: connection.policy.offlineLock
-              ? '일시 중지를 해제할 때까지 Drive 요청을 보내지 않습니다.'
+              ? '일시 중지를 해제할 때까지 Drive에 요청을 보내지 않아요.'
               : connection.diagnostic?.message ??
                     (connection.folderName == null
-                        ? 'Drive를 연결하지 않아도 모든 학습 기능을 사용할 수 있습니다.'
+                        ? 'Drive를 연결하지 않아도 이 기기에서 학습을 시작할 수 있어요.'
                         : '폴더 ${connection.folderName}'),
           retryable:
               !connection.policy.offlineLock &&
@@ -164,7 +164,7 @@ class DataHealthReportBuilder {
               ? '대기 작업 없음'
               : '${pendingSections.length}개 섹션 전송 대기',
           detail: pending == null
-              ? '로컬 변경은 모두 안전하게 반영되었습니다.'
+              ? '동기화 대기 중인 작업이 없어요.'
               : '작업 ${pending.operationId} · 시도 ${pending.attempts}회 · 다음 시도 ${pending.nextAttemptAt.toLocal()}',
           retryable:
               pending != null &&

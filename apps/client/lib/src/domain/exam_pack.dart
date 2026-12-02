@@ -79,7 +79,7 @@ class ExamStimulus {
     final audioScript = _optionalString(json, 'audioScript', 12000);
     final visualDescription = _optionalString(json, 'visualDescription', 2000);
     if (kind == ExamStimulusKind.photo && visualDescription == null) {
-      throw const FormatException('사진 문제에는 visualDescription이 필요합니다.');
+      throw const FormatException('사진 문제에는 visualDescription을 입력해 주세요.');
     }
     if ({
           ExamStimulusKind.questionResponse,
@@ -87,10 +87,10 @@ class ExamStimulus {
           ExamStimulusKind.talk,
         }.contains(kind) &&
         audioScript == null) {
-      throw const FormatException('듣기 문제에는 audioScript가 필요합니다.');
+      throw const FormatException('듣기 문제에는 audioScript를 입력해 주세요.');
     }
     if (kind == ExamStimulusKind.document && body == null) {
-      throw const FormatException('독해 문제에는 body가 필요합니다.');
+      throw const FormatException('독해 문제에는 body를 입력해 주세요.');
     }
     return ExamStimulus(
       id: id,
@@ -147,7 +147,7 @@ class ExamQuestion {
     final id = _requiredString(json, 'id', 160);
     final rawPart = _requiredInt(json, 'part');
     if (rawPart < 1 || rawPart > 7) {
-      throw const FormatException('문제 part는 1~7이어야 합니다.');
+      throw const FormatException('문제 part에는 1~7을 입력해 주세요.');
     }
     final part = ExamPart.values[rawPart - 1];
     final choices = _requiredStringList(
@@ -158,11 +158,11 @@ class ExamQuestion {
     );
     final expectedChoiceCount = part == ExamPart.part2 ? 3 : 4;
     if (choices.length != expectedChoiceCount) {
-      throw FormatException('${part.label} 선택지는 $expectedChoiceCount개여야 합니다.');
+      throw FormatException('${part.label} 선택지는 $expectedChoiceCount개여야 해요.');
     }
     final correctIndex = _requiredInt(json, 'correctIndex');
     if (correctIndex < 0 || correctIndex >= choices.length) {
-      throw const FormatException('정답 번호가 선택지 범위를 벗어났습니다.');
+      throw const FormatException('정답 번호가 선택지 범위를 벗어났어요.');
     }
     final choiceExplanations = _requiredStringList(
       json,
@@ -173,7 +173,7 @@ class ExamQuestion {
     );
     final stimulusId = _optionalString(json, 'stimulusId', 160);
     if (part != ExamPart.part5 && stimulusId == null) {
-      throw FormatException('${part.label} 문제에는 stimulusId가 필요합니다.');
+      throw FormatException('${part.label} 문제에는 stimulusId를 입력해 주세요.');
     }
     return ExamQuestion(
       id: id,
@@ -249,27 +249,27 @@ class ExamPack {
       throw const FormatException('지원하지 않는 시험팩 형식입니다.');
     }
     if (_requiredString(json, 'language', 16) != 'en') {
-      throw const FormatException('현재 시험팩은 영어만 지원합니다.');
+      throw const FormatException('현재 시험팩은 영어만 지원해요.');
     }
     final publishedAt = DateTime.tryParse(
       _requiredString(json, 'publishedAt', 80),
     );
     if (publishedAt == null) {
-      throw const FormatException('시험팩 게시일이 올바르지 않습니다.');
+      throw const FormatException('시험팩 게시일을 확인해 주세요.');
     }
     final rawStimuli = json['stimuli'];
     final rawQuestions = json['questions'];
     if (rawStimuli is! List<Object?> || rawStimuli.length > 2000) {
-      throw const FormatException('시험팩 지문 목록이 올바르지 않습니다.');
+      throw const FormatException('시험팩 지문 목록을 읽을 수 없어요.');
     }
     if (rawQuestions is! List<Object?> ||
         rawQuestions.isEmpty ||
         rawQuestions.length > 5000) {
-      throw const FormatException('시험팩 문제는 1~5,000개여야 합니다.');
+      throw const FormatException('시험팩 문제는 1~5,000개여야 해요.');
     }
     final stimuli = <String, ExamStimulus>{};
     for (final raw in rawStimuli) {
-      if (raw is! Map) throw const FormatException('시험팩 지문이 올바르지 않습니다.');
+      if (raw is! Map) throw const FormatException('시험팩 지문을 읽을 수 없어요.');
       final stimulus = ExamStimulus.fromJson(Map<String, Object?>.from(raw));
       if (stimuli.containsKey(stimulus.id)) {
         throw FormatException('중복된 지문 ID입니다: ${stimulus.id}');
@@ -279,20 +279,20 @@ class ExamPack {
     final ids = <String>{};
     final questions = <ExamQuestion>[];
     for (final raw in rawQuestions) {
-      if (raw is! Map) throw const FormatException('시험팩 문제가 올바르지 않습니다.');
+      if (raw is! Map) throw const FormatException('시험팩 문제를 읽을 수 없어요.');
       final question = ExamQuestion.fromJson(Map<String, Object?>.from(raw));
       if (!ids.add(question.id)) {
         throw FormatException('중복된 문제 ID입니다: ${question.id}');
       }
       if (question.stimulusId case final stimulusId?) {
         if (!stimuli.containsKey(stimulusId)) {
-          throw FormatException('문제 ${question.id}의 지문을 찾을 수 없습니다.');
+          throw FormatException('문제 ${question.id}의 지문을 찾을 수 없어요.');
         }
       }
       questions.add(question);
     }
     final revision = _requiredInt(json, 'revision');
-    if (revision < 1) throw const FormatException('시험팩 revision은 1 이상이어야 합니다.');
+    if (revision < 1) throw const FormatException('시험팩 revision은 1 이상이어야 해요.');
     return ExamPack(
       id: _packId(json, 'id'),
       title: _requiredString(json, 'title', 100),
@@ -312,7 +312,7 @@ class ExamPack {
 String _packId(Map<String, Object?> json, String field) {
   final value = _requiredString(json, field, 80);
   if (!RegExp(r'^[a-z0-9][a-z0-9._-]{0,79}$').hasMatch(value)) {
-    throw const FormatException('시험팩 ID 형식이 올바르지 않습니다.');
+    throw const FormatException('시험팩 ID 형식을 확인해 주세요.');
   }
   return value;
 }
@@ -333,7 +333,7 @@ String? _optionalString(Map<String, Object?> json, String field, int maximum) {
   if (value is! String ||
       value.trim().isEmpty ||
       value.runes.length > maximum) {
-    throw FormatException('$field 값이 올바르지 않습니다.');
+    throw FormatException('값을 확인해 주세요: $field');
   }
   return value.trim();
 }
@@ -341,7 +341,7 @@ String? _optionalString(Map<String, Object?> json, String field, int maximum) {
 int _requiredInt(Map<String, Object?> json, String field) {
   final value = json[field];
   if (value is! num || !value.isFinite || value != value.roundToDouble()) {
-    throw FormatException('$field 값은 정수여야 합니다.');
+    throw FormatException('정수를 입력해 주세요: $field');
   }
   return value.toInt();
 }
@@ -363,11 +363,11 @@ List<String> _requiredStringList(
             entry.trim().isEmpty ||
             entry.runes.length > maxStringLength,
       )) {
-    throw FormatException('$field 목록이 올바르지 않습니다.');
+    throw FormatException('목록을 확인해 주세요: $field');
   }
   final result = value.cast<String>().map((entry) => entry.trim()).toList();
   if (result.toSet().length != result.length) {
-    throw FormatException('$field 목록에 중복이 있습니다.');
+    throw FormatException('목록에 중복 항목이 있어요: $field');
   }
   return result;
 }
@@ -376,5 +376,5 @@ T _enumByName<T extends Enum>(List<T> values, String name, String field) {
   for (final value in values) {
     if (value.name == name) return value;
   }
-  throw FormatException('$field 값이 올바르지 않습니다.');
+  throw FormatException('값을 확인해 주세요: $field');
 }

@@ -74,10 +74,10 @@ String normalizeImportDistributionKey(String value) {
     throw const FormatException('분배 키를 입력해 주세요.');
   }
   if (normalized.runes.length > 48) {
-    throw const FormatException('분배 키는 48자 이하여야 합니다.');
+    throw const FormatException('분배 키는 48자 이하여야 해요.');
   }
   if (normalized.contains(RegExp(r'[\u0000-\u001F|,;/\\]'))) {
-    throw const FormatException('분배 키에는 쉼표, 세미콜론, 슬래시, 역슬래시, 세로줄을 사용할 수 없습니다.');
+    throw const FormatException('분배 키에는 쉼표, 세미콜론, 슬래시, 역슬래시, 세로줄을 쓸 수 없어요.');
   }
   return normalized;
 }
@@ -134,7 +134,7 @@ class ImportDistributionRule {
     final key = json['key'];
     final subjectId = json['subjectId'];
     if (key is! String || subjectId is! String) {
-      throw const FormatException('분배 키와 대상 주제가 필요합니다.');
+      throw const FormatException('분배 키와 대상 주제를 입력해 주세요.');
     }
     return ImportDistributionRule(
       key: key,

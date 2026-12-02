@@ -73,7 +73,7 @@ class MethodChannelInboundIntentSource implements PlatformInboundIntentSource {
         _ => null,
       };
       if (bytes == null) {
-        throw const FormatException('운영체제에서 파일 내용을 전달하지 않았습니다.');
+        throw const FormatException('이 기기로 파일 내용이 전달되지 않았어요.');
       }
       _validateSize(bytes.length);
       final name = (result?['name'] as String?)?.trim();
@@ -85,13 +85,13 @@ class MethodChannelInboundIntentSource implements PlatformInboundIntentSource {
       return _readLocalFile(uri);
     } on PlatformException catch (error) {
       if (uri.scheme == 'file') return _readLocalFile(uri);
-      throw FormatException(error.message ?? '운영체제에서 파일을 안전하게 읽지 못했습니다.');
+      throw FormatException(error.message ?? '전달된 파일을 읽지 못했어요.');
     }
   }
 
   Future<InboundFilePayload> _readLocalFile(Uri uri) async {
     if (uri.scheme != 'file') {
-      throw const FormatException('이 기기에서 해당 파일 주소를 읽을 수 없습니다.');
+      throw const FormatException('이 기기에서 해당 파일을 열 수 없어요.');
     }
     final file = File(uri.toFilePath(windows: Platform.isWindows));
     final length = await file.length();
@@ -112,7 +112,7 @@ class MethodChannelInboundIntentSource implements PlatformInboundIntentSource {
 
   void _validateSize(int size) {
     if (size <= 0 || size > _maxInboundBytes) {
-      throw const FormatException('파일이 비어 있거나 안전한 미리보기 크기를 초과했습니다.');
+      throw const FormatException('파일이 비어 있거나 미리보기 크기 제한을 넘었어요.');
     }
   }
 

@@ -112,7 +112,7 @@ class WindowWorkspaceController extends StateNotifier<WindowWorkspaceState> {
       state = WindowWorkspaceState(
         compact: state.compact,
         alwaysOnTop: state.alwaysOnTop,
-        errorMessage: '창 설정을 변경하지 못했습니다: $error',
+        errorMessage: '창 설정을 변경하지 못했어요: $error',
       );
     }
   }

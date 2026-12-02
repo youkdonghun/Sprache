@@ -13,7 +13,7 @@ String normalizeStudySubjectId(String value) {
   final normalized = value.trim().toLowerCase();
   if (!RegExp(r'^[a-z0-9][a-z0-9._:-]{0,79}$').hasMatch(normalized)) {
     throw const FormatException(
-      '학습 주제 ID는 영문 소문자·숫자로 시작하고 영문, 숫자, 점, 밑줄, 콜론, 하이픈만 사용할 수 있습니다.',
+      '학습 주제 ID는 영문 소문자나 숫자로 시작해 주세요. 영문, 숫자, 점, 밑줄, 콜론, 하이픈만 쓸 수 있어요.',
     );
   }
   return normalized;
@@ -119,13 +119,13 @@ class StudySubject {
     final description = (json['description'] as String? ?? '').trim();
     final symbol = (json['symbol'] as String? ?? '').trim();
     if (name.isEmpty || name.runes.length > 60) {
-      throw const FormatException('학습 주제 이름은 1~60자여야 합니다.');
+      throw const FormatException('학습 주제 이름은 1~60자로 입력해 주세요.');
     }
     if (description.runes.length > 240) {
-      throw const FormatException('학습 주제 설명은 240자 이하여야 합니다.');
+      throw const FormatException('학습 주제 설명은 240자 이하여야 해요.');
     }
     if (symbol.isEmpty || symbol.runes.length > 4) {
-      throw const FormatException('학습 주제 기호는 1~4자여야 합니다.');
+      throw const FormatException('학습 주제 기호는 1~4자로 입력해 주세요.');
     }
     final kindName = json['kind'] as String? ?? StudySubjectKind.general.name;
     final kind = StudySubjectKind.values.firstWhere(
@@ -139,7 +139,7 @@ class StudySubject {
     );
     if (kind == StudySubjectKind.language &&
         id != languageSubjectId(contentLanguage)) {
-      throw const FormatException('언어 주제 ID와 콘텐츠 언어가 일치하지 않습니다.');
+      throw const FormatException('언어 주제 ID와 학습 자료의 언어가 달라요.');
     }
     return StudySubject(
       id: id,
@@ -171,7 +171,7 @@ const elementaryEnglishSubject = StudySubject(
 DateTime? _optionalDate(Object? value) {
   if (value == null) return null;
   if (value is! String || DateTime.tryParse(value) == null) {
-    throw const FormatException('학습 주제 날짜는 ISO 8601 형식이어야 합니다.');
+    throw const FormatException('학습 주제 날짜는 ISO 8601 형식으로 입력해 주세요.');
   }
   return DateTime.parse(value).toUtc();
 }

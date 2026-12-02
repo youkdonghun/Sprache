@@ -18,10 +18,10 @@ String normalizeLearningGroupName(String value) {
     throw const FormatException('학습 그룹 이름을 입력해 주세요.');
   }
   if (normalized.runes.length > 40) {
-    throw const FormatException('학습 그룹 이름은 40자 이하여야 합니다.');
+    throw const FormatException('학습 그룹 이름은 40자 이하여야 해요.');
   }
   if (normalized.contains(RegExp(r'[\u0000-\u001F]'))) {
-    throw const FormatException('학습 그룹 이름에 제어 문자를 사용할 수 없습니다.');
+    throw const FormatException('학습 그룹 이름에 제어 문자를 쓸 수 없어요.');
   }
   return normalized;
 }
@@ -106,7 +106,7 @@ class LearningGroupDefinition {
     final subjectId = json['subjectId'];
     final name = json['name'];
     if (subjectId is! String || name is! String) {
-      throw const FormatException('학습 그룹의 주제와 이름이 필요합니다.');
+      throw const FormatException('학습 그룹의 주제와 이름을 입력해 주세요.');
     }
     return LearningGroupDefinition(
       subjectId: subjectId,
@@ -174,10 +174,10 @@ class LearningGroupDefinition {
 String _normalizeLearningGroupDescription(String value) {
   final normalized = value.trim().replaceAll(RegExp(r'\s+'), ' ');
   if (normalized.runes.length > 120) {
-    throw const FormatException('학습 그룹 설명은 120자 이하여야 합니다.');
+    throw const FormatException('학습 그룹 설명은 120자 이하여야 해요.');
   }
   if (normalized.contains(RegExp(r'[\u0000-\u001F]'))) {
-    throw const FormatException('학습 그룹 설명에 제어 문자를 사용할 수 없습니다.');
+    throw const FormatException('학습 그룹 설명에 제어 문자를 쓸 수 없어요.');
   }
   return normalized;
 }

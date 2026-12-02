@@ -64,7 +64,7 @@ class _SpracheBootstrapState extends State<SpracheBootstrap> {
       allowedExtensions: const ['zip'],
       bytes: bytes,
     );
-    return path == null ? '복구 패키지 저장을 취소했습니다.' : '복구 패키지를 저장했습니다.';
+    return path == null ? '복구 패키지 저장을 취소했어요.' : '복구 패키지를 저장했어요.';
   }
 
   @override

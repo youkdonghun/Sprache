@@ -210,7 +210,7 @@ class ImportReconciler {
             differences: fieldDifferences,
             matchKind: matchKind,
             blockReason:
-                '앱에 포함된 기본 콘텐츠는 가져오기로 덮어쓸 수 없습니다. 다른 뜻이나 품사라면 ID와 핵심 필드를 구분하세요.',
+                '앱에 포함된 기본 학습 자료는 가져오기로 덮어쓸 수 없어요. 뜻이나 품사가 다른 항목이라면 새 ID로 가져와 주세요.',
             expectedExistingSignature: signature(existing),
           ),
         );

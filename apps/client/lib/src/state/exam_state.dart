@@ -97,7 +97,7 @@ class ExamStudyController extends StateNotifier<ExamStudyState> {
       state = state.copyWith(
         loading: false,
         busy: false,
-        errorMessage: '시험 자료를 준비하지 못했습니다. 인터넷 연결을 확인해 주세요.',
+        errorMessage: '시험 자료를 준비하지 못했어요. 인터넷 연결을 확인해 주세요.',
       );
     }
   }
@@ -109,7 +109,7 @@ class ExamStudyController extends StateNotifier<ExamStudyState> {
     DateTime? now,
   }) async {
     final pack = state.library.primaryPack;
-    if (pack == null) throw StateError('설치된 시험팩이 없습니다.');
+    if (pack == null) throw StateError('설치된 시험팩이 없어요.');
     final session = _sessionBuilder.build(
       pack: pack,
       mode: mode,

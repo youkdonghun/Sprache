@@ -100,7 +100,7 @@ class OfflineReadinessBuilder {
         ? OfflineReadinessLevel.ready
         : OfflineReadinessLevel.deviceService,
     detail: available == null
-        ? '기기에서 시작할 때 확인합니다.'
+        ? '이 기기에서 시작할 때 확인해요.'
         : available
         ? ready
         : missing,

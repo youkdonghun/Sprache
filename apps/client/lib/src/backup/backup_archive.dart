@@ -130,7 +130,7 @@ class BackupArchiveCodec {
     }
     if (decoded is! Map) {
       throw const BackupArchiveException(
-        '백업 최상위 값은 JSON 객체여야 합니다.',
+        '백업 파일의 최상위 값은 JSON 객체여야 해요.',
         path: r'$',
       );
     }
@@ -169,7 +169,7 @@ class BackupArchiveCodec {
     final schemaVersion = _integer(json['schemaVersion']);
     if (schemaVersion == null || schemaVersion < 1) {
       throw const BackupArchiveException(
-        'schemaVersion은 1 이상의 정수여야 합니다.',
+        'schemaVersion에는 1 이상의 정수를 입력해 주세요.',
         path: r'$.schemaVersion',
       );
     }
@@ -220,7 +220,7 @@ class BackupArchiveCodec {
     final rawSessions = json['sessions'];
     if (rawSessions is! List<Object?>) {
       throw const BackupArchiveException(
-        '학습 기록은 배열이어야 합니다.',
+        '학습 기록은 배열이어야 해요.',
         path: r'$.sessions',
       );
     }
@@ -253,7 +253,7 @@ class BackupArchiveCodec {
       }
       if (session.sessionId.runes.length > 160) {
         throw BackupArchiveException(
-          '세션 ID는 160자 이하여야 합니다.',
+          '학습 기록 ID는 160자 이하여야 해요.',
           path: '$path.sessionId',
         );
       }
@@ -307,7 +307,7 @@ class BackupArchiveCodec {
 
   Map<String, Object?> _requiredMap(Object? raw, String path) {
     if (raw is! Map) {
-      throw BackupArchiveException('JSON 객체여야 합니다.', path: path);
+      throw BackupArchiveException('JSON 객체여야 해요.', path: path);
     }
     try {
       return Map<String, Object?>.from(raw);

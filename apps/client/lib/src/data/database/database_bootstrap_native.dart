@@ -31,11 +31,11 @@ extension DatabaseRecoveryCodeLabel on DatabaseRecoveryCode {
 
   String get title => switch (this) {
     DatabaseRecoveryCode.newerSchema => '더 새로운 앱에서 만든 데이터입니다',
-    DatabaseRecoveryCode.invalidDatabase => '학습 데이터 파일을 확인해야 합니다',
-    DatabaseRecoveryCode.migrationBackupFailed => '안전 사본을 만들지 못했습니다',
-    DatabaseRecoveryCode.migrationFailed => '업그레이드를 마치지 못했습니다',
-    DatabaseRecoveryCode.databaseOpenFailed => '학습 데이터를 열지 못했습니다',
-    DatabaseRecoveryCode.databaseLocationUnavailable => '학습 데이터 위치에 접근하지 못했습니다',
+    DatabaseRecoveryCode.invalidDatabase => '학습 데이터 파일을 확인해 주세요',
+    DatabaseRecoveryCode.migrationBackupFailed => '데이터 사본을 만들지 못했어요',
+    DatabaseRecoveryCode.migrationFailed => '데이터 업그레이드를 마치지 못했어요',
+    DatabaseRecoveryCode.databaseOpenFailed => '학습 데이터를 열지 못했어요',
+    DatabaseRecoveryCode.databaseLocationUnavailable => '학습 데이터 위치에 접근하지 못했어요',
   };
 }
 
@@ -142,7 +142,7 @@ class DatabaseBootstrapService implements DatabaseBootstrapper {
       return DatabaseRecoveryRequired(
         _diagnostic(
           code: DatabaseRecoveryCode.databaseLocationUnavailable,
-          summary: '운영체제의 앱 데이터 폴더를 읽지 못해 원본을 건드리지 않았습니다.',
+          summary: '앱 데이터 폴더를 읽지 못했어요. 원본 학습 데이터는 그대로예요.',
           technicalSummary: _safeError(error),
         ),
       );
@@ -160,7 +160,7 @@ class DatabaseBootstrapService implements DatabaseBootstrapper {
         return DatabaseRecoveryRequired(
           _diagnostic(
             code: DatabaseRecoveryCode.invalidDatabase,
-            summary: 'SQLite 파일 헤더가 올바르지 않아 자동 복구나 초기화를 시도하지 않았습니다.',
+            summary: '학습 데이터 파일의 형식이 올바르지 않아요. 자동 복구나 초기화는 시도하지 않았어요.',
             databaseStat: databaseStat,
             preservedFiles: preserved.files,
             technicalSummary: preserved.error ?? inspection.reason,
@@ -173,8 +173,7 @@ class DatabaseBootstrapService implements DatabaseBootstrapper {
         return DatabaseRecoveryRequired(
           _diagnostic(
             code: DatabaseRecoveryCode.newerSchema,
-            summary:
-                '현재 앱은 이 데이터 형식을 안전하게 읽을 수 없습니다. Sprache를 업데이트한 뒤 다시 시도해 주세요.',
+            summary: '현재 앱에서 이 데이터 형식을 읽을 수 없어요. Sprache를 업데이트한 뒤 다시 시도해 주세요.',
             detectedSchemaVersion: detectedVersion,
             databaseStat: databaseStat,
             preservedFiles: preserved.files,
@@ -196,7 +195,7 @@ class DatabaseBootstrapService implements DatabaseBootstrapper {
         return DatabaseRecoveryRequired(
           _diagnostic(
             code: DatabaseRecoveryCode.migrationBackupFailed,
-            summary: '업그레이드 전 안전 사본을 만들 수 없어 마이그레이션을 시작하지 않았습니다.',
+            summary: '업그레이드 전 데이터 사본을 만들지 못했어요. 데이터 업그레이드는 시작하지 않았어요.',
             detectedSchemaVersion: detectedVersion,
             databaseStat: databaseStat,
             preservedFiles: preserved.files,
@@ -223,8 +222,8 @@ class DatabaseBootstrapService implements DatabaseBootstrapper {
               ? DatabaseRecoveryCode.migrationFailed
               : DatabaseRecoveryCode.databaseOpenFailed,
           summary: migrationFailed
-              ? '업그레이드 전 데이터 사본을 보존했으며 일부 변경도 적용하지 않았습니다.'
-              : '원본 학습 데이터를 보존하고 쓰기 기능을 잠갔습니다.',
+              ? '업그레이드 전 데이터 사본을 보존했어요. 변경 내용은 적용하지 않았어요.'
+              : '원본 학습 데이터를 보존하고 쓰기 기능을 잠갔어요.',
           detectedSchemaVersion: detectedVersion,
           databaseStat: databaseStat,
           preservedFiles: preserved.files,

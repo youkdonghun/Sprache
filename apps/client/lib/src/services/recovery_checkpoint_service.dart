@@ -111,7 +111,7 @@ class RecoveryCheckpointService {
     final target = Directory(path.join(root.path, id));
     if (await pending.exists()) await pending.delete(recursive: true);
     if (await target.exists()) {
-      return _readReceipt(target, verifyArchive: true);
+      return await _readReceipt(target, verifyArchive: true);
     }
     await pending.create();
     try {
@@ -137,7 +137,7 @@ class RecoveryCheckpointService {
         throw const BackupArchiveException('복구 지점을 저장한 뒤 확인하지 못했어요.');
       }
       await pending.rename(target.path);
-      return _readReceipt(target, verifyArchive: true);
+      return await _readReceipt(target, verifyArchive: true);
     } catch (_) {
       if (await pending.exists()) await pending.delete(recursive: true);
       rethrow;

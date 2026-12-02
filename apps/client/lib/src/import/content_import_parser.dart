@@ -295,7 +295,7 @@ class ContentImportParser {
         ? decoded
         : decoded is Map<String, Object?> && decoded['items'] is List<Object?>
         ? decoded['items']! as List<Object?>
-        : throw const FormatException('JSON은 배열 또는 items 배열이어야 합니다.');
+        : throw const FormatException('JSON에는 항목 배열이나 items 배열이 있어야 해요.');
     final defaults = decoded is Map<String, Object?>
         ? _mapOrNull(decoded['defaults']) ?? const <String, Object?>{}
         : const <String, Object?>{};
@@ -305,9 +305,7 @@ class ContentImportParser {
     for (final (index, raw) in rows.indexed) {
       final map = _mapOrNull(raw);
       if (map == null) {
-        issues.add(
-          ImportIssue(row: index + 1, message: '각 항목은 JSON 객체여야 합니다.'),
-        );
+        issues.add(ImportIssue(row: index + 1, message: '각 항목은 JSON 객체여야 해요.'));
       } else {
         final effectiveRow = defaults.isEmpty
             ? map
@@ -737,7 +735,7 @@ class ContentImportParser {
     final kind = switch (type.toLowerCase()) {
       'word' || '단어' => LearningItemKind.word,
       'sentence' || '문장' => LearningItemKind.sentence,
-      _ => throw const FormatException('type은 word 또는 sentence여야 합니다.'),
+      _ => throw const FormatException('type에는 word 또는 sentence를 입력해 주세요.'),
     };
     final text = _string(row, ['term', 'text', 'en', 'foreign']);
     final rawMeaning = _string(row, ['meaning', 'translation', 'ko']);
@@ -947,7 +945,7 @@ class ContentImportParser {
         : int.tryParse(rawSourcePage);
     if (rawSourcePage.isNotEmpty &&
         (sourcePageNumber == null || sourcePageNumber <= 0)) {
-      throw const FormatException('source_page는 양의 정수여야 합니다.');
+      throw const FormatException('source_page에는 1 이상의 정수를 입력해 주세요.');
     }
     final sourceExcerpt = _string(row, [
       'source_excerpt',
@@ -963,7 +961,7 @@ class ContentImportParser {
     );
     final contentVersion =
         int.tryParse(rawContentVersion) ??
-        (throw const FormatException('content_version은 정수여야 합니다.'));
+        (throw const FormatException('content_version에는 정수를 입력해 주세요.'));
     final keyedGroup = effectiveDistributionKey.isEmpty
         ? null
         : groupByDistributionKey[effectiveDistributionKey];
@@ -1016,7 +1014,7 @@ class ContentImportParser {
         capabilities: capabilities,
         priority:
             int.tryParse(_string(row, ['priority'], fallback: '0')) ??
-            (throw const FormatException('priority는 정수여야 합니다.')),
+            (throw const FormatException('priority에는 정수를 입력해 주세요.')),
         source: ContentSource(
           name: sourceName,
           license: license,

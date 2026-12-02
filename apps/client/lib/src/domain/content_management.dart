@@ -73,7 +73,7 @@ class ImportBatchChange {
   factory ImportBatchChange.fromJson(Map<String, Object?> json) {
     final itemId = json['itemId'];
     if (itemId is! String || itemId.trim().isEmpty) {
-      throw const FormatException('가져오기 변경 항목 ID가 필요합니다.');
+      throw const FormatException('가져오기 변경 항목의 ID가 없어요.');
     }
     return ImportBatchChange(
       itemId: itemId,
@@ -112,7 +112,7 @@ class ImportReceiptDestination {
         subjectId.trim().isEmpty ||
         (distributionKey != null && distributionKey is! String) ||
         itemCount <= 0) {
-      throw const FormatException('가져오기 대상 정보가 올바르지 않습니다.');
+      throw const FormatException('가져오기 대상 정보를 읽을 수 없어요.');
     }
     return ImportReceiptDestination(
       subjectId: subjectId,
@@ -197,7 +197,7 @@ class ImportBatchReceipt {
         fileName is! String ||
         subjectId is! String ||
         subjectId.trim().isEmpty) {
-      throw const FormatException('가져오기 영수증이 올바르지 않습니다.');
+      throw const FormatException('가져오기 완료 기록을 읽을 수 없어요.');
     }
     return ImportBatchReceipt(
       importId: importId,
@@ -259,7 +259,7 @@ class ImportMappingPreset {
         name is! String ||
         name.trim().isEmpty ||
         updatedAt == null) {
-      throw const FormatException('가져오기 매핑 프리셋이 올바르지 않습니다.');
+      throw const FormatException('가져오기 항목 연결 설정을 읽을 수 없어요.');
     }
     final columns = <String, String>{};
     final rawColumns = json['columns'];
@@ -322,7 +322,7 @@ class TrashEntry {
         subjectId.trim().isEmpty ||
         deletedAt == null ||
         item == null) {
-      throw const FormatException('휴지통 항목이 올바르지 않습니다.');
+      throw const FormatException('휴지통 항목을 읽을 수 없어요.');
     }
     return TrashEntry(
       entryId: entryId,
@@ -374,7 +374,7 @@ class ContentCorrection {
         note is! String ||
         note.trim().isEmpty ||
         updatedAt == null) {
-      throw const FormatException('콘텐츠 교정 메모가 올바르지 않습니다.');
+      throw const FormatException('학습 자료 교정 메모를 읽을 수 없어요.');
     }
     return ContentCorrection(
       itemId: itemId,

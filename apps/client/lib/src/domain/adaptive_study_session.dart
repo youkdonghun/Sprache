@@ -51,7 +51,7 @@ extension StudySessionStrategyLabel on StudySessionStrategy {
   String get description => switch (this) {
     StudySessionStrategy.adaptive => '최근에 틀렸거나 오래 생각한 문제를 먼저 내요.',
     StudySessionStrategy.balanced => '뜻·쓰기·듣기·문장·발음을 골고루 연습해요.',
-    StudySessionStrategy.custom => '사용자가 만든 현재 큐 순서를 그대로 유지합니다.',
+    StudySessionStrategy.custom => '직접 정한 문제 순서대로 학습해요.',
   };
 }
 

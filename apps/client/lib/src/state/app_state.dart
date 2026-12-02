@@ -1555,7 +1555,7 @@ class AppController extends StateNotifier<AppState> {
         .where((subject) => subject.id != normalized)
         .toList(growable: false);
     if (remaining.isEmpty) {
-      throw const FormatException('최소 한 개의 학습 주제는 남겨 두어야 합니다.');
+      throw const FormatException('학습 주제는 한 개 이상 남겨 주세요.');
     }
     final now = DateTime.now().toUtc();
     final nextSubject = state.activeSubjectId == normalized

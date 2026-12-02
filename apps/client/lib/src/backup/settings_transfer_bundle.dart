@@ -41,7 +41,7 @@ class SettingsTransferCodec {
 
   SettingsTransferBundle decode(String source) {
     if (utf8.encode(source).length > maxBytes) {
-      throw const SettingsTransferException('설정 파일은 512KB 이하여야 합니다.');
+      throw const SettingsTransferException('설정 파일은 512KB 이하여야 해요.');
     }
     Object? decoded;
     try {
@@ -50,7 +50,7 @@ class SettingsTransferCodec {
       throw const SettingsTransferException('올바른 JSON 설정 파일이 아닙니다.');
     }
     if (decoded is! Map) {
-      throw const SettingsTransferException('설정 파일의 최상위 값이 올바르지 않습니다.');
+      throw const SettingsTransferException('설정 파일의 형식을 확인해 주세요.');
     }
     final json = Map<String, Object?>.from(decoded);
     const allowed = {
@@ -62,14 +62,14 @@ class SettingsTransferCodec {
     if (json.keys.any((key) => !allowed.contains(key)) ||
         json['format'] != 'sprache-settings-v1') {
       throw const SettingsTransferException(
-        '학습 콘텐츠가 없는 Sprache 설정 전용 파일만 사용할 수 있습니다.',
+        '학습 자료가 없는 Sprache 설정 전용 파일만 가져올 수 있어요.',
       );
     }
     final exportedAt = DateTime.tryParse(json['exportedAt'] as String? ?? '');
     final app = json['appPreferences'];
     final device = json['devicePreferences'];
     if (exportedAt == null || app is! Map || device is! Map) {
-      throw const SettingsTransferException('설정 파일의 필수 항목이 없습니다.');
+      throw const SettingsTransferException('설정 파일에 필수 항목이 없어요.');
     }
     try {
       return SettingsTransferBundle(
@@ -82,7 +82,7 @@ class SettingsTransferCodec {
         exportedAt: exportedAt.toUtc(),
       );
     } on Object {
-      throw const SettingsTransferException('설정 값의 형식이 올바르지 않습니다.');
+      throw const SettingsTransferException('설정 값의 형식을 확인해 주세요.');
     }
   }
 }

@@ -42,7 +42,7 @@ class SyncDatasetCodec {
     if (missing.isNotEmpty) {
       throw SyncDatasetException(
         'sync_dataset_section_missing',
-        '필수 동기화 섹션이 없습니다: ${missing.join(', ')}',
+        '필수 동기화 항목이 없어요: ${missing.join(', ')}',
       );
     }
     return {

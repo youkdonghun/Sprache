@@ -67,7 +67,7 @@ class TextImportDecoder {
     TextImportDelimiter delimiter = TextImportDelimiter.auto,
   }) {
     if (bytes.isEmpty) {
-      throw const FormatException('빈 텍스트 파일은 가져올 수 없습니다.');
+      throw const FormatException('빈 텍스트 파일은 가져올 수 없어요.');
     }
     final detectedEncoding = encoding == TextImportEncoding.auto
         ? _detectEncoding(bytes)
@@ -118,7 +118,7 @@ class TextImportDecoder {
         return TextImportEncoding.cp949;
       } on FormatException {
         throw const FormatException(
-          '문자 인코딩을 자동 판별하지 못했습니다. UTF-8·UTF-16·CP949 중 하나를 선택해 주세요.',
+          '파일의 글자 형식을 자동으로 찾지 못했어요. UTF-8·UTF-16·CP949 중 하나를 선택해 주세요.',
         );
       }
     }
@@ -192,14 +192,14 @@ class TextImportDecoder {
       }
     }
     if (best == null || bestScore <= 0) {
-      throw const FormatException('쉼표·탭·세미콜론 구분자를 찾지 못했습니다.');
+      throw const FormatException('쉼표·탭·세미콜론으로 나뉜 항목을 찾지 못했어요.');
     }
     return best;
   }
 
   String _decodeUtf16(List<int> bytes, {required bool littleEndian}) {
     if (bytes.length.isOdd) {
-      throw const FormatException('UTF-16 파일의 바이트 길이가 올바르지 않습니다.');
+      throw const FormatException('UTF-16 파일의 크기가 올바르지 않아요.');
     }
     final units = <int>[];
     for (var index = 0; index < bytes.length; index += 2) {

@@ -11,11 +11,11 @@ class QuickContentRecentGroup {
     final name = json['name'];
     final selectedAt = json['selectedAt'];
     if (name is! String || selectedAt is! String) {
-      throw const FormatException('최근 그룹 정보가 정상적이지 않습니다.');
+      throw const FormatException('최근에 사용한 그룹 정보를 읽을 수 없어요.');
     }
     final parsed = DateTime.tryParse(selectedAt);
     if (parsed == null) {
-      throw const FormatException('최근 그룹 시간이 잘못되었습니다.');
+      throw const FormatException('최근에 사용한 그룹의 시각 정보가 올바르지 않아요.');
     }
     return QuickContentRecentGroup(name: name, selectedAt: parsed.toUtc());
   }
@@ -76,7 +76,7 @@ class QuickContentTemplate {
         pinned is! bool ||
         createdAt == null ||
         updatedAt == null) {
-      throw const FormatException('빠른 등록 템플릿 정보가 정상적이지 않습니다.');
+      throw const FormatException('빠른 등록 양식 정보를 읽을 수 없어요.');
     }
     return QuickContentTemplate(
       id: id,
@@ -492,10 +492,10 @@ String _boundedRequired(
 }) {
   final normalized = value.trim().replaceAll(RegExp(r'\s+'), ' ');
   if (normalized.isEmpty || normalized.runes.length > maxRunes) {
-    throw FormatException('$field은(는) 1~$maxRunes자여야 합니다.');
+    throw FormatException('1~$maxRunes자로 입력해 주세요: $field');
   }
   if (normalized.contains(RegExp(r'[\u0000-\u001F]'))) {
-    throw FormatException('$field에 제어 문자를 사용할 수 없습니다.');
+    throw FormatException('제어 문자를 쓸 수 없어요: $field');
   }
   return normalized;
 }

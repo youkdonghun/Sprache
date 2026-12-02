@@ -95,12 +95,12 @@ class LanguagePackCatalogService {
     final response = await _get(catalogUri, timeout: catalogTimeout);
     if (response.statusCode != 200) {
       throw LanguagePackCatalogException(
-        '언어팩 목록을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요. '
+        '언어팩 목록을 불러오지 못했어요. 잠시 후 다시 시도해 주세요. '
         '(${response.statusCode})',
       );
     }
     if (response.bodyBytes.length > maxCatalogBytes) {
-      throw const LanguagePackCatalogException('언어팩 목록 파일이 허용 크기를 넘었습니다.');
+      throw const LanguagePackCatalogException('언어팩 목록 파일이 크기 제한을 넘었어요.');
     }
     final decoded = _decodeObject(response.bodyBytes, label: '언어팩 목록');
     if (_integer(decoded['schemaVersion'], field: 'schemaVersion') != 1) {
@@ -108,16 +108,16 @@ class LanguagePackCatalogService {
     }
     final rawPacks = decoded['packs'];
     if (rawPacks is! List<Object?>) {
-      throw const LanguagePackCatalogException('언어팩 목록의 packs 배열이 올바르지 않습니다.');
+      throw const LanguagePackCatalogException('언어팩 목록의 packs 배열을 확인해 주세요.');
     }
     if (rawPacks.length > 200) {
-      throw const LanguagePackCatalogException('언어팩 목록은 최대 200개까지 지원합니다.');
+      throw const LanguagePackCatalogException('언어팩 목록은 최대 200개까지 읽을 수 있어요.');
     }
     final seenIds = <String>{};
     final packs = <LanguagePackDescriptor>[];
     for (final (index, rawPack) in rawPacks.indexed) {
       if (rawPack is! Map) {
-        throw LanguagePackCatalogException('${index + 1}번째 언어팩 정보가 올바르지 않습니다.');
+        throw LanguagePackCatalogException('${index + 1}번째 언어팩 정보를 확인해 주세요.');
       }
       final descriptor = _parseDescriptor(
         Map<String, Object?>.from(rawPack),
@@ -147,13 +147,13 @@ class LanguagePackCatalogService {
     final response = await _get(packUri, timeout: downloadTimeout);
     if (response.statusCode != 200) {
       throw LanguagePackCatalogException(
-        '“${descriptor.title}”을 다운로드하지 못했습니다. '
+        '“${descriptor.title}”을 다운로드하지 못했어요. '
         '잠시 후 다시 시도해 주세요. (${response.statusCode})',
       );
     }
     final bytes = response.bodyBytes;
     if (bytes.length > maxPackBytes) {
-      throw const LanguagePackCatalogException('언어팩은 최대 20MB까지 받을 수 있습니다.');
+      throw const LanguagePackCatalogException('언어팩은 최대 20MB까지 받을 수 있어요.');
     }
     if (bytes.length != descriptor.sizeBytes) {
       throw const LanguagePackCatalogException(
@@ -163,7 +163,7 @@ class LanguagePackCatalogService {
     final digest = sha256.convert(bytes).toString();
     if (digest != descriptor.sha256) {
       throw const LanguagePackCatalogException(
-        '언어팩 무결성 확인에 실패했습니다. 기존 학습 자료는 변경하지 않았습니다.',
+        '언어팩 파일이 올바른지 확인하지 못했어요. 기존 학습 자료는 그대로예요.',
       );
     }
     final decoded = _decodeObject(bytes, label: '언어팩');
@@ -186,7 +186,7 @@ class LanguagePackCatalogService {
           .timeout(timeout);
     } on TimeoutException {
       throw const LanguagePackCatalogException(
-        '연결 시간이 초과되었습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.',
+        '연결 시간이 초과됐어요. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.',
       );
     } on http.ClientException {
       throw const LanguagePackCatalogException(
@@ -202,7 +202,7 @@ class LanguagePackCatalogService {
     final id = _requiredString(json, 'id', maxLength: 80);
     if (!RegExp(r'^[a-z0-9][a-z0-9._-]{0,79}$').hasMatch(id)) {
       throw LanguagePackCatalogException(
-        '${index + 1}번째 언어팩 ID는 영문 소문자·숫자·점·밑줄·하이픈만 사용할 수 있습니다.',
+        '${index + 1}번째 언어팩 ID에는 영문 소문자·숫자·점·밑줄·하이픈만 쓸 수 있어요.',
       );
     }
     final languageCode = _requiredString(json, 'language', maxLength: 16);
@@ -222,13 +222,13 @@ class LanguagePackCatalogService {
     final sizeBytes = _integer(json['sizeBytes'], field: 'sizeBytes');
     final revision = _integer(json['revision'], field: 'revision');
     if (itemCount < 1 || itemCount > 20000) {
-      throw LanguagePackCatalogException('$id 언어팩 항목 수는 1~20,000개여야 합니다.');
+      throw LanguagePackCatalogException('$id 언어팩에는 항목이 1~20,000개 있어야 해요.');
     }
     if (sizeBytes < 1 || sizeBytes > maxPackBytes) {
-      throw LanguagePackCatalogException('$id 언어팩 크기가 허용 범위를 벗어났습니다.');
+      throw LanguagePackCatalogException('$id 언어팩이 크기 제한을 벗어났어요.');
     }
     if (revision < 1) {
-      throw LanguagePackCatalogException('$id 언어팩 revision은 1 이상이어야 합니다.');
+      throw LanguagePackCatalogException('$id 언어팩의 revision은 1 이상이어야 해요.');
     }
     return LanguagePackDescriptor(
       id: id,
@@ -279,17 +279,17 @@ class LanguagePackCatalogService {
     final normalizedItems = <Map<String, Object?>>[];
     for (final (index, rawItem) in rawItems.indexed) {
       if (rawItem is! Map) {
-        throw LanguagePackCatalogException('${index + 1}번째 언어팩 항목이 올바르지 않습니다.');
+        throw LanguagePackCatalogException('${index + 1}번째 언어팩 항목을 확인해 주세요.');
       }
       final item = Map<String, Object?>.from(rawItem);
       final itemId = _requiredString(item, 'id', maxLength: 160);
       if (!ids.add(itemId)) {
-        throw LanguagePackCatalogException('언어팩 안에 중복 ID가 있습니다: $itemId');
+        throw LanguagePackCatalogException('언어팩에 같은 ID가 두 번 있어요: $itemId');
       }
       final type = _requiredString(item, 'type', maxLength: 16);
       if (type != 'word' && type != 'sentence') {
         throw LanguagePackCatalogException(
-          '${index + 1}번째 항목 type은 word 또는 sentence여야 합니다.',
+          '${index + 1}번째 항목의 type은 word 또는 sentence여야 해요.',
         );
       }
       _requiredString(item, 'term', maxLength: 20000);
@@ -302,7 +302,7 @@ class LanguagePackCatalogService {
         );
         if (!tokens.contains('|')) {
           throw LanguagePackCatalogException(
-            '${index + 1}번째 문장에는 |로 구분한 sentence_tokens가 필요합니다.',
+            '${index + 1}번째 문장에는 |로 구분한 sentence_tokens를 입력해 주세요.',
           );
         }
       }
@@ -368,14 +368,14 @@ class LanguagePackCatalogService {
         ) ||
         !path.toLowerCase().endsWith('.json')) {
       throw const LanguagePackCatalogException(
-        '언어팩 path는 저장소 안의 안전한 JSON 상대 경로여야 합니다.',
+        '언어팩 path에는 저장소 안의 JSON 상대 경로를 입력해 주세요.',
       );
     }
   }
 
   void _ensureHttpsUri(Uri uri, {required String label}) {
     if (uri.scheme != 'https' || uri.host.isEmpty || uri.userInfo.isNotEmpty) {
-      throw LanguagePackCatalogException('$label는 안전한 HTTPS 주소여야 합니다.');
+      throw LanguagePackCatalogException('$label에는 HTTPS 주소를 입력해 주세요.');
     }
   }
 
@@ -387,7 +387,7 @@ class LanguagePackCatalogService {
       }
       return Map<String, Object?>.from(decoded);
     } on Object {
-      throw LanguagePackCatalogException('$label JSON을 해석하지 못했습니다.');
+      throw LanguagePackCatalogException('$label JSON을 읽지 못했어요.');
     }
   }
 
@@ -407,7 +407,7 @@ class LanguagePackCatalogService {
 
   int _integer(Object? value, {required String field}) {
     if (value is! num || !value.isFinite || value != value.roundToDouble()) {
-      throw LanguagePackCatalogException('$field 값은 정수여야 합니다.');
+      throw LanguagePackCatalogException('$field 값에는 정수를 입력해 주세요.');
     }
     return value.toInt();
   }
@@ -415,7 +415,9 @@ class LanguagePackCatalogService {
   DateTime? _optionalDate(Object? value, {required String field}) {
     if (value == null) return null;
     if (value is! String || DateTime.tryParse(value) == null) {
-      throw LanguagePackCatalogException('$field 값은 ISO 8601 날짜여야 합니다.');
+      throw LanguagePackCatalogException(
+        '$field 값에는 ISO 8601 형식의 날짜를 입력해 주세요.',
+      );
     }
     return DateTime.parse(value).toUtc();
   }

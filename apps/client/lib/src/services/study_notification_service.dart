@@ -471,7 +471,7 @@ class FlutterStudyNotificationService
     if (!await _ensureInitialized()) return false;
     final visible = preferences.visibleNotification(
       title: 'Sprache 테스트 알림',
-      body: '알림 표시와 알림 내용 설정을 확인했습니다.',
+      body: '알림 표시와 내용 설정을 확인했어요.',
     );
     try {
       await _plugin.show(

@@ -89,10 +89,9 @@ class SmartCollectionDefinition {
     'tags': tags.toList()..sort(),
     'levels': levels.toList()..sort(),
     'kinds': kinds.map((value) => value.name).toList()..sort(),
-    'partsOfSpeech':
-        partsOfSpeech.map((value) => value.name).toList()..sort(),
-    'learningStatuses':
-        learningStatuses.map((value) => value.name).toList()..sort(),
+    'partsOfSpeech': partsOfSpeech.map((value) => value.name).toList()..sort(),
+    'learningStatuses': learningStatuses.map((value) => value.name).toList()
+      ..sort(),
     'sourceIds': sourceIds.toList()..sort(),
     'dueOnly': dueOnly,
     'pinned': pinned,
@@ -106,7 +105,7 @@ class SmartCollectionDefinition {
     final name = _requiredText(json['name'], 60);
     final updatedAt = DateTime.tryParse(json['updatedAt'] as String? ?? '');
     if (updatedAt == null) {
-      throw const FormatException('스마트 컬렉션 갱신 시각이 올바르지 않습니다.');
+      throw const FormatException('스마트 컬렉션의 갱신 시각을 확인해 주세요.');
     }
     return SmartCollectionDefinition(
       id: id,
@@ -137,7 +136,7 @@ class SmartCollectionDefinition {
 
 String _requiredText(Object? raw, int maximumRunes) {
   if (raw is! String || raw.trim().isEmpty) {
-    throw const FormatException('필수 문자열이 비어 있습니다.');
+    throw const FormatException('필수 항목을 입력해 주세요.');
   }
   return String.fromCharCodes(raw.trim().runes.take(maximumRunes));
 }

@@ -127,7 +127,7 @@ void main() {
       expect(diagnostic.detectedSchemaVersion, 1);
       expect(diagnostic.hasPreservedDatabase, isTrue);
       expect(diagnostic.preservedFiles.single.sha256, originalHash);
-      expect(diagnostic.summary, contains('일부 변경도 적용하지 않았습니다'));
+      expect(diagnostic.summary, contains('변경 내용은 적용하지 않았어요'));
     },
   );
 

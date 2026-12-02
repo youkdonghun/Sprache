@@ -229,7 +229,7 @@ class LocalStorageController extends StateNotifier<LocalStorageState> {
     if (bytes.length > BackupArchiveCodec.maxArchiveBytes) {
       throw const LocalStorageException(
         'local_archive_too_large',
-        '선택한 로컬 보관본이 10MB 제한을 넘었습니다.',
+        '선택한 기기 보관본이 10MB를 넘어요.',
       );
     }
     return _archiveCodec.decode(utf8.decode(bytes, allowMalformed: false));
@@ -390,7 +390,7 @@ class LocalStorageController extends StateNotifier<LocalStorageState> {
       if (mounted) {
         state = state.copyWith(
           initialized: true,
-          errorMessage: '로컬 저장 설정을 불러오지 못했습니다. 앱 데이터는 그대로 유지됩니다.',
+          errorMessage: '이 기기의 저장 설정을 불러오지 못했어요. 앱 데이터는 그대로예요.',
         );
       }
     }
@@ -414,7 +414,7 @@ class LocalStorageController extends StateNotifier<LocalStorageState> {
 
   String _friendlyMessage(Object error) {
     if (error is LocalStorageException) return error.message;
-    return '로컬 보관 폴더에 접근하지 못했습니다. 폴더를 다시 연결해 주세요.';
+    return '기기 보관 폴더에 접근하지 못했어요. 폴더를 다시 연결해 주세요.';
   }
 
   @override

@@ -593,7 +593,7 @@ class GoogleDriveClient {
       if (decoded is! Map) {
         throw DriveDataIntegrityException(
           'drive_snapshot_invalid',
-          'snapshot은 JSON 객체여야 합니다.',
+          'Drive 저장본은 JSON 객체여야 해요.',
           preview: safePreview,
         );
       }

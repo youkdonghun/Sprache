@@ -11,7 +11,7 @@ class QuickContentBasketDraftEntry {
   factory QuickContentBasketDraftEntry.fromJson(Map<String, Object?> json) {
     final rawItem = json['item'];
     if (rawItem is! Map<Object?, Object?>) {
-      throw const FormatException('등록 바구니 항목에 학습 자료가 없습니다.');
+      throw const FormatException('등록 바구니에 학습 자료가 없어요.');
     }
     return QuickContentBasketDraftEntry(
       item: const LearningItemCodec().fromJson(
@@ -58,7 +58,7 @@ class QuickContentDraft {
     final subjectId = json['subjectId'];
     final kindName = json['kind'];
     if (subjectId is! String || kindName is! String) {
-      throw const FormatException('빠른 등록 초안의 필수 필드가 없습니다.');
+      throw const FormatException('빠른 등록 초안에 필수 항목이 없어요.');
     }
     final kind = LearningItemKind.values.firstWhere(
       (value) => value.name == kindName,

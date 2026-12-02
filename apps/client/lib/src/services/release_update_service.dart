@@ -76,7 +76,7 @@ class ReleaseArtifact {
           sizeBytes == null ||
           sizeBytes <= 0 ||
           sizeBytes > 512 * 1024 * 1024) {
-        throw const FormatException('업데이트 파일 검증 정보가 올바르지 않습니다.');
+        throw const FormatException('업데이트 파일 확인 정보가 올바르지 않아요.');
       }
     }
 
@@ -131,7 +131,7 @@ class ReleaseManifest {
         publishedAt == null ||
         title.isEmpty ||
         title.length > 120) {
-      throw const FormatException('업데이트 버전 정보가 올바르지 않습니다.');
+      throw const FormatException('업데이트 버전 정보가 올바르지 않아요.');
     }
 
     final rawNotes = json['notes'];
@@ -144,7 +144,7 @@ class ReleaseManifest {
         : const <String>[];
     final rawArtifacts = json['artifacts'];
     if (rawArtifacts is! Map) {
-      throw const FormatException('업데이트 파일 목록이 없습니다.');
+      throw const FormatException('업데이트 파일 목록이 없어요.');
     }
     final artifacts = <String, ReleaseArtifact>{};
     for (final entry in rawArtifacts.entries) {
@@ -215,7 +215,7 @@ class ReleaseUpdateService {
   }) async {
     final parsedCurrent = ReleaseVersion.tryParse(currentVersion);
     if (parsedCurrent == null) {
-      throw const ReleaseUpdateException('개발 빌드는 정식 버전과 비교할 수 없습니다.');
+      throw const ReleaseUpdateException('개발 버전은 정식 버전과 비교할 수 없어요.');
     }
     try {
       final response = await _client
@@ -234,11 +234,11 @@ class ReleaseUpdateService {
           .timeout(const Duration(seconds: 15));
       if (response.statusCode != 200) {
         throw ReleaseUpdateException(
-          '업데이트 서버가 ${response.statusCode} 응답을 반환했습니다.',
+          '업데이트 정보를 받지 못했어요. (HTTP ${response.statusCode})',
         );
       }
       if (response.bodyBytes.length > 128 * 1024) {
-        throw const ReleaseUpdateException('업데이트 정보가 허용 크기를 넘었습니다.');
+        throw const ReleaseUpdateException('업데이트 정보가 크기 제한을 넘었어요.');
       }
       final decoded = jsonDecode(utf8.decode(response.bodyBytes));
       if (decoded is! Map) {
@@ -261,9 +261,9 @@ class ReleaseUpdateService {
     } on ReleaseUpdateException {
       rethrow;
     } on TimeoutException {
-      throw const ReleaseUpdateException('업데이트 확인 시간이 초과됐습니다.');
+      throw const ReleaseUpdateException('업데이트 확인 시간이 초과됐어요.');
     } on FormatException {
-      throw const ReleaseUpdateException('업데이트 정보가 손상됐습니다.');
+      throw const ReleaseUpdateException('업데이트 정보가 손상됐어요.');
     } catch (_) {
       throw const ReleaseUpdateException('인터넷 연결을 확인한 뒤 다시 시도해 주세요.');
     }

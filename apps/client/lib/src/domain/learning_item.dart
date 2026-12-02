@@ -178,16 +178,16 @@ class ContentSource {
       _ => null,
     };
     if (name is! String || name.trim().isEmpty) {
-      throw const FormatException('source.name 값이 필요합니다.');
+      throw const FormatException('source.name을 입력해 주세요.');
     }
     if (license is! String || license.trim().isEmpty) {
-      throw const FormatException('source.license 값이 필요합니다.');
+      throw const FormatException('source.license를 입력해 주세요.');
     }
     if (sourceVersion is! String && sourceVersion is! num) {
-      throw const FormatException('source.sourceVersion 값은 문자열이어야 합니다.');
+      throw const FormatException('source.sourceVersion에는 문자열을 입력해 주세요.');
     }
     if (contentVersion == null) {
-      throw const FormatException('source.contentVersion 값은 정수여야 합니다.');
+      throw const FormatException('source.contentVersion에는 정수를 입력해 주세요.');
     }
     for (final entry in {
       'source.sourceId': sourceId,
@@ -197,11 +197,11 @@ class ContentSource {
       'source.excerpt': excerpt,
     }.entries) {
       if (entry.value != null && entry.value is! String) {
-        throw FormatException('${entry.key} 값은 문자열이어야 합니다.');
+        throw FormatException('문자열을 입력해 주세요: ${entry.key}');
       }
     }
     if (pageNumber != null && pageNumber <= 0) {
-      throw const FormatException('source.pageNumber 값은 양의 정수여야 합니다.');
+      throw const FormatException('source.pageNumber에는 1 이상의 정수를 입력해 주세요.');
     }
     return ContentSource(
       name: name,

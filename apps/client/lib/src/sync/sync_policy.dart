@@ -115,7 +115,7 @@ class SyncItemComparison {
         section.trim().isEmpty ||
         recordId is! String ||
         recordId.trim().isEmpty) {
-      throw const FormatException('동기화 비교 항목이 올바르지 않습니다.');
+      throw const FormatException('동기화 비교 항목을 읽을 수 없어요.');
     }
     return SyncItemComparison(
       section: section,
@@ -177,7 +177,7 @@ class SyncHistoryEntry {
         id.trim().isEmpty ||
         startedAt == null ||
         endedAt == null) {
-      throw const FormatException('동기화 이력이 올바르지 않습니다.');
+      throw const FormatException('동기화 이력을 읽을 수 없어요.');
     }
     return SyncHistoryEntry(
       id: id,
@@ -239,7 +239,7 @@ class SyncRecoveryPoint {
         createdAt == null ||
         local is! Map ||
         merged is! Map) {
-      throw const FormatException('동기화 복구 지점이 올바르지 않습니다.');
+      throw const FormatException('동기화 복구 지점을 읽을 수 없어요.');
     }
     return SyncRecoveryPoint(
       id: id,
@@ -280,7 +280,7 @@ class SyncCompletionReceipt {
         completedAt == null ||
         fingerprint is! String ||
         !RegExp(r'^[a-f0-9]{64}$').hasMatch(fingerprint)) {
-      throw const FormatException('동기화 완료 영수증이 올바르지 않습니다.');
+      throw const FormatException('동기화 완료 기록을 읽을 수 없어요.');
     }
     return SyncCompletionReceipt(
       operationId: operationId,

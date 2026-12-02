@@ -67,7 +67,7 @@ class DeviceNotificationPreferences {
   }) => switch (lockScreenContent) {
     NotificationLockScreenContent.hidden => (
       title: 'Sprache',
-      body: '학습 알림이 도착했습니다.',
+      body: '알림이 있어요.',
     ),
     NotificationLockScreenContent.generic => (
       title: '학습할 시간이에요',

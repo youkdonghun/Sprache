@@ -52,7 +52,7 @@ class ImportReviewDraft {
         hash == null ||
         !RegExp(r'^[a-fA-F0-9]{64}$').hasMatch(hash) ||
         updatedAt == null) {
-      throw const FormatException('가져오기 검토 초안이 올바르지 않습니다.');
+      throw const FormatException('가져오기 검토 내용을 읽을 수 없어요.');
     }
     final mapping = <String, String>{};
     if (json['columnMapping'] case final Map<Object?, Object?> raw) {

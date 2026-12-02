@@ -81,11 +81,11 @@ class ExamPackCatalogService {
     final response = await _get(catalogUri, catalogTimeout);
     if (response.statusCode != 200) {
       throw ExamPackCatalogException(
-        '시험팩 목록을 불러오지 못했습니다. (${response.statusCode})',
+        '시험팩 목록을 불러오지 못했어요. (HTTP ${response.statusCode})',
       );
     }
     if (response.bodyBytes.length > maxCatalogBytes) {
-      throw const ExamPackCatalogException('시험팩 목록이 허용 크기를 넘었습니다.');
+      throw const ExamPackCatalogException('시험팩 목록이 크기 제한을 넘었어요.');
     }
     final json = _decode(response.bodyBytes, '시험팩 목록');
     if (_int(json, 'schemaVersion') != 1) {
@@ -93,28 +93,28 @@ class ExamPackCatalogService {
     }
     final rawPacks = json['packs'];
     if (rawPacks is! List<Object?> || rawPacks.length > 100) {
-      throw const ExamPackCatalogException('시험팩 목록이 올바르지 않습니다.');
+      throw const ExamPackCatalogException('시험팩 목록의 형식을 확인해 주세요.');
     }
     final ids = <String>{};
     final packs = <ExamPackDescriptor>[];
     for (final raw in rawPacks) {
       if (raw is! Map) {
-        throw const ExamPackCatalogException('시험팩 정보가 올바르지 않습니다.');
+        throw const ExamPackCatalogException('시험팩 정보의 형식을 확인해 주세요.');
       }
       final value = Map<String, Object?>.from(raw);
       final id = _string(value, 'id', 80);
       if (!RegExp(r'^[a-z0-9][a-z0-9._-]{0,79}$').hasMatch(id) ||
           !ids.add(id)) {
-        throw ExamPackCatalogException('시험팩 ID가 올바르지 않습니다: $id');
+        throw ExamPackCatalogException('시험팩 ID를 확인해 주세요: $id');
       }
       if (_string(value, 'language', 16) != 'en') {
-        throw const ExamPackCatalogException('현재 시험팩은 영어만 지원합니다.');
+        throw const ExamPackCatalogException('현재 시험팩은 영어만 지원해요.');
       }
       final path = _string(value, 'path', 240);
       _validatePath(path);
       final sha = _string(value, 'sha256', 64).toLowerCase();
       if (!RegExp(r'^[0-9a-f]{64}$').hasMatch(sha)) {
-        throw ExamPackCatalogException('$id 시험팩 확인 정보가 올바르지 않습니다.');
+        throw ExamPackCatalogException('$id 시험팩의 확인 정보를 읽을 수 없어요.');
       }
       final count = _int(value, 'questionCount');
       final size = _int(value, 'sizeBytes');
@@ -124,7 +124,7 @@ class ExamPackCatalogService {
           size < 1 ||
           size > maxPackBytes ||
           revision < 1) {
-        throw ExamPackCatalogException('$id 시험팩 크기 또는 문제 수가 올바르지 않습니다.');
+        throw ExamPackCatalogException('$id 시험팩의 크기나 문제 수를 확인해 주세요.');
       }
       packs.add(
         ExamPackDescriptor(
@@ -154,14 +154,16 @@ class ExamPackCatalogService {
     final uri = _resolve(descriptor.path);
     final response = await _get(uri, downloadTimeout);
     if (response.statusCode != 200) {
-      throw ExamPackCatalogException('시험팩을 받지 못했습니다. (${response.statusCode})');
+      throw ExamPackCatalogException(
+        '시험팩을 받지 못했어요. (HTTP ${response.statusCode})',
+      );
     }
     final bytes = response.bodyBytes;
     if (bytes.length != descriptor.sizeBytes || bytes.length > maxPackBytes) {
       throw const ExamPackCatalogException('시험팩 파일 크기가 목록과 다릅니다.');
     }
     if (sha256.convert(bytes).toString() != descriptor.sha256) {
-      throw const ExamPackCatalogException('시험팩 무결성 확인에 실패했습니다.');
+      throw const ExamPackCatalogException('시험팩 파일이 올바른지 확인하지 못했어요.');
     }
     final pack = ExamPack.fromJson(_decode(bytes, '시험팩'));
     if (pack.id != descriptor.id ||
@@ -182,7 +184,7 @@ class ExamPackCatalogService {
           .get(uri, headers: const {'accept': 'application/json'})
           .timeout(timeout);
     } on TimeoutException {
-      throw const ExamPackCatalogException('연결 시간이 초과됐습니다.');
+      throw const ExamPackCatalogException('연결 시간이 초과됐어요.');
     } on http.ClientException {
       throw const ExamPackCatalogException('인터넷 연결을 확인해 주세요.');
     }
@@ -194,7 +196,7 @@ class ExamPackCatalogService {
       if (value is! Map) throw const FormatException();
       return Map<String, Object?>.from(value);
     } on Object {
-      throw ExamPackCatalogException('$label JSON을 해석하지 못했습니다.');
+      throw ExamPackCatalogException('$label JSON을 읽지 못했어요.');
     }
   }
 
@@ -217,13 +219,13 @@ class ExamPackCatalogService {
         path.contains('\\') ||
         !path.endsWith('.json') ||
         uri.pathSegments.any((segment) => segment.isEmpty || segment == '..')) {
-      throw const ExamPackCatalogException('시험팩 경로가 안전하지 않습니다.');
+      throw const ExamPackCatalogException('시험팩 파일 경로를 확인해 주세요.');
     }
   }
 
   void _ensureHttps(Uri uri) {
     if (uri.scheme != 'https' || uri.host.isEmpty || uri.userInfo.isNotEmpty) {
-      throw const ExamPackCatalogException('시험팩은 안전한 HTTPS 주소만 지원합니다.');
+      throw const ExamPackCatalogException('시험팩 주소는 HTTPS여야 해요.');
     }
   }
 
@@ -232,7 +234,7 @@ class ExamPackCatalogService {
     if (value is! String ||
         value.trim().isEmpty ||
         value.runes.length > maximum) {
-      throw ExamPackCatalogException('$key 값이 올바르지 않습니다.');
+      throw ExamPackCatalogException('$key 값을 확인해 주세요.');
     }
     return value.trim();
   }
@@ -240,7 +242,7 @@ class ExamPackCatalogService {
   int _int(Map<String, Object?> json, String key) {
     final value = json[key];
     if (value is! num || !value.isFinite || value != value.roundToDouble()) {
-      throw ExamPackCatalogException('$key 값은 정수여야 합니다.');
+      throw ExamPackCatalogException('$key 값에는 정수를 입력해 주세요.');
     }
     return value.toInt();
   }

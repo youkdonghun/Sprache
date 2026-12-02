@@ -108,7 +108,7 @@ class ExamSchedule {
   factory ExamSchedule.fromJson(Map<String, Object?> json) {
     final targetDate = DateTime.tryParse(json['targetDate'] as String? ?? '');
     if (targetDate == null) {
-      throw const FormatException('시험 목표일이 올바르지 않습니다.');
+      throw const FormatException('시험 목표 날짜를 확인해 주세요.');
     }
     return ExamSchedule(
       targetDate: targetDate.toUtc(),

@@ -53,10 +53,10 @@ class _IoReleaseUpdateInstaller implements ReleaseUpdateInstaller {
             '설정에서 “이 출처 허용”을 켠 뒤 설치 버튼을 다시 눌러 주세요.',
           );
         }
-        throw const ReleaseUpdateException('Android 설치 화면을 열지 못했습니다.');
+        throw const ReleaseUpdateException('Android 설치 화면을 열지 못했어요.');
       }
       return ReleaseInstallResult(
-        message: 'Android 설치 화면을 열었습니다.',
+        message: 'Android 설치 화면을 열었어요.',
         downloadedPath: file.path,
       );
     }
@@ -68,13 +68,13 @@ class _IoReleaseUpdateInstaller implements ReleaseUpdateInstaller {
         mode: ProcessStartMode.detached,
       );
     } on ProcessException {
-      throw const ReleaseUpdateException('Windows 설치 프로그램을 열지 못했습니다.');
+      throw const ReleaseUpdateException('Windows 설치 프로그램을 열지 못했어요.');
     }
     if (process.pid <= 0) {
-      throw const ReleaseUpdateException('Windows 설치 프로그램을 열지 못했습니다.');
+      throw const ReleaseUpdateException('Windows 설치 프로그램을 열지 못했어요.');
     }
     return ReleaseInstallResult(
-      message: '설치 화면을 열었습니다. Sprache를 닫고 업데이트를 진행해 주세요.',
+      message: '설치 화면을 열었어요. Sprache를 닫고 업데이트를 진행해 주세요.',
       downloadedPath: file.path,
     );
   }
@@ -98,13 +98,15 @@ class _IoReleaseUpdateInstaller implements ReleaseUpdateInstaller {
       ..headers['Accept'] = 'application/octet-stream';
     http.StreamedResponse response;
     try {
-      response = await _client.send(request).timeout(const Duration(seconds: 30));
+      response = await _client
+          .send(request)
+          .timeout(const Duration(seconds: 30));
     } catch (_) {
-      throw const ReleaseUpdateException('업데이트 다운로드를 시작하지 못했습니다.');
+      throw const ReleaseUpdateException('업데이트 다운로드를 시작하지 못했어요.');
     }
     if (response.statusCode != 200) {
       throw ReleaseUpdateException(
-        '업데이트 파일이 ${response.statusCode} 응답을 반환했습니다.',
+        '업데이트 파일을 받지 못했어요. (HTTP ${response.statusCode})',
       );
     }
     if (response.contentLength case final contentLength?) {
@@ -128,7 +130,7 @@ class _IoReleaseUpdateInstaller implements ReleaseUpdateInstaller {
       )) {
         received += chunk.length;
         if (received > expectedSize) {
-          throw const ReleaseUpdateException('업데이트 파일이 예상 크기를 넘었습니다.');
+          throw const ReleaseUpdateException('업데이트 파일이 예상 크기를 넘었어요.');
         }
         digestInput.add(chunk);
         sink.add(chunk);
@@ -142,10 +144,10 @@ class _IoReleaseUpdateInstaller implements ReleaseUpdateInstaller {
       if (received != expectedSize ||
           digestValues.length != 1 ||
           digestValues.single.toString() != expectedHash) {
-        throw const ReleaseUpdateException('업데이트 파일 무결성 확인에 실패했습니다.');
+        throw const ReleaseUpdateException('업데이트 파일이 올바른지 확인하지 못했어요.');
       }
       if (await finalFile.exists()) await finalFile.delete();
-      return partialFile.rename(finalFile.path);
+      return await partialFile.rename(finalFile.path);
     } catch (error) {
       if (!digestClosed) {
         try {
@@ -163,15 +165,18 @@ class _IoReleaseUpdateInstaller implements ReleaseUpdateInstaller {
       }
       if (await partialFile.exists()) await partialFile.delete();
       if (error is ReleaseUpdateException) rethrow;
-      throw const ReleaseUpdateException('업데이트 다운로드가 중단됐습니다.');
+      throw const ReleaseUpdateException('업데이트 다운로드가 중단됐어요.');
     }
   }
 
   @override
   Future<ReleaseInstallResult> openReleasePage(Uri releasePageUrl) async {
-    if (!await launchUrl(releasePageUrl, mode: LaunchMode.externalApplication)) {
-      throw const ReleaseUpdateException('릴리스 페이지를 열지 못했습니다.');
+    if (!await launchUrl(
+      releasePageUrl,
+      mode: LaunchMode.externalApplication,
+    )) {
+      throw const ReleaseUpdateException('릴리스 페이지를 열지 못했어요.');
     }
-    return const ReleaseInstallResult(message: '릴리스 페이지를 열었습니다.');
+    return const ReleaseInstallResult(message: '릴리스 페이지를 열었어요.');
   }
 }

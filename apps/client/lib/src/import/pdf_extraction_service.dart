@@ -154,7 +154,7 @@ class PdfrxPdfExtractionService implements PdfExtractionService {
     if (request.bytes.length > PdfImportLimits.maxFileBytes) {
       throw const PdfExtractionException(
         PdfExtractionFailure.limitExceeded,
-        'PDF는 20MB 이하만 가져올 수 있습니다.',
+        'PDF는 20MB 이하만 가져올 수 있어요.',
       );
     }
     if (request.bytes.length < 5 ||
@@ -165,7 +165,7 @@ class PdfrxPdfExtractionService implements PdfExtractionService {
         request.bytes[4] != 0x2d) {
       throw const PdfExtractionException(
         PdfExtractionFailure.damaged,
-        'PDF를 읽지 못했습니다. 파일이 손상되지 않았는지 확인해 주세요.',
+        'PDF를 읽지 못했어요. 파일이 손상되지 않았는지 확인해 주세요.',
       );
     }
     cancellationToken?.throwIfCancelled();
@@ -184,7 +184,7 @@ class PdfrxPdfExtractionService implements PdfExtractionService {
       if (document.pages.length > PdfImportLimits.maxPages) {
         throw const PdfExtractionException(
           PdfExtractionFailure.limitExceeded,
-          'PDF는 최대 500페이지만 분석할 수 있습니다.',
+          'PDF는 최대 500페이지만 분석할 수 있어요.',
         );
       }
       final pages = <PdfExtractedPage>[];
@@ -197,7 +197,7 @@ class PdfrxPdfExtractionService implements PdfExtractionService {
         if (extractedCharacters > PdfImportLimits.maxExtractedCharacters) {
           throw const PdfExtractionException(
             PdfExtractionFailure.limitExceeded,
-            '추출된 본문이 200만 자를 넘어 분석을 중단했습니다.',
+            '추출한 본문이 200만 자를 넘어 분석을 멈췄어요.',
           );
         }
         pages.add(PdfExtractedPage(pageNumber: index + 1, text: text));
@@ -211,7 +211,7 @@ class PdfrxPdfExtractionService implements PdfExtractionService {
       if (pages.every((page) => page.text.trim().isEmpty)) {
         throw const PdfExtractionException(
           PdfExtractionFailure.scanned,
-          '텍스트를 찾지 못했습니다. 스캔 PDF의 OCR은 아직 지원하지 않습니다.',
+          'PDF에서 글자를 찾지 못했어요. 스캔한 PDF의 글자 인식은 아직 지원하지 않아요.',
         );
       }
       final fingerprint = sha256.convert(request.bytes).toString();
@@ -238,7 +238,7 @@ class PdfrxPdfExtractionService implements PdfExtractionService {
     } catch (_) {
       throw const PdfExtractionException(
         PdfExtractionFailure.damaged,
-        'PDF를 읽지 못했습니다. 파일이 손상되지 않았는지 확인해 주세요.',
+        'PDF를 읽지 못했어요. 파일이 손상되지 않았는지 확인해 주세요.',
       );
     } finally {
       document?.dispose();

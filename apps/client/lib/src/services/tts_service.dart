@@ -281,7 +281,7 @@ class TtsService {
     final normalized = text.trim();
     if (normalized.isEmpty) {
       return Future<TtsVoiceSelection>.error(
-        const FormatException('재생할 문장이 비어 있습니다.'),
+        const FormatException('재생할 문장이 비어 있어요.'),
       );
     }
     final generation = ++_speechGeneration;

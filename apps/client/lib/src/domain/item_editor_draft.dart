@@ -40,7 +40,7 @@ class ItemEditorDraft {
     if (subjectId is! String ||
         kindName is! String ||
         baseFingerprint is! String) {
-      throw const FormatException('전체 편집기 초안의 필수 정보가 없습니다.');
+      throw const FormatException('편집 중인 학습 자료에 필수 정보가 없어요.');
     }
     final kind = LearningItemKind.values.firstWhere(
       (value) => value.name == kindName,

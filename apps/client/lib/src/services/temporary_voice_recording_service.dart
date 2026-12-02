@@ -128,7 +128,7 @@ class DeviceTemporaryVoiceRecordingService
   Future<void> play() async {
     final recordedPath = _recordingPath;
     if (recordedPath == null || !await File(recordedPath).exists()) {
-      throw const FileSystemException('임시 발음 녹음 파일을 찾을 수 없습니다.');
+      throw const FileSystemException('임시 발음 녹음 파일을 찾을 수 없어요.');
     }
     await _player.stop();
     final completed = _player.onPlayerComplete.first;
