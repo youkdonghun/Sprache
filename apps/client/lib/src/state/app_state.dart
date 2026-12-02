@@ -1719,13 +1719,12 @@ class AppController extends StateNotifier<AppState> {
   }
 
   /// Keeps the no-login first lesson accessible across app restarts.
-  void startGuestPreview() {
+  Future<void> startGuestPreview() async {
     if (state.preferences.guestPreviewStarted) return;
     final preferences = state.preferences.copyWith(guestPreviewStarted: true);
+    await _serializePersistenceWrite(() => _store.savePreferences(preferences));
+    if (!mounted) return;
     state = state.copyWith(preferences: preferences);
-    _enqueueUnawaitedPersistenceWrite(
-      () => _store.savePreferences(preferences),
-    );
   }
 
   void updatePreferences(StudyPreferences preferences) {

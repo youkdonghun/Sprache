@@ -91,6 +91,36 @@ void main() {
     expect(cancelledConnection.pullCount, 0);
   });
 
+  testWidgets('guest preview remains at the gate when local save fails', (
+    tester,
+  ) async {
+    final store = _FailingPreferenceStore();
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          studyStoreProvider.overrideWithValue(store),
+          appConfigProvider.overrideWithValue(
+            const AppConfig(
+              googleAndroidClientId: '',
+              googleDesktopClientId: '',
+              googleServerClientId: '',
+              appEnvironment: 'test',
+              mockMode: false,
+            ),
+          ),
+        ],
+        child: const SpracheApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    store.failSaves = true;
+    await tester.tap(find.byKey(const Key('start-guest-preview')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('start-guest-preview')), findsOneWidget);
+    expect(find.textContaining('체험 상태를 저장하지 못했어요'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets(
     'Windows explains loopback and shows the current Google connection step',
     (tester) async {
@@ -250,6 +280,16 @@ void main() {
     expect(find.textContaining('private study content'), findsNothing);
     expect(tester.takeException(), isNull);
   });
+}
+
+class _FailingPreferenceStore extends MemoryStudyStore {
+  bool failSaves = false;
+
+  @override
+  Future<void> savePreferences(StudyPreferences preferences) async {
+    if (failSaves) throw StateError('Local storage unavailable');
+    await super.savePreferences(preferences);
+  }
 }
 
 class _CancelledConnectionService implements GoogleConnectionService {

@@ -6,17 +6,25 @@ import '../domain/study_preferences.dart';
 import '../state/app_state.dart';
 import '../state/connection_state.dart';
 
-class DriveConnectionGate extends ConsumerWidget {
+class DriveConnectionGate extends ConsumerStatefulWidget {
   const DriveConnectionGate({super.key, required this.child});
 
   final Widget child;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<DriveConnectionGate> createState() =>
+      _DriveConnectionGateState();
+}
+
+class _DriveConnectionGateState extends ConsumerState<DriveConnectionGate> {
+  bool _saveError = false;
+
+  @override
+  Widget build(BuildContext context) {
     final config = ref.watch(appConfigProvider);
     // Widget tests and the explicit mock/demo build keep their deterministic
     // in-memory workflow.
-    if (config.mockMode) return child;
+    if (config.mockMode) return widget.child;
     final app = ref.watch(appControllerProvider);
     final connection = ref.watch(connectionControllerProvider);
     // A local preview can be opened before Drive authorization. A linked user
@@ -26,7 +34,7 @@ class DriveConnectionGate extends ConsumerWidget {
     // sync/reconnect. The persisted binding is enough to open the app offline.
     if (app.isHydrated &&
         app.learnerAccessStage != LearnerAccessStage.awaitingChoice) {
-      return child;
+      return widget.child;
     }
 
     final busy = connection.busy || !app.isHydrated;
@@ -144,6 +152,16 @@ class DriveConnectionGate extends ConsumerWidget {
                           ),
                         ),
                       ],
+                      if (_saveError) ...[
+                        const SizedBox(height: 12),
+                        Text(
+                          '체험 상태를 저장하지 못했어요. 다시 시도해 주세요.',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: Theme.of(context).colorScheme.error,
+                          ),
+                        ),
+                      ],
                       const SizedBox(height: 20),
                       FilledButton.icon(
                         key: const Key('required-google-drive-connect'),
@@ -160,9 +178,16 @@ class DriveConnectionGate extends ConsumerWidget {
                         key: const Key('start-guest-preview'),
                         onPressed: busy
                             ? null
-                            : () => ref
-                                  .read(appControllerProvider.notifier)
-                                  .startGuestPreview(),
+                            : () async {
+                                try {
+                                  await ref
+                                      .read(appControllerProvider.notifier)
+                                      .startGuestPreview();
+                                } on Object {
+                                  if (mounted)
+                                    setState(() => _saveError = true);
+                                }
+                              },
                         child: const Text('로그인 없이 3문제 체험'),
                       ),
                     ],
