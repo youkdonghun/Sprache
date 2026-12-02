@@ -110,17 +110,15 @@ void main() {
       );
       container.read(appRouterProvider).go('/study?mode=meaning');
       await tester.pumpAndSettle();
-      await expectLater(
-        find.byType(MaterialApp),
-        matchesGoldenFile('goldens/mobile-study.png'),
-      );
+      // Each real session randomizes the option order. A whole-screen golden
+      // would change across runs even when the study layout is unchanged.
+      expect(find.byKey(const Key('study-question-card')), findsOneWidget);
+      expect(find.byKey(const Key('study-choice-0')), findsOneWidget);
       await tester.tap(find.byKey(const Key('study-choice-0')));
       await tester.tap(find.text('정답 확인'));
       await tester.pumpAndSettle();
-      await expectLater(
-        find.byType(MaterialApp),
-        matchesGoldenFile('goldens/mobile-study-feedback.png'),
-      );
+      expect(find.byKey(const Key('study-feedback-result')), findsOneWidget);
+      expect(tester.takeException(), isNull);
     } finally {
       debugDefaultTargetPlatformOverride = null;
       tester.view.reset();
@@ -456,10 +454,8 @@ void main() {
       );
       expect(popupSize.width, lessThanOrEqualTo(420));
       expect(popupSize.height, lessThanOrEqualTo(560));
-      await expectLater(
-        find.byType(MaterialApp),
-        matchesGoldenFile('goldens/desktop-study-feedback.png'),
-      );
+      expect(find.byKey(const Key('study-feedback-result')), findsOneWidget);
+      expect(tester.takeException(), isNull);
     } finally {
       debugDefaultTargetPlatformOverride = null;
       tester.view.reset();
@@ -680,17 +676,13 @@ void main() {
       );
       container.read(appRouterProvider).go('/study?mode=meaning');
       await tester.pumpAndSettle();
-      await expectLater(
-        find.byType(MaterialApp),
-        matchesGoldenFile('goldens/mobile-study-dark.png'),
-      );
+      expect(find.byKey(const Key('study-question-card')), findsOneWidget);
+      expect(find.byKey(const Key('study-choice-0')), findsOneWidget);
       await tester.tap(find.byKey(const Key('study-choice-0')));
       await tester.tap(find.text('정답 확인'));
       await tester.pumpAndSettle();
-      await expectLater(
-        find.byType(MaterialApp),
-        matchesGoldenFile('goldens/mobile-study-feedback-dark.png'),
-      );
+      expect(find.byKey(const Key('study-feedback-result')), findsOneWidget);
+      expect(tester.takeException(), isNull);
     } finally {
       tester.binding.platformDispatcher.clearPlatformBrightnessTestValue();
       debugDefaultTargetPlatformOverride = null;

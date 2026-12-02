@@ -1027,7 +1027,7 @@ void main() {
       expect(find.byKey(const Key('pronunciation-mic')), findsOneWidget);
       await tester.tap(find.byKey(const Key('pronunciation-score-disclosure')));
       await tester.pumpAndSettle();
-      expect(find.textContaining('글자 일치도'), findsOneWidget);
+      expect(find.textContaining('글자가 얼마나 같은지'), findsOneWidget);
       expect(tester.takeException(), isNull);
     } finally {
       debugDefaultTargetPlatformOverride = null;
