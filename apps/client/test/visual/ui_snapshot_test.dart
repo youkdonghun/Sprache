@@ -13,6 +13,7 @@ import 'package:sprache/src/routing/app_router.dart';
 import 'package:sprache/src/services/app_clock.dart';
 import 'package:sprache/src/services/window_workspace_service.dart';
 import 'package:sprache/src/state/app_state.dart';
+import 'package:sprache/src/widgets/shura_character.dart';
 
 DateTime _goldenNow() => DateTime(2026, 7, 27, 10);
 
@@ -55,6 +56,17 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
+      final shura = find.byType(ShuraCharacter);
+      if (shura.evaluate().isNotEmpty) {
+        final pose = tester.widget<ShuraCharacter>(shura).pose;
+        await tester.runAsync(
+          () => precacheImage(
+            AssetImage('assets/shura/${pose.asset}'),
+            tester.element(shura),
+          ),
+        );
+        await tester.pumpAndSettle();
+      }
       await expectLater(
         find.byType(MaterialApp),
         matchesGoldenFile('goldens/mobile-home.png'),

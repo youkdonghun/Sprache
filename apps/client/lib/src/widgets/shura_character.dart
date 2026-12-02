@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -72,6 +73,8 @@ class ShuraCharacter extends StatefulWidget {
 class _ShuraCharacterState extends State<ShuraCharacter>
     with SingleTickerProviderStateMixin, WidgetsBindingObserver {
   late final AnimationController _motion;
+  Timer? _idlePulseTimer;
+  int _motionGeneration = 0;
 
   @override
   void initState() {
@@ -98,24 +101,39 @@ class _ShuraCharacterState extends State<ShuraCharacter>
     if (state == AppLifecycleState.resumed) {
       _play();
     } else {
+      _idlePulseTimer?.cancel();
+      _motionGeneration++;
       _motion.stop();
     }
   }
 
   void _play() {
+    _idlePulseTimer?.cancel();
+    final generation = ++_motionGeneration;
     if (widget.reduceMotion) {
       _motion.stop();
       _motion.value = 1;
     } else if (widget.pose == ShuraPose.idle ||
         widget.pose == ShuraPose.thinking) {
-      _motion.repeat(reverse: true);
+      _pulse(generation);
+      _idlePulseTimer = Timer.periodic(const Duration(seconds: 4), (_) {
+        if (mounted && generation == _motionGeneration) _pulse(generation);
+      });
     } else {
       _motion.forward(from: 0);
     }
   }
 
+  void _pulse(int generation) {
+    _motion.forward(from: 0).whenCompleteOrCancel(() {
+      if (mounted && generation == _motionGeneration) _motion.reverse();
+    });
+  }
+
   @override
   void dispose() {
+    _idlePulseTimer?.cancel();
+    _motionGeneration++;
     WidgetsBinding.instance.removeObserver(this);
     _motion.dispose();
     super.dispose();

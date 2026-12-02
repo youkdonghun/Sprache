@@ -34,4 +34,25 @@ void main() {
       expect(find.byType(ShuraCharacter), findsOneWidget);
     }
   });
+
+  testWidgets('idle pose moves in short pulses and settles between them', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(
+          body: Center(child: ShuraCharacter(pose: ShuraPose.idle)),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final image = find.byType(Image).first;
+    final restingPosition = tester.getTopLeft(image);
+
+    await tester.pump(const Duration(seconds: 4));
+    await tester.pump(const Duration(milliseconds: 325));
+    expect(tester.getTopLeft(image).dy, lessThan(restingPosition.dy));
+    await tester.pumpAndSettle();
+    expect(tester.getTopLeft(image).dy, closeTo(restingPosition.dy, 0.1));
+  });
 }
