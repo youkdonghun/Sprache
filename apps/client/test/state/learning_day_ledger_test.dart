@@ -31,15 +31,63 @@ void main() {
       await controller.finishSession(completed('first-lesson', day));
       expect(controller.state.learningDayEvents, hasLength(1));
       expect(controller.state.streakDays, 1);
+      expect(controller.state.totalXp, 10);
       controller.dispose();
 
       final restarted = AppController(store);
       await Future<void>.delayed(Duration.zero);
       expect(restarted.state.learningDayEvents, hasLength(1));
       expect(restarted.state.streakDays, 1);
+      expect(restarted.state.totalXp, 10);
       restarted.dispose();
     },
   );
+
+  test('two offline devices grant same-day attendance XP only once', () async {
+    final day = DateTime(2026, 12, 3, 12);
+    final left = AppController(MemoryStudyStore());
+    final right = AppController(MemoryStudyStore());
+    await Future<void>.delayed(Duration.zero);
+    await Future<void>.delayed(Duration.zero);
+    left.recordAnswer(
+      item: left.selectedItems.first,
+      correct: true,
+      studiedAt: day,
+      exerciseType: 'meaning',
+    );
+    right.recordAnswer(
+      item: right.selectedItems.first,
+      correct: true,
+      studiedAt: day,
+      exerciseType: 'meaning',
+    );
+    await left.finishSession(completed('left-lesson', day));
+    await right.finishSession(completed('right-lesson', day));
+    expect(left.state.totalXp, 20);
+    expect(right.state.totalXp, 20);
+
+    final leftSnapshot = left.exportSyncSnapshot();
+    final rightSnapshot = right.exportSyncSnapshot();
+    await left.mergeRemoteSnapshot(rightSnapshot, markDriveConnected: false);
+    await right.mergeRemoteSnapshot(leftSnapshot, markDriveConnected: false);
+    expect(left.state.totalXp, 30);
+    expect(right.state.totalXp, 30);
+    expect(
+      left.state.learningDayEvents.map((event) => event.learningDate).toSet(),
+      hasLength(1),
+    );
+    expect(
+      right.state.learningDayEvents.map((event) => event.learningDate).toSet(),
+      hasLength(1),
+    );
+    await left.mergeRemoteSnapshot(
+      right.exportSyncSnapshot(),
+      markDriveConnected: false,
+    );
+    expect(left.state.totalXp, 30);
+    left.dispose();
+    right.dispose();
+  });
 
   test(
     'two offline devices merge distinct learning dates without max streak',
@@ -58,6 +106,7 @@ void main() {
       expect(left.state.learningDayEvents, hasLength(2));
       expect(left.state.streakDays, 2);
       expect(left.state.longestStreakDays, 2);
+      expect(left.state.totalXp, 20);
       await left.mergeRemoteSnapshot(remote, markDriveConnected: false);
       expect(left.state.learningDayEvents, hasLength(2));
       left.dispose();

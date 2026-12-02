@@ -2893,6 +2893,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen>
       final receipt = StudyCompletionReceipt.fromState(
         savedAt: _sessionSavedAt,
         earnedXp: _sessionXp,
+        attendanceBonusXp: _attendanceAwardedThisSession ? 10 : 0,
         streakDays: completionState.currentStreakDaysAt(_now),
         driveConnected: completionState.driveConnected,
         pendingSyncCount:
@@ -5594,6 +5595,11 @@ class _CompletionReceiptCard extends StatelessWidget {
                       avatar: const Icon(Icons.bolt_rounded, size: 18),
                       label: Text('+${receipt.earnedXp} XP'),
                     ),
+                    if (receipt.attendanceBonusXp > 0)
+                      Chip(
+                        avatar: const Icon(Icons.stars_rounded, size: 18),
+                        label: Text('출석 +${receipt.attendanceBonusXp} XP'),
+                      ),
                     Chip(
                       avatar: const Icon(
                         Icons.local_fire_department_rounded,

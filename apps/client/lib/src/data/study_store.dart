@@ -1778,7 +1778,7 @@ Map<String, int> _safeXpMap(Object? raw, {int maximumEntries = 200}) {
 Map<String, int> _safeXpLedger(Object? raw) {
   if (raw is! Map) return const {};
   final values = <String, int>{};
-  for (final entry in raw.entries.take(500)) {
+  for (final entry in raw.entries.take(5000)) {
     final key = _safeReplicaId(entry.key);
     final value = entry.value;
     if (key == null ||

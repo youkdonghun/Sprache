@@ -68,6 +68,8 @@ void main() {
     await controller.flushPendingWrites();
     expect(find.text('연속 1일'), findsOneWidget);
     expect(controller.state.learningDayEvents, hasLength(1));
+    expect(controller.state.totalXp, 40);
+    expect(find.text('출석 +10 XP'), findsOneWidget);
     expect(
       tester.widget<ShuraCharacter>(find.byType(ShuraCharacter)).reduceMotion,
       isTrue,

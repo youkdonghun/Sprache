@@ -6,6 +6,7 @@ void main() {
     final local = StudyCompletionReceipt.fromState(
       savedAt: DateTime.utc(2026, 8, 2, 5, 6, 7),
       earnedXp: 15,
+      attendanceBonusXp: 10,
       streakDays: 4,
       driveConnected: false,
       pendingSyncCount: 0,
@@ -36,6 +37,7 @@ void main() {
     expect(locked.syncLabel, contains('동기화 일시 중지'));
     expect(pending.localSaveLabel, '기기에 저장 완료');
     expect(local.semanticsLabel, contains('획득 15 XP'));
+    expect(local.semanticsLabel, contains('출석 보너스 10 XP'));
     expect(local.semanticsLabel, contains('연속 학습 4일'));
     expect(pending.semanticsLabel, isNot(contains('Drive')));
   });

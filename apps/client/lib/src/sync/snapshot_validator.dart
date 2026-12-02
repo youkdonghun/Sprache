@@ -79,8 +79,12 @@ class SyncSnapshotValidator {
     }
     final xpByReplica = profile['xpByReplica'];
     if (xpByReplica != null) {
-      if (xpByReplica is! Map || xpByReplica.length > 500) {
-        _add(issues, r'$.profile.xpByReplica', '기기별 XP는 최대 500개 기기의 객체여야 해요.');
+      if (xpByReplica is! Map || xpByReplica.length > 5000) {
+        _add(
+          issues,
+          r'$.profile.xpByReplica',
+          'XP 기록은 최대 5,000개 항목까지 저장할 수 있어요.',
+        );
       } else {
         for (final entry in xpByReplica.entries) {
           final key = entry.key;

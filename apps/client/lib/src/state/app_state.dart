@@ -2774,11 +2774,25 @@ class AppController extends StateNotifier<AppState> {
       session,
       firstLesson: firstLesson,
     );
-    final events = qualifies
-        ? _learningDayPolicy.merge(state.learningDayEvents, [
-            _learningDayPolicy.eventFor(session, firstLesson: firstLesson),
-          ])
-        : state.learningDayEvents;
+    final attendanceEvent = qualifies
+        ? _learningDayPolicy.eventFor(session, firstLesson: firstLesson)
+        : null;
+    final events = attendanceEvent == null
+        ? state.learningDayEvents
+        : _learningDayPolicy.merge(state.learningDayEvents, [attendanceEvent]);
+    // A date-specific grant key merges by max across offline devices. Keeping
+    // grants in the XP ledger also lets older snapshots preserve the award.
+    final grantId = attendanceEvent == null
+        ? null
+        : 'reward-attendance-${attendanceEvent.learningDate.replaceAll('-', '')}';
+    final awardedAttendance =
+        grantId != null &&
+        !state.learningDayEvents.any(
+          (event) => event.learningDate == attendanceEvent!.learningDate,
+        );
+    final xpByReplica = awardedAttendance
+        ? Map<String, int>.unmodifiable({...state.xpByReplica, grantId: 10})
+        : state.xpByReplica;
     final latestDay = events.isEmpty
         ? null
         : events
@@ -2801,6 +2815,8 @@ class AppController extends StateNotifier<AppState> {
             .take(19),
       ],
       learningDayEvents: events,
+      xpByReplica: xpByReplica,
+      totalXp: _sumXpLedger(xpByReplica),
       streakDays: streak,
       badges: badges,
       longestStreakDays: events.isEmpty
@@ -5949,7 +5965,7 @@ int _mergeAnchoredStreakDays({
 }
 
 const _maximumXp = 1000000000;
-const _maximumXpReplicaCount = 500;
+const _maximumXpReplicaCount = 5000;
 const _legacyXpReplicaId = 'legacy';
 
 Map<String, int> _xpLedgerFromJson(Object? raw) {

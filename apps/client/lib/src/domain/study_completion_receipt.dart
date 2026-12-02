@@ -4,6 +4,7 @@ class StudyCompletionReceipt {
   const StudyCompletionReceipt({
     required this.savedAt,
     required this.earnedXp,
+    this.attendanceBonusXp = 0,
     required this.streakDays,
     required this.pendingSyncCount,
     required this.syncStatus,
@@ -12,6 +13,7 @@ class StudyCompletionReceipt {
   factory StudyCompletionReceipt.fromState({
     required DateTime? savedAt,
     required int earnedXp,
+    int attendanceBonusXp = 0,
     required int streakDays,
     required bool driveConnected,
     required int pendingSyncCount,
@@ -28,6 +30,7 @@ class StudyCompletionReceipt {
     return StudyCompletionReceipt(
       savedAt: savedAt?.toUtc(),
       earnedXp: earnedXp.clamp(0, 1000000),
+      attendanceBonusXp: attendanceBonusXp.clamp(0, 1000000),
       streakDays: streakDays.clamp(0, 1000000),
       pendingSyncCount: safePendingCount,
       syncStatus: syncStatus,
@@ -36,6 +39,7 @@ class StudyCompletionReceipt {
 
   final DateTime? savedAt;
   final int earnedXp;
+  final int attendanceBonusXp;
   final int streakDays;
   final int pendingSyncCount;
   final StudyCompletionSyncStatus syncStatus;
@@ -66,6 +70,7 @@ class StudyCompletionReceipt {
   String get semanticsLabel =>
       '로컬 저장 영수증. ${saved ? '$savedTimeLabel 저장 완료' : '저장 중'}. '
       '획득 $earnedXp XP. '
+      '${attendanceBonusXp > 0 ? '출석 보너스 $attendanceBonusXp XP. ' : ''}'
       '${streakDays > 0 ? '연속 학습 $streakDays일' : streakLabel}. '
       '$localSaveLabel.';
 }
