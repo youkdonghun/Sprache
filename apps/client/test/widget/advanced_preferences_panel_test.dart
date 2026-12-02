@@ -130,7 +130,7 @@ void main() {
     expect(experiencePreferences.motionLevel, AppMotionLevel.reduced);
     expect(experiencePreferences.reduceMotion, isFalse);
     expect(experiencePreferences.hapticsEnabled, isTrue);
-    expect(experiencePreferences.soundEffectsEnabled, isTrue);
+    expect(experiencePreferences.soundEffectsEnabled, isFalse);
     semantics.dispose();
   });
 

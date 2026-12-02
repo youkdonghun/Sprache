@@ -82,7 +82,7 @@ void main() {
           platform.spoken,
           contains('Hello. Let us learn together today.'),
         );
-        expect(find.text('미리 듣기를 재생했습니다.'), findsOneWidget);
+        expect(find.text('미리 듣기를 재생했어요.'), findsOneWidget);
 
         await tester.ensureVisible(
           find.byKey(const Key('device-sound-strength')),

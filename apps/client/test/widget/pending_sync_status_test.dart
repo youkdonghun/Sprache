@@ -183,7 +183,7 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(service.deleted, isTrue);
-        expect(find.text('Drive 연결 정보를 삭제했습니다.'), findsOneWidget);
+        expect(find.text('Drive 연결 정보를 삭제했어요.'), findsOneWidget);
         expect(tester.takeException(), isNull);
       } finally {
         debugDefaultTargetPlatformOverride = null;
