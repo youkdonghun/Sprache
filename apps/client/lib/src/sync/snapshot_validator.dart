@@ -3,6 +3,7 @@ import '../domain/app_experience_preferences.dart';
 import '../domain/dataset_capacity.dart';
 import '../domain/import_distribution.dart';
 import '../domain/language.dart';
+import '../domain/learning_day_policy.dart';
 import '../domain/learning_group.dart';
 import '../domain/learning_item_codec.dart';
 import '../domain/progress.dart';
@@ -192,6 +193,28 @@ class SyncSnapshotValidator {
       _add(issues, r'$.profile.badges', '80자 이하 문자열을 최대 100개까지 저장할 수 있습니다.');
     }
     _validateDate(profile['lastStudyDate'], r'$.profile.lastStudyDate', issues);
+    final learningDays = profile['learningDayEvents'];
+    if (learningDays != null) {
+      if (learningDays is! List || learningDays.length > 20000) {
+        _add(
+          issues,
+          r'$.profile.learningDayEvents',
+          '학습일 기록은 최대 20,000개 배열이어야 합니다.',
+        );
+      } else {
+        final ids = <String>{};
+        for (var index = 0; index < learningDays.length; index++) {
+          final event = LearningDayEvent.tryParse(learningDays[index]);
+          if (event == null || !ids.add(event.eventId)) {
+            _add(
+              issues,
+              '\$.profile.learningDayEvents[$index]',
+              '학습일 기록 형식 또는 고유 ID가 올바르지 않습니다.',
+            );
+          }
+        }
+      }
+    }
   }
 
   void _validateSettings(Object? raw, List<SnapshotValidationIssue> issues) {

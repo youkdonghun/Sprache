@@ -9,6 +9,7 @@ import '../domain/exam_library.dart';
 import '../domain/item_editor_draft.dart';
 import '../domain/language.dart';
 import '../domain/learning_item.dart';
+import '../domain/learning_day_policy.dart';
 import '../domain/active_study_session.dart';
 import '../domain/local_storage.dart';
 import '../domain/progress.dart';
@@ -57,6 +58,8 @@ class StoredProfile {
     this.replicaId = '',
     this.xpByReplica = const {},
     this.lastStudyDate,
+    this.learningDayEvents = const [],
+    this.longestStreakDays = 0,
   });
 
   factory StoredProfile.empty({String? replicaId}) => StoredProfile(
@@ -86,6 +89,8 @@ class StoredProfile {
   final bool driveConnected;
   final Map<String, ProgressRecord> progress;
   final DateTime? lastStudyDate;
+  final List<LearningDayEvent> learningDayEvents;
+  final int longestStreakDays;
 }
 
 class StoredActiveStudyState {
@@ -510,6 +515,8 @@ class MemoryStudyStore implements StudyStore {
       replicaId: _profile.replicaId,
       xpByReplica: _profile.xpByReplica,
       lastStudyDate: _profile.lastStudyDate,
+      learningDayEvents: _profile.learningDayEvents,
+      longestStreakDays: _profile.longestStreakDays,
     );
   }
 
@@ -669,6 +676,8 @@ StoredProfile _profileWithReplicaId(
     replicaId: _safeReplicaId(requestedReplicaId) ?? _newReplicaId(),
     xpByReplica: profile.xpByReplica,
     lastStudyDate: profile.lastStudyDate,
+    learningDayEvents: profile.learningDayEvents,
+    longestStreakDays: profile.longestStreakDays,
   );
 }
 
@@ -713,6 +722,12 @@ class DriftStudyStore implements StudyStore {
         final String value => DateTime.tryParse(value),
         _ => null,
       },
+      learningDayEvents: [
+        for (final raw
+            in (profileJson['learningDayEvents'] as List?) ?? const [])
+          if (LearningDayEvent.tryParse(raw) case final event?) event,
+      ],
+      longestStreakDays: (profileJson['longestStreakDays'] as int?) ?? 0,
       progress: {
         for (final row in progressRows)
           row.itemId: ProgressRecord(
@@ -774,6 +789,10 @@ class DriftStudyStore implements StudyStore {
                 'badges': profile.badges.toList()..sort(),
                 'driveConnected': profile.driveConnected,
                 'lastStudyDate': profile.lastStudyDate?.toIso8601String(),
+                'learningDayEvents': [
+                  for (final event in profile.learningDayEvents) event.toJson(),
+                ],
+                'longestStreakDays': profile.longestStreakDays,
               }),
               updatedAt: now,
             ),

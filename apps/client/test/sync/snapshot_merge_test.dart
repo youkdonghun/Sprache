@@ -260,7 +260,7 @@ void main() {
         controller.state.preferences.completedMissionIds,
         containsAll(['ko-en:0', 'ko-en:1']),
       );
-      expect(merged['schemaVersion'], 2);
+      expect(merged['schemaVersion'], 3);
     },
   );
 
@@ -361,7 +361,7 @@ void main() {
     await Future<void>.delayed(Duration.zero);
 
     expect(
-      () => controller.mergeRemoteSnapshot({'schemaVersion': 3}),
+      () => controller.mergeRemoteSnapshot({'schemaVersion': 4}),
       throwsA(isA<StateError>()),
     );
   });

@@ -1,7 +1,13 @@
 import 'app_state.dart';
+import '../domain/learning_day_policy.dart';
 
 extension AppStateDailyView on AppState {
   int currentStreakDaysAt(DateTime localDate) {
+    if (learningDayEvents.isNotEmpty) {
+      return const LearningDayPolicy()
+          .summarize(learningDayEvents, today: localDate)
+          .currentDays;
+    }
     final last = lastStudyDate;
     if (last == null) return 0;
     final today = DateTime.utc(localDate.year, localDate.month, localDate.day);

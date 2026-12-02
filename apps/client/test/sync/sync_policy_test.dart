@@ -112,7 +112,7 @@ void main() {
     );
     final progress = (resolved['progress']! as List<Object?>)
         .cast<Map<String, Object?>>();
-    expect(resolved['schemaVersion'], 2);
+    expect(resolved['schemaVersion'], 3);
     expect(resolved['settings'], {'dailyGoal': 40});
     expect(
       progress.singleWhere((row) => row['itemId'] == 'same')['correctCount'],

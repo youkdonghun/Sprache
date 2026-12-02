@@ -41,6 +41,7 @@ import '../state/local_storage_state.dart';
 import '../theme/study_accessibility_theme.dart';
 import '../widgets/focus_restoration.dart';
 import '../widgets/keyboard_help_overlay.dart';
+import '../widgets/mallyong_character.dart';
 import '../widgets/quick_content_sheet.dart';
 import '../widgets/privacy_mode_scope.dart';
 
@@ -2919,6 +2920,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen>
               : Icons.route_rounded,
           celebrationLevel: experience.celebrationLevel,
           encouragementTone: experience.encouragementTone,
+          reduceMotion: experience.effectiveReduceMotion,
         ),
       );
     }
@@ -3449,6 +3451,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen>
                         feedbackDetail: experience.feedbackDetail,
                         encouragementTone: experience.encouragementTone,
                         celebrationLevel: experience.celebrationLevel,
+                        reduceMotion: experience.effectiveReduceMotion,
                         onSpeak: () => _speak(),
                         onToggleFavorite: () => ref
                             .read(appControllerProvider.notifier)
@@ -4331,6 +4334,7 @@ class _StudyFeedbackOverlay extends StatelessWidget {
     required this.feedbackDetail,
     required this.encouragementTone,
     required this.celebrationLevel,
+    required this.reduceMotion,
     required this.onSpeak,
     required this.onToggleFavorite,
     required this.onEditContent,
@@ -4361,6 +4365,7 @@ class _StudyFeedbackOverlay extends StatelessWidget {
   final AppFeedbackDetail feedbackDetail;
   final AppEncouragementTone encouragementTone;
   final AppCelebrationLevel celebrationLevel;
+  final bool reduceMotion;
   final VoidCallback onSpeak;
   final VoidCallback onToggleFavorite;
   final VoidCallback onEditContent;
@@ -4439,6 +4444,7 @@ class _StudyFeedbackOverlay extends StatelessWidget {
                                 feedbackDetail: feedbackDetail,
                                 encouragementTone: encouragementTone,
                                 celebrationLevel: celebrationLevel,
+                                reduceMotion: reduceMotion,
                                 onSpeak: onSpeak,
                                 onToggleFavorite: onToggleFavorite,
                               ),
@@ -4872,6 +4878,7 @@ class _CompletionScreen extends StatelessWidget {
     required this.returnLabel,
     required this.returnIcon,
     required this.celebrationLevel,
+    required this.reduceMotion,
     required this.encouragementTone,
   });
 
@@ -4904,6 +4911,7 @@ class _CompletionScreen extends StatelessWidget {
   final String returnLabel;
   final IconData returnIcon;
   final AppCelebrationLevel celebrationLevel;
+  final bool reduceMotion;
   final AppEncouragementTone encouragementTone;
 
   @override
@@ -4966,7 +4974,23 @@ class _CompletionScreen extends StatelessWidget {
                       const SizedBox(height: 12),
                       _CompletionReceiptCard(receipt: receipt),
                       const SizedBox(height: 12),
-                      if (celebrationLevel != AppCelebrationLevel.off) ...[
+                      if (defaultTargetPlatform != TargetPlatform.windows &&
+                          constraints.maxWidth < 600) ...[
+                        MallyongCharacter(
+                          pose:
+                              receipt.streakDays >= 7 &&
+                                  receipt.streakDays % 7 == 0
+                              ? MallyongPose.milestone
+                              : MallyongPose.lessonComplete,
+                          width: 140,
+                          height: 140,
+                          reduceMotion:
+                              reduceMotion ||
+                              StudyAccessibilityTheme.of(context).reduceMotion,
+                        ),
+                        const SizedBox(height: 12),
+                      ] else if (celebrationLevel !=
+                          AppCelebrationLevel.off) ...[
                         DecoratedBox(
                           key: Key(
                             celebrationLevel == AppCelebrationLevel.full
@@ -5654,6 +5678,7 @@ class _FeedbackCard extends StatelessWidget {
     required this.feedbackDetail,
     required this.encouragementTone,
     required this.celebrationLevel,
+    required this.reduceMotion,
     required this.onSpeak,
     required this.onToggleFavorite,
   });
@@ -5672,6 +5697,7 @@ class _FeedbackCard extends StatelessWidget {
   final AppFeedbackDetail feedbackDetail;
   final AppEncouragementTone encouragementTone;
   final AppCelebrationLevel celebrationLevel;
+  final bool reduceMotion;
   final VoidCallback onSpeak;
   final VoidCallback onToggleFavorite;
 
@@ -5746,37 +5772,60 @@ class _FeedbackCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   ...[
-                    DecoratedBox(
-                      key: Key(
-                        !correct || celebrationLevel == AppCelebrationLevel.off
-                            ? 'feedback-result-icon'
-                            : celebrationLevel == AppCelebrationLevel.full
-                            ? 'feedback-celebration-full'
-                            : 'feedback-celebration-subtle',
-                      ),
-                      decoration: BoxDecoration(
-                        color: color.withValues(
-                          alpha: reduceTransparency ? 1 : 0.12,
+                    if (defaultTargetPlatform != TargetPlatform.windows &&
+                        MediaQuery.sizeOf(context).width < 600)
+                      MallyongCharacter(
+                        pose: !correct
+                            ? MallyongPose.encourage
+                            : combo >= 5
+                            ? MallyongPose.sticker
+                            : combo >= 3
+                            ? MallyongPose.combo
+                            : combo == 2
+                            ? MallyongPose.praise
+                            : MallyongPose.correct,
+                        width: 70,
+                        height: 70,
+                        reduceMotion:
+                            reduceMotion ||
+                            StudyAccessibilityTheme.of(context).reduceMotion,
+                      )
+                    else
+                      DecoratedBox(
+                        key: Key(
+                          !correct ||
+                                  celebrationLevel == AppCelebrationLevel.off
+                              ? 'feedback-result-icon'
+                              : celebrationLevel == AppCelebrationLevel.full
+                              ? 'feedback-celebration-full'
+                              : 'feedback-celebration-subtle',
                         ),
-                        shape: BoxShape.circle,
-                      ),
-                      child: SizedBox.square(
-                        dimension:
-                            correct &&
-                                celebrationLevel == AppCelebrationLevel.subtle
-                            ? 30
-                            : 36,
-                        child: Icon(
-                          correct ? Icons.check_rounded : Icons.refresh_rounded,
-                          color: reduceTransparency ? colors.surface : color,
-                          size:
+                        decoration: BoxDecoration(
+                          color: color.withValues(
+                            alpha: reduceTransparency ? 1 : 0.12,
+                          ),
+                          shape: BoxShape.circle,
+                        ),
+                        child: SizedBox.square(
+                          dimension:
                               correct &&
                                   celebrationLevel == AppCelebrationLevel.subtle
-                              ? 17
-                              : 20,
+                              ? 30
+                              : 36,
+                          child: Icon(
+                            correct
+                                ? Icons.check_rounded
+                                : Icons.refresh_rounded,
+                            color: reduceTransparency ? colors.surface : color,
+                            size:
+                                correct &&
+                                    celebrationLevel ==
+                                        AppCelebrationLevel.subtle
+                                ? 17
+                                : 20,
+                          ),
                         ),
                       ),
-                    ),
                     const SizedBox(width: 11),
                   ],
                   Expanded(

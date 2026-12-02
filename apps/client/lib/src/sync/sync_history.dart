@@ -158,7 +158,7 @@ class SyncSnapshotResolver {
   }) {
     final result = _cloneMap(merged);
     if (drive == null || selections.isEmpty) {
-      result['schemaVersion'] = 2;
+      result['schemaVersion'] = 3;
       result['updatedAt'] = DateTime.now().toUtc().toIso8601String();
       return result;
     }
@@ -201,7 +201,7 @@ class SyncSnapshotResolver {
           break;
       }
     }
-    result['schemaVersion'] = 2;
+    result['schemaVersion'] = 3;
     result['updatedAt'] = DateTime.now().toUtc().toIso8601String();
     return result;
   }

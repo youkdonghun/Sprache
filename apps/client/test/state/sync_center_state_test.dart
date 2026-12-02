@@ -214,7 +214,7 @@ void main() {
 
     expect(app.state.totalXp, 0);
     expect(controller.state.recoveryAvailable, isFalse);
-    expect(service.snapshot?['schemaVersion'], 2);
+    expect(service.snapshot?['schemaVersion'], 3);
 
     controller.dispose();
     app.dispose();

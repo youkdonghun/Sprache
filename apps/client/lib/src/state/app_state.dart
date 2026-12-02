@@ -21,6 +21,7 @@ import '../domain/language.dart';
 import '../domain/legacy_english_pronunciation_migration.dart';
 import '../domain/learning_group.dart';
 import '../domain/learning_item.dart';
+import '../domain/learning_day_policy.dart';
 import '../domain/learning_item_codec.dart';
 import '../domain/library_search.dart';
 import '../domain/local_search_query.dart';
@@ -134,6 +135,8 @@ class AppState {
     required this.activeSessionChangedAt,
     required this.pendingSync,
     this.lastStudyDate,
+    this.learningDayEvents = const [],
+    this.longestStreakDays = 0,
   });
 
   factory AppState.initial() => const AppState(
@@ -157,6 +160,8 @@ class AppState {
     activeSessionChangedAt: null,
     pendingSync: null,
     lastStudyDate: null,
+    learningDayEvents: [],
+    longestStreakDays: 0,
   );
 
   final LanguageTag selectedLanguage;
@@ -179,6 +184,8 @@ class AppState {
   final DateTime? activeSessionChangedAt;
   final PendingSyncOperation? pendingSync;
   final DateTime? lastStudyDate;
+  final List<LearningDayEvent> learningDayEvents;
+  final int longestStreakDays;
 
   int get level => totalXp ~/ 500 + 1;
   int get levelXp => totalXp % 500;
@@ -210,6 +217,8 @@ class AppState {
     Object? activeSessionChangedAt = _noActiveSessionUpdate,
     Object? pendingSync = _noPendingSyncUpdate,
     DateTime? lastStudyDate,
+    List<LearningDayEvent>? learningDayEvents,
+    int? longestStreakDays,
   }) {
     return AppState(
       selectedLanguage: selectedLanguage ?? this.selectedLanguage,
@@ -240,6 +249,8 @@ class AppState {
           ? this.pendingSync
           : pendingSync as PendingSyncOperation?,
       lastStudyDate: lastStudyDate ?? this.lastStudyDate,
+      learningDayEvents: learningDayEvents ?? this.learningDayEvents,
+      longestStreakDays: longestStreakDays ?? this.longestStreakDays,
     );
   }
 }
@@ -271,6 +282,7 @@ class AppController extends StateNotifier<AppState> {
   final StudyNotificationService _notificationService;
   final ImportLimits importLimits;
   final _scheduler = const ReviewScheduler();
+  final _learningDayPolicy = const LearningDayPolicy();
   final _queueBuilder = const DailyQueueBuilder();
   final _sessionBuilder = const StudySessionBuilder();
   final _pathBuilder = const CoursePathBuilder();
@@ -314,6 +326,12 @@ class AppController extends StateNotifier<AppState> {
     final customItemTombstones = results[2] as Map<String, DateTime>;
     var preferences = results[3] as StudyPreferences;
     final recentSessions = results[4] as List<StudySessionSummary>;
+    final hydratedLearningDayEvents = _learningDayPolicy.merge(
+      profile.learningDayEvents,
+      profile.learningDayEvents.isEmpty
+          ? _legacyLearningDayEvents(recentSessions)
+          : const <LearningDayEvent>[],
+    );
     final activeStudyState = results[5] as StoredActiveStudyState;
     final pendingSync = results[6] as PendingSyncOperation?;
     var activeSubjectId = preferences.activeSubjectId.isEmpty
@@ -396,7 +414,11 @@ class AppController extends StateNotifier<AppState> {
       totalXp: _sumXpLedger(hydratedXpByReplica),
       replicaId: profile.replicaId,
       xpByReplica: hydratedXpByReplica,
-      streakDays: profile.streakDays,
+      streakDays: hydratedLearningDayEvents.isEmpty
+          ? profile.streakDays
+          : _learningDayPolicy
+              .summarize(hydratedLearningDayEvents, today: DateTime.now())
+              .currentDays,
       dailyXp: _sumDailyXpByCourse(derivedDailyXpByCourse),
       dailyXpByCourse: derivedDailyXpByCourse,
       dailyXpByCourseAndReplica: hydratedDailyXpLedger,
@@ -411,6 +433,8 @@ class AppController extends StateNotifier<AppState> {
       activeSessionChangedAt: activeStudyState.changedAt,
       pendingSync: pendingSync,
       lastStudyDate: profile.lastStudyDate,
+      learningDayEvents: hydratedLearningDayEvents,
+      longestStreakDays: _maxInt(profile.longestStreakDays, profile.streakDays),
     );
     unawaited(_reconcileStudyNotifications(preferences));
     if (pronunciationMigration.changed) {
@@ -475,6 +499,8 @@ class AppController extends StateNotifier<AppState> {
           driveConnected: snapshotState.driveConnected,
           progress: snapshotState.progress,
           lastStudyDate: snapshotState.lastStudyDate,
+          learningDayEvents: snapshotState.learningDayEvents,
+          longestStreakDays: snapshotState.longestStreakDays,
         ),
       );
       if (pendingSync != null) {
@@ -2467,7 +2493,9 @@ class AppController extends StateNotifier<AppState> {
       nextDailyXpLedger[item.courseId] = courseLedger;
     }
     final nextDailyXpByCourse = _dailyXpByCourseFromLedger(nextDailyXpLedger);
-    final nextStreak = isSameDay || isOlderDay
+    final nextStreak = state.learningDayEvents.isNotEmpty
+        ? state.streakDays
+        : isSameDay || isOlderDay
         ? state.streakDays
         : isConsecutive
         ? state.streakDays + 1
@@ -2723,6 +2751,27 @@ class AppController extends StateNotifier<AppState> {
     if (!session.recordProgress) return;
     await _store.saveStudySession(session);
     if (!mounted) return;
+    final firstLesson =
+        state.learningDayEvents.isEmpty && state.recentSessions.isEmpty;
+    final qualifies = _learningDayPolicy.qualifies(
+      session,
+      firstLesson: firstLesson,
+    );
+    final events = qualifies
+        ? _learningDayPolicy.merge(state.learningDayEvents, [
+            _learningDayPolicy.eventFor(session, firstLesson: firstLesson),
+          ])
+        : state.learningDayEvents;
+    final latestDay = events.isEmpty
+        ? null
+        : events
+              .map((event) => event.learningDate)
+              .reduce((a, b) => a.compareTo(b) >= 0 ? a : b);
+    final streak = latestDay == null
+        ? state.streakDays
+        : _learningDayPolicy
+              .summarize(events, today: DateTime.parse(latestDay))
+              .currentDays;
     state = state.copyWith(
       recentSessions: [
         session,
@@ -2730,7 +2779,20 @@ class AppController extends StateNotifier<AppState> {
             .where((item) => item.sessionId != session.sessionId)
             .take(19),
       ],
+      learningDayEvents: events,
+      streakDays: streak,
+      longestStreakDays: events.isEmpty
+          ? state.longestStreakDays
+          : _maxInt(
+              state.longestStreakDays,
+              _learningDayPolicy
+                  .summarize(events, today: DateTime.parse(latestDay!))
+                  .longestDays,
+            ),
+      lastStudyDate: state.lastStudyDate ?? session.endedAt.toLocal(),
     );
+    _persist(queueSync: false);
+    await flushPendingWrites();
     await _queueSyncIfDriveConnected();
   }
 
@@ -4347,7 +4409,7 @@ class AppController extends StateNotifier<AppState> {
 
   Map<String, Object?> exportSyncSnapshot() {
     return {
-      'schemaVersion': 2,
+      'schemaVersion': 3,
       'updatedAt': DateTime.now().toUtc().toIso8601String(),
       'profile': {
         'selectedLanguage': state.selectedLanguage.code,
@@ -4381,6 +4443,10 @@ class AppController extends StateNotifier<AppState> {
           },
         'badges': state.badges.toList()..sort(),
         'lastStudyDate': state.lastStudyDate?.toIso8601String(),
+        'learningDayEvents': [
+          for (final event in state.learningDayEvents) event.toJson(),
+        ],
+        'longestStreakDays': state.longestStreakDays,
       },
       'settings': state.preferences.toJson(),
       'progress': [
@@ -4429,7 +4495,7 @@ class AppController extends StateNotifier<AppState> {
     }
     _snapshotValidator.validate(remote);
     final schemaVersion = (remote['schemaVersion'] as num?)?.toInt() ?? 1;
-    if (schemaVersion > 2) {
+    if (schemaVersion > 3) {
       throw StateError('Drive 데이터가 더 최신 버전입니다. 앱을 업데이트한 뒤 다시 시도하세요.');
     }
 
@@ -4527,6 +4593,14 @@ class AppController extends StateNotifier<AppState> {
         ((remoteProfile['badges'] as List<Object?>?) ?? const [])
             .whereType<String>();
     final remoteLastStudyDate = _optionalDate(remoteProfile['lastStudyDate']);
+    final mergedLearningDayEvents = _learningDayPolicy
+        .merge(state.learningDayEvents, [
+          for (final raw
+              in (remoteProfile['learningDayEvents'] as List?) ?? const [])
+            if (LearningDayEvent.tryParse(raw) case final event?) event,
+          if (remoteProfile['learningDayEvents'] == null)
+            ..._legacyLearningDayEvents(remoteSessions),
+        ]);
     final rawSettings = remote['settings'];
     final remotePreferences = rawSettings is Map
         ? StudyPreferences.fromJson(Map<String, Object?>.from(rawSettings))
@@ -4883,11 +4957,34 @@ class AppController extends StateNotifier<AppState> {
       xpByReplica: mergedXpByReplica,
       // Legacy snapshots only have a scalar streak and its anchor date.
       // Never attach an older scalar to the newer device's study date.
-      streakDays: _mergeAnchoredStreakDays(
-        localDays: state.streakDays,
-        localDate: state.lastStudyDate,
-        remoteDays: (remoteProfile['streakDays'] as num?)?.toInt() ?? 0,
-        remoteDate: remoteLastStudyDate,
+      streakDays: mergedLearningDayEvents.isEmpty
+          ? _mergeAnchoredStreakDays(
+              localDays: state.streakDays,
+              localDate: state.lastStudyDate,
+              remoteDays: (remoteProfile['streakDays'] as num?)?.toInt() ?? 0,
+              remoteDate: remoteLastStudyDate,
+            )
+          : _learningDayPolicy
+                .summarize(
+                  mergedLearningDayEvents,
+                  today: DateTime.parse(
+                    mergedLearningDayEvents
+                        .map((event) => event.learningDate)
+                        .reduce((a, b) => a.compareTo(b) >= 0 ? a : b),
+                  ),
+                )
+                .currentDays,
+      learningDayEvents: mergedLearningDayEvents,
+      longestStreakDays: _maxInt(
+        state.longestStreakDays,
+        _maxInt(
+          (remoteProfile['longestStreakDays'] as num?)?.toInt() ?? 0,
+          mergedLearningDayEvents.isEmpty
+              ? 0
+              : _learningDayPolicy
+                    .summarize(mergedLearningDayEvents, today: DateTime.now())
+                    .longestDays,
+        ),
       ),
       dailyXp: _sumDailyXpByCourse(mergedDailyXpByCourse),
       dailyXpByCourse: mergedDailyXpByCourse,
@@ -4916,6 +5013,8 @@ class AppController extends StateNotifier<AppState> {
         driveConnected: nextState.driveConnected,
         progress: nextState.progress,
         lastStudyDate: nextState.lastStudyDate,
+        learningDayEvents: nextState.learningDayEvents,
+        longestStreakDays: nextState.longestStreakDays,
       ),
     );
     await _store.saveCustomItems(nextState.customItems);
@@ -4957,7 +5056,7 @@ class AppController extends StateNotifier<AppState> {
   }) async {
     _snapshotValidator.validate(snapshot);
     final schemaVersion = (snapshot['schemaVersion'] as num?)?.toInt() ?? 1;
-    if (schemaVersion > 2) {
+    if (schemaVersion > 3) {
       throw StateError('Drive 데이터가 더 최신 버전입니다. 앱을 업데이트한 뒤 다시 시도하세요.');
     }
     final rawProfile = snapshot['profile'];
@@ -5092,6 +5191,11 @@ class AppController extends StateNotifier<AppState> {
       activeSessionChangedAt: activeStudy.changedAt,
       pendingSync: state.pendingSync,
       lastStudyDate: _optionalDate(profile['lastStudyDate']),
+      learningDayEvents: [
+        for (final raw in (profile['learningDayEvents'] as List?) ?? const [])
+          if (LearningDayEvent.tryParse(raw) case final event?) event,
+      ],
+      longestStreakDays: (profile['longestStreakDays'] as num?)?.toInt() ?? 0,
     );
     await _store.saveProfile(
       StoredProfile(
@@ -5107,6 +5211,8 @@ class AppController extends StateNotifier<AppState> {
         replicaId: next.replicaId,
         xpByReplica: next.xpByReplica,
         lastStudyDate: next.lastStudyDate,
+        learningDayEvents: next.learningDayEvents,
+        longestStreakDays: next.longestStreakDays,
       ),
     );
     await _store.replaceProgress(next.progress);
@@ -5270,6 +5376,8 @@ class AppController extends StateNotifier<AppState> {
         driveConnected: nextState.driveConnected,
         progress: nextState.progress,
         lastStudyDate: nextState.lastStudyDate,
+        learningDayEvents: nextState.learningDayEvents,
+        longestStreakDays: nextState.longestStreakDays,
       ),
     );
     if (mounted) state = nextState;
@@ -5783,6 +5891,20 @@ bool _progressCandidateWins(ProgressRecord candidate, ProgressRecord current) {
 }
 
 int _maxInt(int left, int right) => left >= right ? left : right;
+
+List<LearningDayEvent> _legacyLearningDayEvents(
+  Iterable<StudySessionSummary> sessions,
+) => [
+  for (final session in sessions)
+    if (session.recordProgress && session.attempts > 0)
+      LearningDayEvent(
+        eventId: 'lesson:${session.sessionId}',
+        learningDate: LearningDayPolicy.dayKey(session.endedAt.toLocal()),
+        occurredAtUtc: session.endedAt.toUtc(),
+        timeZoneId: session.endedAt.toLocal().timeZoneName,
+        policyVersion: 0,
+      ),
+];
 
 int _mergeAnchoredStreakDays({
   required int localDays,

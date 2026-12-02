@@ -43,7 +43,7 @@ void main() {
     await Future<void>.delayed(Duration.zero);
 
     final v2 = controller.exportSyncSnapshot();
-    expect(v2['schemaVersion'], 2);
+    expect(v2['schemaVersion'], 3);
     final settings = StudyPreferences.fromJson(
       Map<String, Object?>.from(v2['settings']! as Map),
     );

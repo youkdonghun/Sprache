@@ -181,7 +181,7 @@ class BackupArchiveCodec {
     }
     final snapshotSchemaVersion =
         _integer(json['snapshotSchemaVersion']) ?? schemaVersion;
-    if (snapshotSchemaVersion < 1 || snapshotSchemaVersion > 2) {
+    if (snapshotSchemaVersion < 1 || snapshotSchemaVersion > 3) {
       throw const BackupArchiveException(
         '지원하지 않는 학습 데이터 형식입니다. Sprache를 업데이트한 뒤 다시 시도해 주세요.',
         path: r'$.snapshotSchemaVersion',
