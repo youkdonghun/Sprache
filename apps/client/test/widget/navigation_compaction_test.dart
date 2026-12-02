@@ -386,9 +386,12 @@ void main() {
     );
     expect(emptyChip.onPressed, isNull);
 
-    await tester.tap(
-      find.byKey(const Key('home-pinned-collection-home-pinned-commute')),
+    final commuteChip = find.byKey(
+      const Key('home-pinned-collection-home-pinned-commute'),
     );
+    await tester.ensureVisible(commuteChip);
+    await tester.pumpAndSettle();
+    await tester.tap(commuteChip);
     await tester.pumpAndSettle();
 
     final container = ProviderScope.containerOf(

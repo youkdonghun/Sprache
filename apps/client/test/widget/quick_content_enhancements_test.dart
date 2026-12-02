@@ -221,7 +221,7 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
 
     expect(store.savedItems, isEmpty);
-    expect(find.textContaining('자동으로 되돌렸습니다'), findsOneWidget);
+    expect(find.textContaining('되돌렸어요. 입력을 확인해 다시 시도해 주세요.'), findsOneWidget);
   });
 
   testWidgets('duplicate requires a three-way choice and merge is explicit', (

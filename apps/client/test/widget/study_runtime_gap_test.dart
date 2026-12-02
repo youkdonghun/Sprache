@@ -40,7 +40,7 @@ void main() {
       (candidate) => candidate.text == prompt,
     );
 
-    await tester.tap(find.text(item.primaryTranslation));
+    await _tapTranslation(tester, item.primaryTranslation);
     await tester.tap(find.byKey(const Key('submit-study-answer')));
     await tester.pump();
     await tester.tap(find.byKey(const Key('edit-content-from-feedback')));
@@ -93,7 +93,7 @@ void main() {
       screen: const StudyScreen(mode: StudyMode.meaning, itemLimit: 1),
     );
 
-    await tester.tap(find.byKey(const Key('study-choice-1')));
+    await _tapWrongChoice(tester, corrected.controller);
     await tester.tap(find.byKey(const Key('submit-study-answer')));
     await tester.pump();
     expect(corrected.store.savedEvents, isEmpty);
@@ -114,7 +114,7 @@ void main() {
       ),
       screen: const StudyScreen(mode: StudyMode.meaning, itemLimit: 1),
     );
-    await tester.tap(find.byKey(const Key('study-choice-1')));
+    await _tapWrongChoice(tester, restored.controller);
     await tester.tap(find.byKey(const Key('submit-study-answer')));
     await tester.pump();
     await tester.tap(find.byKey(const Key('correct-as-typo')));
@@ -177,7 +177,7 @@ void main() {
       final item = harness.controller.selectedItems.singleWhere(
         (candidate) => candidate.text == prompt,
       );
-      await tester.tap(find.text(item.primaryTranslation));
+      await _tapTranslation(tester, item.primaryTranslation);
       await tester.tap(find.byKey(const Key('submit-study-answer')));
       await tester.pump();
       await tester.sendKeyEvent(LogicalKeyboardKey.keyR);
@@ -247,7 +247,7 @@ void main() {
       (candidate) => candidate.text == prompt,
     );
 
-    await tester.tap(find.text(item.primaryTranslation));
+    await _tapTranslation(tester, item.primaryTranslation);
     await tester.tap(find.byKey(const Key('submit-study-answer')));
     await tester.pump();
     await tester.tap(find.byKey(const Key('next-question-from-feedback')));
@@ -296,7 +296,7 @@ void main() {
       final item = harness.controller.selectedItems.singleWhere(
         (candidate) => candidate.text == prompt,
       );
-      await tester.tap(find.text(item.primaryTranslation));
+      await _tapTranslation(tester, item.primaryTranslation);
       await tester.tap(find.byKey(const Key('submit-study-answer')));
       await _settleBriefly(tester);
       expect(find.byKey(const Key('study-feedback-popup')), findsNothing);
@@ -686,7 +686,7 @@ void main() {
       item.text,
     );
 
-    await tester.tap(find.text(item.primaryTranslation));
+    await _tapTranslation(tester, item.primaryTranslation);
     await tester.tap(find.byKey(const Key('submit-study-answer')));
     await tester.pump();
     await tester.tap(find.byKey(const Key('feedback-more-actions')));
@@ -739,6 +739,39 @@ class _StudyHarness {
 
   final AppController controller;
   final MemoryStudyStore store;
+}
+
+Future<void> _tapTranslation(WidgetTester tester, String translation) async {
+  final choice = find.text(translation);
+  await tester.ensureVisible(choice);
+  await tester.pump();
+  await tester.tap(choice);
+}
+
+Future<void> _tapWrongChoice(
+  WidgetTester tester,
+  AppController controller,
+) async {
+  final prompt = tester
+      .widget<Text>(find.byKey(const Key('study-question-prompt')))
+      .data;
+  final correct = controller.selectedItems
+      .singleWhere((item) => item.text == prompt)
+      .primaryTranslation;
+  for (var index = 0; index < 6; index++) {
+    final choice = find.byKey(Key('study-choice-$index'));
+    if (choice.evaluate().isEmpty) continue;
+    if (find
+        .descendant(of: choice, matching: find.text(correct))
+        .evaluate()
+        .isEmpty) {
+      await tester.ensureVisible(choice);
+      await tester.pump();
+      await tester.tap(choice);
+      return;
+    }
+  }
+  fail('No incorrect choice for $prompt');
 }
 
 Future<_StudyHarness> _pumpStudy(

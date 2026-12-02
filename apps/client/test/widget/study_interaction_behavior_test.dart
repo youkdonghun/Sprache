@@ -48,12 +48,12 @@ void main() {
           .firstWhere(
             (candidate) => candidate.primaryTranslation == prompt.data,
           );
-      final firstChoice = find.descendant(
-        of: find.byKey(const Key('study-choice-0')),
+      final choiceTexts = find.descendant(
+        of: find.byKey(const Key('study-choice-single-column')),
         matching: find.byType(Text),
       );
       final choiceLabels = tester
-          .widgetList<Text>(firstChoice)
+          .widgetList<Text>(choiceTexts)
           .map((widget) => widget.data)
           .whereType<String>()
           .toList();
@@ -146,7 +146,7 @@ void main() {
         .widget<Text>(find.byKey(const Key('study-question-prompt')))
         .data;
 
-    await tester.tap(find.byKey(const Key('study-choice-0')));
+    await _tapCorrectMeaningChoice(tester);
     await tester.tap(find.byKey(const Key('submit-study-answer')));
     await tester.pump();
     expect(find.byKey(const Key('study-feedback-popup')), findsOneWidget);
@@ -241,14 +241,14 @@ void main() {
       screen: const StudyScreen(mode: StudyMode.meaning, itemLimit: 2),
     );
 
-    await tester.tap(find.byKey(const Key('study-choice-1')));
+    await _tapWrongMeaningChoice(tester);
     await tester.tap(find.byKey(const Key('submit-study-answer')));
     await tester.pump();
     expect(cues, [AppFeedbackCue.selection, AppFeedbackCue.error]);
 
     await tester.tap(find.byKey(const Key('next-question-from-feedback')));
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('study-choice-0')));
+    await _tapCorrectMeaningChoice(tester);
     await tester.tap(find.byKey(const Key('submit-study-answer')));
     await tester.pump();
     expect(cues, [
@@ -426,7 +426,7 @@ void main() {
     expect(find.byKey(const Key('study-step-progress')), findsOneWidget);
     expect(find.byKey(const Key('study-time-estimate')), findsOneWidget);
     expect(find.textContaining('분'), findsWidgets);
-    await tester.tap(find.byKey(const Key('study-choice-0')));
+    await _tapCorrectMeaningChoice(tester);
     await tester.tap(find.byKey(const Key('submit-study-answer')));
     await tester.pump();
 
@@ -466,7 +466,7 @@ void main() {
         screen: const StudyScreen(mode: StudyMode.meaning, itemLimit: 1),
       );
 
-      await tester.tap(find.byKey(const Key('study-choice-0')));
+      await _tapCorrectMeaningChoice(tester);
       await tester.tap(find.byKey(const Key('submit-study-answer')));
       await tester.pump(const Duration(seconds: 1));
 
@@ -531,6 +531,45 @@ String _textWithin(WidgetTester tester, Finder finder) => tester
     .widgetList<Text>(find.descendant(of: finder, matching: find.byType(Text)))
     .map((text) => text.data ?? '')
     .join('\n');
+
+Future<void> _tapCorrectMeaningChoice(WidgetTester tester) async {
+  await _tapMeaningChoice(tester, correct: true);
+}
+
+Future<void> _tapWrongMeaningChoice(WidgetTester tester) async {
+  await _tapMeaningChoice(tester, correct: false);
+}
+
+Future<void> _tapMeaningChoice(
+  WidgetTester tester, {
+  required bool correct,
+}) async {
+  final prompt = tester
+      .widget<Text>(find.byKey(const Key('study-question-prompt')))
+      .data;
+  final container = ProviderScope.containerOf(
+    tester.element(find.byType(StudyScreen)),
+  );
+  final item = container
+      .read(appControllerProvider.notifier)
+      .selectedItems
+      .firstWhere((candidate) => candidate.text == prompt);
+  for (var index = 0; index < 6; index++) {
+    final choice = find.byKey(Key('study-choice-$index'));
+    if (choice.evaluate().isEmpty) continue;
+    final matches = find
+        .descendant(of: choice, matching: find.text(item.primaryTranslation))
+        .evaluate()
+        .isNotEmpty;
+    if (matches == correct) {
+      await tester.ensureVisible(choice);
+      await tester.pump();
+      await tester.tap(choice);
+      return;
+    }
+  }
+  fail('No ${correct ? 'correct' : 'incorrect'} choice for ${item.text}');
+}
 
 Future<void> _pumpStudy(
   WidgetTester tester, {

@@ -47,7 +47,7 @@ void main() {
           tester
               .getSemantics(
                 find.bySemanticsLabel(
-                  '뜻 보기. 카드를 뒤집은 뒤 평가 버튼으로 이동합니다. 단축키 Enter.',
+                  '뜻 보기. 카드를 뒤집은 뒤 평가 버튼으로 이동하세요. 단축키 Enter.',
                 ),
               )
               .getSemanticsData()
