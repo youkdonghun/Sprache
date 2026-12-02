@@ -814,7 +814,15 @@ class _StudyScreenState extends ConsumerState<StudyScreen>
     super.didChangeDependencies();
     if (_completionPosePreloaded) return;
     _completionPosePreloaded = true;
-    for (final pose in [ShuraPose.lessonComplete, ShuraPose.milestone]) {
+    for (final pose in [
+      ShuraPose.correct,
+      ShuraPose.encourage,
+      ShuraPose.combo,
+      ShuraPose.praise,
+      ShuraPose.sticker,
+      ShuraPose.lessonComplete,
+      ShuraPose.milestone,
+    ]) {
       unawaited(
         precacheImage(
           AssetImage('assets/shura/${pose.asset}'),
