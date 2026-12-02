@@ -27,6 +27,13 @@ enum StudyMode {
   pronunciation,
 }
 
+enum LearnerAccessStage {
+  awaitingChoice,
+  guestPreview,
+  localLearner,
+  driveLinked,
+}
+
 extension StudyModeLabel on StudyMode {
   String get label => switch (this) {
     StudyMode.mixed => '오늘의 혼합 학습',
@@ -479,6 +486,7 @@ class StudySessionPlan {
 class StudyPreferences {
   const StudyPreferences({
     this.onboardingCompleted = false,
+    this.guestPreviewStarted = false,
     this.onboardingProfile = const OnboardingProfile(),
     this.dailyGoal = 100,
     this.dailyGoalsBySubject = const {},
@@ -524,6 +532,7 @@ class StudyPreferences {
   });
 
   final bool onboardingCompleted;
+  final bool guestPreviewStarted;
   final OnboardingProfile onboardingProfile;
   final int dailyGoal;
   final Map<String, int> dailyGoalsBySubject;
@@ -569,6 +578,7 @@ class StudyPreferences {
 
   StudyPreferences copyWith({
     bool? onboardingCompleted,
+    bool? guestPreviewStarted,
     OnboardingProfile? onboardingProfile,
     int? dailyGoal,
     Map<String, int>? dailyGoalsBySubject,
@@ -622,6 +632,7 @@ class StudyPreferences {
               ));
     return StudyPreferences(
       onboardingCompleted: onboardingCompleted ?? this.onboardingCompleted,
+      guestPreviewStarted: guestPreviewStarted ?? this.guestPreviewStarted,
       onboardingProfile: onboardingProfile ?? this.onboardingProfile,
       dailyGoal: dailyGoal ?? this.dailyGoal,
       dailyGoalsBySubject: dailyGoalsBySubject ?? this.dailyGoalsBySubject,
@@ -685,6 +696,7 @@ class StudyPreferences {
 
   Map<String, Object?> toJson() => {
     'onboardingCompleted': onboardingCompleted,
+    'guestPreviewStarted': guestPreviewStarted,
     'onboardingProfile': onboardingProfile.toJson(),
     'dailyGoal': dailyGoal,
     'dailyGoalsBySubject': {
@@ -828,6 +840,7 @@ class StudyPreferences {
       onboardingCompleted: json.containsKey('onboardingCompleted')
           ? json['onboardingCompleted'] as bool? ?? false
           : true,
+      guestPreviewStarted: json['guestPreviewStarted'] == true,
       onboardingProfile: json['onboardingProfile'] is Map
           ? OnboardingProfile.fromJson(
               Map<String, Object?>.from(json['onboardingProfile']! as Map),

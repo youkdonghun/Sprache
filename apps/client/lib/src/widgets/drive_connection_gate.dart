@@ -2,28 +2,21 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../domain/study_preferences.dart';
 import '../state/app_state.dart';
 import '../state/connection_state.dart';
 
-class DriveConnectionGate extends ConsumerStatefulWidget {
+class DriveConnectionGate extends ConsumerWidget {
   const DriveConnectionGate({super.key, required this.child});
 
   final Widget child;
 
   @override
-  ConsumerState<DriveConnectionGate> createState() =>
-      _DriveConnectionGateState();
-}
-
-class _DriveConnectionGateState extends ConsumerState<DriveConnectionGate> {
-  bool _guestPreview = false;
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final config = ref.watch(appConfigProvider);
     // Widget tests and the explicit mock/demo build keep their deterministic
     // in-memory workflow.
-    if (config.mockMode) return widget.child;
+    if (config.mockMode) return child;
     final app = ref.watch(appControllerProvider);
     final connection = ref.watch(connectionControllerProvider);
     // A local preview can be opened before Drive authorization. A linked user
@@ -32,11 +25,8 @@ class _DriveConnectionGateState extends ConsumerState<DriveConnectionGate> {
     // can temporarily leave the runtime disconnected until the next explicit
     // sync/reconnect. The persisted binding is enough to open the app offline.
     if (app.isHydrated &&
-        (app.driveConnected ||
-            _guestPreview ||
-            app.progress.isNotEmpty ||
-            app.preferences.onboardingCompleted)) {
-      return widget.child;
+        app.learnerAccessStage != LearnerAccessStage.awaitingChoice) {
+      return child;
     }
 
     final busy = connection.busy || !app.isHydrated;
@@ -170,7 +160,9 @@ class _DriveConnectionGateState extends ConsumerState<DriveConnectionGate> {
                         key: const Key('start-guest-preview'),
                         onPressed: busy
                             ? null
-                            : () => setState(() => _guestPreview = true),
+                            : () => ref
+                                  .read(appControllerProvider.notifier)
+                                  .startGuestPreview(),
                         child: const Text('로그인 없이 3문제 체험'),
                       ),
                     ],

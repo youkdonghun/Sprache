@@ -2,11 +2,13 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sprache/src/app.dart';
 import 'package:sprache/src/config/app_config.dart';
 import 'package:sprache/src/data/study_store.dart';
+import 'package:sprache/src/domain/study_preferences.dart';
 import 'package:sprache/src/integrations/google/desktop_google_oauth.dart';
 import 'package:sprache/src/integrations/google/google_connection_service.dart';
 import 'package:sprache/src/integrations/google/google_drive_client.dart';
@@ -17,29 +19,76 @@ void main() {
   testWidgets('production startup can enter the local sample without Drive', (
     tester,
   ) async {
-    await tester.pumpWidget(
-      ProviderScope(
-        overrides: [
-          studyStoreProvider.overrideWithValue(MemoryStudyStore()),
-          appConfigProvider.overrideWithValue(
-            const AppConfig(
-              googleAndroidClientId: '',
-              googleDesktopClientId: '',
-              googleAppleClientId: '',
-              googleServerClientId: '',
-              appEnvironment: 'test',
-              mockMode: false,
-            ),
+    final store = MemoryStudyStore();
+    final cancelledConnection = _CancelledConnectionService();
+    Widget buildApp() => ProviderScope(
+      key: UniqueKey(),
+      overrides: [
+        studyStoreProvider.overrideWithValue(store),
+        googleConnectionServiceProvider.overrideWithValue(cancelledConnection),
+        appConfigProvider.overrideWithValue(
+          const AppConfig(
+            googleAndroidClientId: '',
+            googleDesktopClientId: '',
+            googleAppleClientId: '',
+            googleServerClientId: '',
+            appEnvironment: 'test',
+            mockMode: false,
           ),
-        ],
-        child: const SpracheApp(),
-      ),
+        ),
+      ],
+      child: const SpracheApp(),
     );
+    await tester.pumpWidget(buildApp());
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('start-guest-preview')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('required-google-drive-connect')));
+    await tester.pumpAndSettle();
+    expect(cancelledConnection.connectCount, 1);
+    expect(cancelledConnection.pullCount, 0);
     await tester.tap(find.byKey(const Key('start-guest-preview')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('home-header')), findsOneWidget);
+    final firstContainer = ProviderScope.containerOf(
+      tester.element(find.byType(SpracheApp)),
+    );
+    final firstController = firstContainer.read(appControllerProvider.notifier);
+    expect(
+      firstController.state.learnerAccessStage,
+      LearnerAccessStage.guestPreview,
+    );
+    expect(firstController.state.driveConnected, isFalse);
+    await firstController.flushPendingWrites();
+
+    await tester.pumpWidget(buildApp());
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('home-header')), findsOneWidget);
+    final restarted = ProviderScope.containerOf(
+      tester.element(find.byType(SpracheApp)),
+    ).read(appControllerProvider.notifier);
+    expect(restarted.state.learnerAccessStage, LearnerAccessStage.guestPreview);
+    expect(restarted.state.driveConnected, isFalse);
+    restarted.recordAnswer(
+      item: restarted.selectedItems.first,
+      correct: true,
+      studiedAt: DateTime.now(),
+      exerciseType: 'meaning',
+    );
+    expect(restarted.state.learnerAccessStage, LearnerAccessStage.localLearner);
+    await restarted.flushPendingWrites();
+    await tester.pumpWidget(buildApp());
+    await tester.pumpAndSettle();
+    final afterStudyRestart = ProviderScope.containerOf(
+      tester.element(find.byType(SpracheApp)),
+    ).read(appControllerProvider.notifier);
+    expect(afterStudyRestart.state.progress, isNotEmpty);
+    expect(
+      afterStudyRestart.state.learnerAccessStage,
+      LearnerAccessStage.localLearner,
+    );
+    expect(find.byKey(const Key('home-header')), findsOneWidget);
+    expect(cancelledConnection.connectCount, 1);
+    expect(cancelledConnection.pullCount, 0);
   });
 
   testWidgets(
@@ -201,6 +250,32 @@ void main() {
     expect(find.textContaining('private study content'), findsNothing);
     expect(tester.takeException(), isNull);
   });
+}
+
+class _CancelledConnectionService implements GoogleConnectionService {
+  int connectCount = 0;
+  int pullCount = 0;
+
+  @override
+  Future<GoogleConnectionResult> connect({
+    GoogleConnectionStageCallback? onStage,
+  }) async {
+    connectCount += 1;
+    onStage?.call(GoogleConnectionStage.signIn);
+    throw StateError('Google sign-in cancelled.');
+  }
+
+  @override
+  Future<void> disconnect() async {}
+
+  @override
+  Future<Map<String, Object?>?> pullSnapshot() async {
+    pullCount += 1;
+    return null;
+  }
+
+  @override
+  Future<void> pushSnapshot(Map<String, Object?> snapshot) async {}
 }
 
 class _OAuthFailureService implements GoogleConnectionService {

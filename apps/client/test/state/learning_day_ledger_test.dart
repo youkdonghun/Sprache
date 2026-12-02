@@ -5,16 +5,21 @@ import 'package:sprache/src/domain/study_subject.dart';
 import 'package:sprache/src/state/app_state.dart';
 
 void main() {
-  StudySessionSummary completed(String id, DateTime day) {
-    final ids = List.generate(3, (index) => '$id-$index');
+  StudySessionSummary completed(
+    String id,
+    DateTime day, {
+    int count = 3,
+    String courseId = 'ko-en',
+  }) {
+    final ids = List.generate(count, (index) => '$id-$index');
     return StudySessionSummary(
       sessionId: id,
-      courseId: 'ko-en',
+      courseId: courseId,
       startedAt: day.subtract(const Duration(minutes: 3)),
       endedAt: day,
-      correctCount: 3,
+      correctCount: count,
       wrongCount: 0,
-      earnedXp: 30,
+      earnedXp: count * 10,
       itemIds: ids,
       finalCorrectItemIds: ids.toSet(),
     );
@@ -87,6 +92,48 @@ void main() {
     expect(left.state.totalXp, 30);
     left.dispose();
     right.dispose();
+  });
+
+  test(
+    'two courses on one date keep both sessions and one attendance grant',
+    () async {
+      final day = DateTime(2026, 12, 3, 10);
+      final controller = AppController(MemoryStudyStore());
+      await Future<void>.delayed(Duration.zero);
+      await controller.finishSession(completed('english', day));
+      await controller.finishSession(
+        completed(
+          'elementary',
+          day.add(const Duration(hours: 1)),
+          count: 5,
+          courseId: elementaryEnglishSubject.courseId,
+        ),
+      );
+      expect(controller.state.recentSessions, hasLength(2));
+      expect(
+        controller.state.learningDayEvents
+            .map((event) => event.learningDate)
+            .toSet(),
+        hasLength(1),
+      );
+      expect(controller.state.totalXp, 10);
+      controller.dispose();
+    },
+  );
+
+  test('a lesson ending after midnight awards the completion date', () async {
+    final endedAt = DateTime(2026, 12, 4, 0, 2);
+    final controller = AppController(MemoryStudyStore());
+    await Future<void>.delayed(Duration.zero);
+    final session = completed('midnight', endedAt);
+    expect(session.startedAt.day, 3);
+    await controller.finishSession(session);
+    expect(
+      controller.state.learningDayEvents.single.learningDate,
+      '2026-12-04',
+    );
+    expect(controller.state.totalXp, 10);
+    controller.dispose();
   });
 
   test(

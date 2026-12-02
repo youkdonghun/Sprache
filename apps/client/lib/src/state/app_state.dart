@@ -196,6 +196,16 @@ class AppState {
   String get activeCourseId => courseIdForSubject(activeSubjectId);
   int get dailyGoal => preferences.dailyGoalFor(activeSubjectId);
   int get activeCourseDailyXp => dailyXpByCourse[activeCourseId] ?? 0;
+  LearnerAccessStage get learnerAccessStage {
+    if (driveConnected) return LearnerAccessStage.driveLinked;
+    if (progress.isNotEmpty || preferences.onboardingCompleted) {
+      return LearnerAccessStage.localLearner;
+    }
+    if (preferences.guestPreviewStarted) {
+      return LearnerAccessStage.guestPreview;
+    }
+    return LearnerAccessStage.awaitingChoice;
+  }
 
   AppState copyWith({
     LanguageTag? selectedLanguage,
@@ -1702,6 +1712,16 @@ class AppController extends StateNotifier<AppState> {
   /// Saves first-run progress locally without requiring an account or Drive.
   void saveOnboardingDraft(OnboardingProfile profile) {
     final preferences = state.preferences.copyWith(onboardingProfile: profile);
+    state = state.copyWith(preferences: preferences);
+    _enqueueUnawaitedPersistenceWrite(
+      () => _store.savePreferences(preferences),
+    );
+  }
+
+  /// Keeps the no-login first lesson accessible across app restarts.
+  void startGuestPreview() {
+    if (state.preferences.guestPreviewStarted) return;
+    final preferences = state.preferences.copyWith(guestPreviewStarted: true);
     state = state.copyWith(preferences: preferences);
     _enqueueUnawaitedPersistenceWrite(
       () => _store.savePreferences(preferences),

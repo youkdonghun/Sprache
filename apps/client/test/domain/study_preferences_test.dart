@@ -26,6 +26,22 @@ void main() {
     expect(restored.onboardingCompleted, isFalse);
   });
 
+  test(
+    'guest preview survives a restart without claiming onboarding or Drive',
+    () {
+      const preferences = StudyPreferences(guestPreviewStarted: true);
+      final restored = StudyPreferences.fromJson(preferences.toJson());
+      expect(restored.guestPreviewStarted, isTrue);
+      expect(restored.onboardingCompleted, isFalse);
+      expect(
+        StudyPreferences.fromJson(const {
+          'onboardingCompleted': false,
+        }).guestPreviewStarted,
+        isFalse,
+      );
+    },
+  );
+
   test('study preferences survive a JSON round trip', () {
     final preferences = StudyPreferences(
       onboardingCompleted: true,
