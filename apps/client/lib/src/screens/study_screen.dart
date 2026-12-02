@@ -2529,9 +2529,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen>
     setState(() {});
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(
-          result.value.isEmpty ? '암기 단서를 지웠어요.' : '암기 단서를 저장했어요.',
-        ),
+        content: Text(result.value.isEmpty ? '암기 단서를 지웠어요.' : '암기 단서를 저장했어요.'),
       ),
     );
   }
@@ -2697,6 +2695,10 @@ class _StudyScreenState extends ConsumerState<StudyScreen>
     final experience = ref.watch(
       appControllerProvider.select((state) => state.preferences.experience),
     );
+    final showShortcutHints =
+        experience.showShortcutHints &&
+        defaultTargetPlatform != TargetPlatform.android &&
+        defaultTargetPlatform != TargetPlatform.iOS;
     Widget withStudyTextScale(Widget child) {
       final multiplier = switch (experience.studyTextScale) {
         AppStudyTextScale.sameAsApp => 1.0,
@@ -3424,8 +3426,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen>
                                                     ).textTheme.labelSmall,
                                                   ),
                                                 ],
-                                                if (experience
-                                                        .showShortcutHints ||
+                                                if (showShortcutHints ||
                                                     _speechPlayCount > 0) ...[
                                                   const SizedBox(height: 8),
                                                   Text(
@@ -3485,8 +3486,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen>
                                             }
                                           : null,
                                       child: _exerciseInput(
-                                        showShortcutHints:
-                                            experience.showShortcutHints,
+                                        showShortcutHints: showShortcutHints,
                                       ),
                                     ),
                                   ),
