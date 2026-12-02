@@ -54,7 +54,7 @@ void main() {
     );
   });
 
-  test('first twelve themes have a picture cue for every word', () {
+  test('reviewed introductory and expansion words have picture cues', () {
     expect(
       elementaryEnglishContent
           .take(120)
@@ -62,6 +62,21 @@ void main() {
       hasLength(120),
     );
     expect(elementaryPictureSymbol(elementaryEnglishContent[120]), isNull);
+    expect(
+      elementaryEnglishContent
+          .skip(120)
+          .where((item) => elementaryPictureSymbol(item) != null),
+      hasLength(344),
+    );
+    final bat = elementaryEnglishContent.singleWhere(
+      (item) => item.text == 'bat',
+    );
+    expect(bat.primaryTranslation, '박쥐');
+    expect(elementaryPictureSymbol(bat), '🦇');
+    final aunt = elementaryEnglishContent.singleWhere(
+      (item) => item.text == 'aunt',
+    );
+    expect(elementaryPictureSymbol(aunt), isNull);
     expect(
       elementaryEnglishContent
           .take(120)
@@ -74,8 +89,54 @@ void main() {
     );
   });
 
-  test('every introductory picture is bundled as an image asset', () async {
-    for (final item in elementaryEnglishContent.take(120)) {
+  test('reviewed child senses survive regeneration with stable item IDs', () {
+    const corrected = {
+      'ankle': '발목',
+      'along': '~을 따라',
+      'balloon': '풍선',
+      'cave': '동굴',
+      'cushion': '방석',
+      'desert': '사막',
+      'plant': '심다',
+      'shoulder': '어깨',
+      'space': '우주',
+      'stone': '돌',
+      'style': '스타일',
+      'supermarket': '슈퍼마켓',
+      'touch': '만지다',
+      'waiter': '식당 종업원',
+      'wall': '벽',
+      'well': '잘',
+    };
+    for (final entry in corrected.entries) {
+      final item = elementaryEnglishContent.singleWhere(
+        (candidate) => candidate.text == entry.key,
+      );
+      expect(item.primaryTranslation, entry.value, reason: item.id);
+    }
+    expect(elementaryEnglishContent.first.id, 'elementary-en-0001');
+    expect(elementaryEnglishContent.last.id, 'elementary-en-1000');
+    for (final word in const [
+      'a',
+      'above',
+      'and',
+      'between',
+      'the',
+      'under',
+      'will',
+    ]) {
+      final item = elementaryEnglishContent.singleWhere(
+        (candidate) => candidate.text == word,
+      );
+      expect(item.example, isNotEmpty, reason: word);
+      expect(item.exampleTranslation, isNotEmpty, reason: word);
+    }
+  });
+
+  test('every reviewed picture is bundled as an image asset', () async {
+    for (final item in elementaryEnglishContent.where(
+      (item) => elementaryPictureSymbol(item) != null,
+    )) {
       final path = elementaryPictureAsset(item);
       expect(path, isNotNull, reason: item.text);
       final bytes = await rootBundle.load(path!);

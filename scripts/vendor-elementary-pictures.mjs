@@ -7,6 +7,18 @@ const list = widget.match(/const _symbols = \[([\s\S]*?)\];/)?.[1];
 if (!list) throw new Error('Could not read the elementary picture mapping.');
 const symbols = [...list.matchAll(/'([^']+)'/g)].flatMap((match) => match[1].split(' '));
 if (symbols.length !== 120) throw new Error(`Expected 120 picture cues, got ${symbols.length}.`);
+const additional = widget.match(/const _supplementalSymbols = <String, String>\{([\s\S]*?)\};/)?.[1];
+if (!additional) throw new Error('Could not read supplemental picture mapping.');
+const wordSymbols = [...additional.matchAll(/'([^']+)': '([^']+)'/g)];
+if (new Set(wordSymbols.map((match) => match[1])).size !== wordSymbols.length) {
+  throw new Error('Duplicate supplemental picture word.');
+}
+const content = await fs.readFile(path.join(root, 'apps/client/lib/src/data/elementary_english_content.dart'), 'utf8');
+const words = new Set([...content.matchAll(/^  \("([^\"]+)",/gm)].map((match) => match[1]));
+for (const [, word] of wordSymbols) {
+  if (!words.has(word)) throw new Error(`Picture cue has no elementary word: ${word}`);
+}
+symbols.push(...wordSymbols.map((match) => match[2]));
 
 const directory = path.join(root, 'apps/client/assets/elementary/pictures');
 await fs.mkdir(directory, { recursive: true });
@@ -29,6 +41,12 @@ async function worker() {
       }
       continue;
     }
+    try {
+      const existing = await fs.readFile(destination);
+      if (existing.subarray(1, 4).toString('ascii') === 'PNG') continue;
+    } catch {
+      // Missing asset: fetch it below.
+    }
     const candidates = [name, name.replaceAll('-FE0F', '').replace(/^FE0F-/, '')];
     let image;
     for (const candidate of [...new Set(candidates)]) {
@@ -49,4 +67,4 @@ async function worker() {
 
 await Promise.all(Array.from({ length: 6 }, worker));
 if (failures.length) throw new Error(`Missing OpenMoji art: ${failures.join(', ')}`);
-console.log(`${checkOnly ? 'Verified' : 'Vendored'} ${names.length} unique OpenMoji 17.0.0 pictures for 120 word cues.`);
+console.log(`${checkOnly ? 'Verified' : 'Vendored'} ${names.length} unique OpenMoji 17.0.0 pictures for ${symbols.length} word cues.`);

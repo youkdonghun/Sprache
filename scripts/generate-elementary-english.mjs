@@ -74,6 +74,22 @@ const childGlossCorrections = {
   save: '구하다', science: '과학', season: '계절', see: '보다',
   set: '놓다', ship: '배', shoe: '신발', show: '보여 주다',
   shy: '수줍은', sick: '아픈', side: '옆', slow: '느린',
+  airport: '공항', center: '가운데', club: '동아리', comic: '만화',
+  cover: '표지', curtain: '커튼', soft: '부드러운',
+  thank: '감사하다', the: '그', true: '사실인',
+  vegetable: '채소', will: '할 거예요', writer: '작가',
+  wrong: '틀린', you: '너',
+  ankle: '발목', balloon: '풍선', border: '경계', bubble: '거품',
+  captain: '주장', cave: '동굴', cushion: '방석', desert: '사막',
+  frame: '액자', lamp: '전등', plant: '심다', shoulder: '어깨',
+  should: '해야 한다', stone: '돌', style: '스타일',
+  supermarket: '슈퍼마켓', touch: '만지다', waiter: '식당 종업원',
+  wait: '기다리다', wall: '벽', welcome: '환영하다',
+  along: '~을 따라', cool: '멋진', energy: '에너지',
+  fine: '괜찮은', for: '~을 위해', from: '~에서',
+  high: '높은', on: '~위에', space: '우주',
+  to: '~로', under: '~아래에', well: '잘',
+  with: '~와 함께',
 };
 const supplementaryCandidates = `
   ant bee butterfly dolphin elephant fox frog giraffe goat kangaroo lion monkey mouse owl panda penguin shark sheep snake squirrel tiger turtle whale wolf zebra
@@ -128,6 +144,31 @@ for (const word of supplementaryCandidates) {
 if (selected.length !== 1000) throw new Error(`Only ${selected.length} source-matched words`);
 
 const fixedExamples = {
+  a: ['I see a dog.', '개 한 마리가 보여요.'],
+  above: ['The bird is above the tree.', '새가 나무 위에 있어요.'],
+  across: ['The park is across the road.', '공원이 길 건너편에 있어요.'],
+  after: ['We play after class.', '수업이 끝난 뒤에 놀아요.'],
+  and: ['I have a pen and a book.', '펜과 책이 있어요.'],
+  at: ['Meet me at school.', '학교에서 만나요.'],
+  before: ['Wash your hands before dinner.', '저녁을 먹기 전에 손을 씻어요.'],
+  between: ['The cat is between two boxes.', '고양이가 상자 두 개 사이에 있어요.'],
+  but: ['I am small, but I am strong.', '나는 작지만 힘이 세요.'],
+  for: ['This gift is for you.', '이 선물은 너를 위한 거예요.'],
+  from: ['I am from Korea.', '나는 한국에서 왔어요.'],
+  in: ['The ball is in the box.', '공이 상자 안에 있어요.'],
+  on: ['The book is on the desk.', '책이 책상 위에 있어요.'],
+  the: ['The dog is sleeping.', '그 개가 자고 있어요.'],
+  to: ['I go to school.', '학교에 가요.'],
+  under: ['The cat is under the table.', '고양이가 탁자 아래에 있어요.'],
+  will: ['I will go home.', '집에 갈 거예요.'],
+  with: ['I play with my friend.', '친구와 놀아요.'],
+  along: ['We walk along the river.', '강을 따라 걸어요.'],
+  cool: ['Your hat is cool.', '네 모자가 멋져요.'],
+  energy: ['Food gives us energy.', '음식은 우리에게 에너지를 줘요.'],
+  fine: ['I feel fine today.', '오늘은 괜찮아요.'],
+  high: ['The bird flies high.', '새가 높이 날아요.'],
+  space: ['The moon is in space.', '달은 우주에 있어요.'],
+  well: ['You did well.', '잘했어요.'],
   sister: ['My sister likes music.', '우리 언니는 음악을 좋아해요.'],
   brother: ['My brother likes books.', '우리 형은 책을 좋아해요.'],
   baby: ['The baby is sleeping.', '아기가 자고 있어요.'],
@@ -229,13 +270,15 @@ const lines = [
   "import '../domain/learning_item.dart';",
   "import '../domain/study_subject.dart';",
   '',
-  "const _source = ContentSource(name: 'Sprache elementary English', license: 'CC-BY-SA-4.0', sourceVersion: '2022 curriculum appendix 3', contentVersion: 2, attribution: 'Gyeonggi Office of Education 2022 English curriculum; supplementary glosses from TUFS, Open English-Korean Dictionary and Korean Wiktionary');",
+  "const _source = ContentSource(name: 'Sprache elementary English', license: 'CC-BY-SA-4.0', sourceVersion: '2022 curriculum appendix 3', contentVersion: 3, attribution: 'Gyeonggi Office of Education 2022 English curriculum; supplementary glosses from TUFS, Open English-Korean Dictionary and Korean Wiktionary');",
   'const elementaryEnglishRows = <(String, String, String, String, String)>[',
 ];
 selected.forEach(({ word, theme }, index) => {
   const gloss = childGlossCorrections[word] || editorialGloss[word] || curriculumGloss[word] || supplementaryGloss[word] || reviewedGlosses[word] || tufsGloss.get(word) || wiktionary[word] || openDictionary[word];
   const simpleGloss = gloss.split(/[,;，]/)[0].replace(/^\([^)]*\)\s*/, '').trim();
-  const [example, exampleTranslation] = index < 120 ? exampleFor(word, theme, simpleGloss) : ['', ''];
+  const [example, exampleTranslation] = index < 120 || fixedExamples[word]
+    ? exampleFor(word, theme, simpleGloss)
+    : ['', ''];
   lines.push(`  (${q(word)}, ${q(simpleGloss)}, ${q(theme)}, ${q(example)}, ${q(exampleTranslation)}),`);
 });
 lines.push(
