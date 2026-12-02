@@ -1,10 +1,11 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:audioplayers/audioplayers.dart';
 
 import '../domain/app_experience_preferences.dart';
 import '../domain/device_preferences.dart';
 
-enum AppFeedbackCue { success, error, selection }
+enum AppFeedbackCue { success, error, selection, combo, stamp, complete }
 
 typedef AppExperiencePreferencesReader = AppExperiencePreferences Function();
 typedef AppFeedbackEmitter = Future<void> Function(AppFeedbackCue cue);
@@ -39,6 +40,12 @@ class AppFeedbackService {
   Future<void> error() => emit(AppFeedbackCue.error);
 
   Future<void> selection() => emit(AppFeedbackCue.selection);
+
+  Future<void> combo() => emit(AppFeedbackCue.combo);
+
+  Future<void> stamp() => emit(AppFeedbackCue.stamp);
+
+  Future<void> complete() => emit(AppFeedbackCue.complete);
 
   Future<void> emit(AppFeedbackCue cue) async {
     final preferences = readPreferences();
@@ -91,8 +98,17 @@ Future<void> _emitSystemHaptic(
     (AppFeedbackCue.success, DeviceFeedbackStrength.normal) =>
       HapticFeedback.mediumImpact(),
     (AppFeedbackCue.error, DeviceFeedbackStrength.normal) =>
-      HapticFeedback.heavyImpact(),
+      HapticFeedback.selectionClick(),
+    (AppFeedbackCue.stamp, DeviceFeedbackStrength.normal) =>
+      HapticFeedback.lightImpact(),
+    (
+      AppFeedbackCue.combo || AppFeedbackCue.complete,
+      DeviceFeedbackStrength.normal,
+    ) =>
+      HapticFeedback.mediumImpact(),
     (AppFeedbackCue.selection, DeviceFeedbackStrength.strong) =>
+      HapticFeedback.mediumImpact(),
+    (AppFeedbackCue.error, DeviceFeedbackStrength.strong) =>
       HapticFeedback.mediumImpact(),
     (_, DeviceFeedbackStrength.strong) => HapticFeedback.heavyImpact(),
   };
@@ -101,11 +117,31 @@ Future<void> _emitSystemHaptic(
 Future<void> _emitSystemSound(
   AppFeedbackCue cue,
   DeviceFeedbackStrength strength,
-) {
-  if (strength == DeviceFeedbackStrength.off) return Future.value();
-  final sound = switch (cue) {
-    AppFeedbackCue.success || AppFeedbackCue.selection => SystemSoundType.click,
-    AppFeedbackCue.error => SystemSoundType.alert,
+) async {
+  if (strength == DeviceFeedbackStrength.off) return;
+  if (cue == AppFeedbackCue.selection) {
+    await SystemSound.play(SystemSoundType.click);
+    return;
+  }
+  final asset = switch (cue) {
+    AppFeedbackCue.success => 'sounds/correct.wav',
+    AppFeedbackCue.error => 'sounds/encourage.wav',
+    AppFeedbackCue.combo => 'sounds/combo.wav',
+    AppFeedbackCue.stamp => 'sounds/stamp.wav',
+    AppFeedbackCue.complete => 'sounds/complete.wav',
+    AppFeedbackCue.selection => 'sounds/correct.wav',
   };
-  return SystemSound.play(sound);
+  final player = AudioPlayer();
+  try {
+    await player.setVolume(switch (strength) {
+      DeviceFeedbackStrength.off => 0,
+      DeviceFeedbackStrength.light => 0.28,
+      DeviceFeedbackStrength.normal => 0.45,
+      DeviceFeedbackStrength.strong => 0.65,
+    });
+    await player.play(AssetSource(asset));
+    await player.onPlayerComplete.first.timeout(const Duration(seconds: 2));
+  } finally {
+    await player.dispose();
+  }
 }

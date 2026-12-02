@@ -181,8 +181,8 @@ class AppLayoutDensity extends ThemeExtension<AppLayoutDensity> {
 }
 
 abstract final class AppTheme {
-  static const mobilePrimary = Color(0xFF3D8F40);
-  static const mobileAccent = Color(0xFFF59E0B);
+  static const mobilePrimary = Color(0xFF217A70);
+  static const mobileAccent = Color(0xFFD59B2E);
   static const desktopPrimary = Color(0xFF365F7B);
   static const desktopAccent = Color(0xFF2E7D78);
   static const success = Color(0xFF238B57);
@@ -635,14 +635,14 @@ abstract final class AppTheme {
                   ? const Color(0xFF78A9C7)
                   : desktopPrimary
             : dark
-            ? const Color(0xFF6FC276)
+            ? const Color(0xFF78D3C3)
             : mobilePrimary,
         secondary: isDesktop
             ? dark
                   ? const Color(0xFF65B8AF)
                   : desktopAccent
             : dark
-            ? const Color(0xFFF8B84E)
+            ? const Color(0xFFF6C764)
             : mobileAccent,
       ),
       AppAccentPalette.forest => _AppPalette(
@@ -705,7 +705,7 @@ abstract final class AppTheme {
                   : const Color(0xFF101512)
             : isDesktop
             ? const Color(0xFFF3F5F7)
-            : const Color(0xFFF7F8F4),
+            : const Color(0xFFF8F7EF),
         surface: dark
             ? isDesktop
                   ? const Color(0xFF192126)

@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'learning_item.dart';
 import 'progress.dart';
+import 'study_subject.dart';
 
 enum CourseLessonKind { cards, meaning, writing, sentence, listening, speaking }
 
@@ -66,6 +67,7 @@ class CourseUnitSnapshot {
     required this.accuracy,
     required this.nextLesson,
     required this.masteryCheckpoint,
+    this.courseCompletion = false,
   });
 
   final int index;
@@ -78,9 +80,10 @@ class CourseUnitSnapshot {
   final double accuracy;
   final CourseLessonKind nextLesson;
   final UnitMasteryCheckpoint masteryCheckpoint;
+  final bool courseCompletion;
 
   bool get started => studiedCount > 0;
-  bool get completed => masteryCheckpoint.achieved;
+  bool get completed => courseCompletion || masteryCheckpoint.achieved;
   int get progressPercent => (progress * 100).round();
 
   List<LearningItem> get words => items
@@ -129,6 +132,12 @@ class CoursePathBuilder {
     required List<LearningItem> items,
     required Map<String, ProgressRecord> progress,
   }) {
+    if (items.isNotEmpty &&
+        items.every(
+          (item) => item.effectiveSubjectId == elementaryEnglishSubjectId,
+        )) {
+      return _buildElementary(items, progress);
+    }
     final starterWords = items
         .where(
           (item) =>
@@ -207,6 +216,98 @@ class CoursePathBuilder {
             ),
           ),
           masteryCheckpoint: masteryCheckpoint,
+        ),
+      );
+    }
+    return CoursePathSnapshot(units: List.unmodifiable(units));
+  }
+
+  CoursePathSnapshot _buildElementary(
+    List<LearningItem> items,
+    Map<String, ProgressRecord> progress,
+  ) {
+    final buckets = <int, List<LearningItem>>{};
+    for (final item in items) {
+      final tag = item.tags
+          .where((tag) => tag.startsWith('elementary-unit-'))
+          .firstOrNull;
+      final index = int.tryParse(
+        tag?.substring('elementary-unit-'.length) ?? '',
+      );
+      if (index == null || index < 0 || index >= 34) continue;
+      buckets.putIfAbsent(index, () => []).add(item);
+    }
+    const themes = [
+      '인사와 사람',
+      '가족',
+      '학교',
+      '색',
+      '숫자',
+      '동물',
+      '음식',
+      '몸',
+      '집',
+      '자연',
+      '움직임',
+      '시간',
+    ];
+    final units = <CourseUnitSnapshot>[];
+    for (var index = 0; index < 34; index++) {
+      final unitItems = buckets[index] ?? const <LearningItem>[];
+      final records = [
+        for (final item in unitItems)
+          if (progress[item.id] case final record? when record.attempts > 0)
+            record,
+      ];
+      final attempts = records.fold<int>(
+        0,
+        (sum, record) => sum + record.attempts,
+      );
+      final correct = records.fold<int>(
+        0,
+        (sum, record) => sum + record.correctCount,
+      );
+      final accuracy = attempts == 0 ? 0.0 : correct / attempts;
+      final unitProgress = unitItems.isEmpty
+          ? 0.0
+          : unitItems.fold<double>(
+                  0,
+                  (sum, item) => sum + _itemMastery(progress[item.id]),
+                ) /
+                unitItems.length;
+      final masteredCount = records
+          .where((record) => record.status == LearningStatus.mastered)
+          .length;
+      units.add(
+        CourseUnitSnapshot(
+          index: index,
+          title: index < themes.length
+              ? themes[index]
+              : '기초 확장 ${index - themes.length + 1}',
+          goal: index < themes.length
+              ? '${themes[index]} 표현 10개를 듣고 뜻을 골라요.'
+              : '자주 쓰는 단어 40개를 익혀요.',
+          items: List.unmodifiable(unitItems),
+          progress: unitProgress.clamp(0, 1),
+          studiedCount: records.length,
+          masteredCount: masteredCount,
+          accuracy: accuracy,
+          nextLesson: _nextLesson(
+            progress: unitProgress,
+            accuracy: accuracy,
+            hasSentences: false,
+          ),
+          masteryCheckpoint: _masteryCheckpoint(
+            itemCount: unitItems.length,
+            studiedCount: records.length,
+            masteredCount: masteredCount,
+            progress: unitProgress,
+            accuracy: accuracy,
+          ),
+          courseCompletion:
+              unitItems.isNotEmpty &&
+              records.length >= (unitItems.length * 0.8).ceil() &&
+              accuracy >= 0.6,
         ),
       );
     }

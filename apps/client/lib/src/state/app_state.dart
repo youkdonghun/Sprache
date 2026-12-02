@@ -6,6 +6,7 @@ import 'package:unorm_dart/unorm_dart.dart' as unicode;
 
 import '../backup/backup_archive.dart';
 import '../data/database/app_database.dart';
+import '../data/elementary_english_content.dart';
 import '../data/sample_content.dart';
 import '../data/study_store.dart';
 import '../domain/active_study_session.dart';
@@ -417,8 +418,8 @@ class AppController extends StateNotifier<AppState> {
       streakDays: hydratedLearningDayEvents.isEmpty
           ? profile.streakDays
           : _learningDayPolicy
-              .summarize(hydratedLearningDayEvents, today: DateTime.now())
-              .currentDays,
+                .summarize(hydratedLearningDayEvents, today: DateTime.now())
+                .currentDays,
       dailyXp: _sumDailyXpByCourse(derivedDailyXpByCourse),
       dailyXpByCourse: derivedDailyXpByCourse,
       dailyXpByCourseAndReplica: hydratedDailyXpLedger,
@@ -466,15 +467,27 @@ class AppController extends StateNotifier<AppState> {
     StudyPreferences preferences,
   ) {
     final profile = preferences.onboardingProfile;
-    final scheduledOnStudyDays = preferences.savedSessionPlans.map((plan) {
-      final scheduledAt = plan.scheduledAt;
-      if (scheduledAt == null || profile.isStudyDay(scheduledAt.toLocal())) {
-        return plan;
-      }
-      return plan.copyWith(
-        scheduledAt: profile.nextStudyDateTime(scheduledAt).toUtc(),
-      );
-    });
+    final completedToday = state.learningDayEvents.any(
+      (event) => event.learningDate == LearningDayPolicy.dayKey(DateTime.now()),
+    );
+    final scheduledOnStudyDays = preferences.savedSessionPlans
+        .where((plan) {
+          final scheduledAt = plan.scheduledAt?.toLocal();
+          return !completedToday ||
+              scheduledAt == null ||
+              LearningDayPolicy.dayKey(scheduledAt) !=
+                  LearningDayPolicy.dayKey(DateTime.now());
+        })
+        .map((plan) {
+          final scheduledAt = plan.scheduledAt;
+          if (scheduledAt == null ||
+              profile.isStudyDay(scheduledAt.toLocal())) {
+            return plan;
+          }
+          return plan.copyWith(
+            scheduledAt: profile.nextStudyDateTime(scheduledAt).toUtc(),
+          );
+        });
     return _notificationService.reconcile(scheduledOnStudyDays);
   }
 
@@ -659,6 +672,7 @@ class AppController extends StateNotifier<AppState> {
     _cachedAllContentItems = List.unmodifiable([
       ...state.customItems,
       ...sampleContent.where((item) => !customIds.contains(item.id)),
+      ...elementaryEnglishContent.where((item) => !customIds.contains(item.id)),
     ]);
     _cachedItemsBySubject.clear();
     _cachedItemsByIdentity.clear();
@@ -671,6 +685,7 @@ class AppController extends StateNotifier<AppState> {
   List<StudySubject> get allSubjects {
     final byId = <String, StudySubject>{
       for (final subject in builtInLanguageSubjects) subject.id: subject,
+      elementaryEnglishSubject.id: elementaryEnglishSubject,
       for (final subject in state.preferences.customSubjects)
         subject.id: subject,
     };
@@ -2772,6 +2787,10 @@ class AppController extends StateNotifier<AppState> {
         : _learningDayPolicy
               .summarize(events, today: DateTime.parse(latestDay))
               .currentDays;
+    final badges = {...state.badges};
+    if (events.isNotEmpty) badges.add('슈라 첫 출석');
+    if (streak >= 7) badges.add('슈라 7일');
+    if (streak >= 30) badges.add('슈라 30일');
     state = state.copyWith(
       recentSessions: [
         session,
@@ -2781,6 +2800,7 @@ class AppController extends StateNotifier<AppState> {
       ],
       learningDayEvents: events,
       streakDays: streak,
+      badges: badges,
       longestStreakDays: events.isEmpty
           ? state.longestStreakDays
           : _maxInt(
@@ -2793,6 +2813,7 @@ class AppController extends StateNotifier<AppState> {
     );
     _persist(queueSync: false);
     await flushPendingWrites();
+    unawaited(_reconcileStudyNotifications(state.preferences));
     await _queueSyncIfDriveConnected();
   }
 
@@ -6413,6 +6434,7 @@ List<StudySubject> _mergeStudySubjects(
 List<StudySubject> _subjectsForPreferences(StudyPreferences preferences) {
   final byId = <String, StudySubject>{
     for (final subject in builtInLanguageSubjects) subject.id: subject,
+    elementaryEnglishSubject.id: elementaryEnglishSubject,
     for (final subject in preferences.customSubjects) subject.id: subject,
   };
   return byId.values.toList(growable: false);

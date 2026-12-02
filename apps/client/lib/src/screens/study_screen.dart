@@ -41,7 +41,8 @@ import '../state/local_storage_state.dart';
 import '../theme/study_accessibility_theme.dart';
 import '../widgets/focus_restoration.dart';
 import '../widgets/keyboard_help_overlay.dart';
-import '../widgets/mallyong_character.dart';
+import '../widgets/shura_character.dart';
+import '../widgets/elementary_picture_cue.dart';
 import '../widgets/quick_content_sheet.dart';
 import '../widgets/privacy_mode_scope.dart';
 
@@ -1693,7 +1694,15 @@ class _StudyScreenState extends ConsumerState<StudyScreen>
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted && _correct != null) _feedbackFocus.requestFocus();
     });
-    unawaited(correct ? _feedbackService.success() : _feedbackService.error());
+    unawaited(
+      !correct
+          ? _feedbackService.error()
+          : _combo == 2
+          ? _feedbackService.stamp()
+          : _combo == 3 || _combo == 5
+          ? _feedbackService.combo()
+          : _feedbackService.success(),
+    );
     if (_interaction.autoPlayAnswerAudio) {
       unawaited(_speak());
     }
@@ -1990,6 +1999,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen>
       _sessionSavedAt = _now.toUtc();
       _saveAnnouncement = '학습 결과를 저장했어요.';
     });
+    unawaited(_feedbackService.complete());
     SemanticsService.sendAnnouncement(
       View.of(context),
       _saveAnnouncement,
@@ -2866,7 +2876,43 @@ class _StudyScreenState extends ConsumerState<StudyScreen>
           receipt: receipt,
           recordProgress: _recordProgress,
           onRetryMistakes: widget.examMode ? null : _retryMistakes,
-          onScheduleNext: () => context.push('/session-builder'),
+          onScheduleNext: () async {
+            final controller = ref.read(appControllerProvider.notifier);
+            final reviewIds = <String>{
+              ..._wrongItemIds,
+              ..._queue.map((item) => item.id),
+            }.take(5).toSet();
+            if (reviewIds.isEmpty) return;
+            final localNow = _now.toLocal();
+            final tomorrow = DateTime(
+              localNow.year,
+              localNow.month,
+              localNow.day + 1,
+              19,
+            );
+            final saved = controller.saveSessionPlan(
+              controller.activeSessionPlan.copyWith(
+                planId: 'next-review-$_sessionId',
+                title: '내일 오늘 단어 ${reviewIds.length}개 복습',
+                mode: StudyMode.review,
+                deck: StudyDeckScope.selected,
+                unitIndex: null,
+                groupIds: const {},
+                tags: const {},
+                levels: const {},
+                selectedItemIds: reviewIds,
+                itemLimit: reviewIds.length,
+                lengthMode: StudySessionLengthMode.itemCount,
+                recordProgress: true,
+                scheduledAt: tomorrow,
+              ),
+            );
+            await controller.requestStudyNotificationPermission();
+            if (!context.mounted) return;
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text('${saved.title} · 내일 오후 7시에 저장했어요.')),
+            );
+          },
           timeRecommendation: timeRecommendation,
           onApplyRoutineTime: timeRecommendation == null
               ? null
@@ -3201,6 +3247,18 @@ class _StudyScreenState extends ConsumerState<StudyScreen>
                                                   ? CrossAxisAlignment.start
                                                   : CrossAxisAlignment.center,
                                               children: [
+                                                if (!PrivacyModeScope.enabledOf(
+                                                      context,
+                                                    ) &&
+                                                    elementaryPictureSymbol(
+                                                          _item,
+                                                        ) !=
+                                                        null) ...[
+                                                  ElementaryPictureCue(
+                                                    item: _item,
+                                                  ),
+                                                  const SizedBox(height: 12),
+                                                ],
                                                 Text(
                                                   PrivacyModeScope.redact(
                                                     context,
@@ -4976,12 +5034,12 @@ class _CompletionScreen extends StatelessWidget {
                       const SizedBox(height: 12),
                       if (defaultTargetPlatform != TargetPlatform.windows &&
                           constraints.maxWidth < 600) ...[
-                        MallyongCharacter(
+                        ShuraCharacter(
                           pose:
                               receipt.streakDays >= 7 &&
                                   receipt.streakDays % 7 == 0
-                              ? MallyongPose.milestone
-                              : MallyongPose.lessonComplete,
+                              ? ShuraPose.milestone
+                              : ShuraPose.lessonComplete,
                           width: 140,
                           height: 140,
                           reduceMotion:
@@ -5774,16 +5832,16 @@ class _FeedbackCard extends StatelessWidget {
                   ...[
                     if (defaultTargetPlatform != TargetPlatform.windows &&
                         MediaQuery.sizeOf(context).width < 600)
-                      MallyongCharacter(
+                      ShuraCharacter(
                         pose: !correct
-                            ? MallyongPose.encourage
+                            ? ShuraPose.encourage
                             : combo >= 5
-                            ? MallyongPose.sticker
+                            ? ShuraPose.sticker
                             : combo >= 3
-                            ? MallyongPose.combo
+                            ? ShuraPose.combo
                             : combo == 2
-                            ? MallyongPose.praise
-                            : MallyongPose.correct,
+                            ? ShuraPose.praise
+                            : ShuraPose.correct,
                         width: 70,
                         height: 70,
                         reduceMotion:

@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sprache/src/data/study_store.dart';
 import 'package:sprache/src/domain/study_history.dart';
+import 'package:sprache/src/domain/study_subject.dart';
 import 'package:sprache/src/state/app_state.dart';
 
 void main() {
@@ -63,4 +64,26 @@ void main() {
       right.dispose();
     },
   );
+
+  test('elementary track selection survives restart', () async {
+    final store = MemoryStudyStore();
+    final controller = AppController(store);
+    await Future<void>.delayed(Duration.zero);
+    controller.selectSubject(elementaryEnglishSubjectId);
+    expect(controller.selectedItems, hasLength(1000));
+    expect(controller.coursePath.units, hasLength(34));
+    expect(
+      controller.selectedItems.first.courseId,
+      elementaryEnglishSubject.courseId,
+    );
+    expect(controller.selectedItems.first.courseId, isNot('ko-en'));
+    await controller.flushPendingWrites();
+    controller.dispose();
+
+    final restarted = AppController(store);
+    await Future<void>.delayed(Duration.zero);
+    expect(restarted.state.activeSubjectId, elementaryEnglishSubjectId);
+    expect(restarted.selectedItems, hasLength(1000));
+    restarted.dispose();
+  });
 }

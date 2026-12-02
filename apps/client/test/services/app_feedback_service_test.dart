@@ -36,7 +36,7 @@ void main() {
   );
 
   test(
-    'success, error, and selection use their system feedback mappings',
+    'success and error use distinct, gentle haptic mappings',
     () async {
       final platformCalls = <MethodCall>[];
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
@@ -52,7 +52,7 @@ void main() {
       final service = AppFeedbackService(
         readPreferences: () => const AppExperiencePreferences(
           hapticsEnabled: true,
-          soundEffectsEnabled: true,
+          soundEffectsEnabled: false,
         ),
       );
 
@@ -64,11 +64,8 @@ void main() {
         platformCalls.map((call) => (call.method, call.arguments)),
         unorderedEquals([
           ('HapticFeedback.vibrate', 'HapticFeedbackType.mediumImpact'),
-          ('SystemSound.play', 'SystemSoundType.click'),
-          ('HapticFeedback.vibrate', 'HapticFeedbackType.heavyImpact'),
-          ('SystemSound.play', 'SystemSoundType.alert'),
           ('HapticFeedback.vibrate', 'HapticFeedbackType.selectionClick'),
-          ('SystemSound.play', 'SystemSoundType.click'),
+          ('HapticFeedback.vibrate', 'HapticFeedbackType.selectionClick'),
         ]),
       );
     },

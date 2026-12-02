@@ -67,6 +67,18 @@ void main() {
           tester.getTopLeft(next).dy,
           lessThan(tester.getTopLeft(back).dy),
         );
+        final schedule = find.byKey(const Key('completion-action-schedule'));
+        await tester.ensureVisible(schedule);
+        await tester.tap(schedule);
+        await tester.pumpAndSettle();
+        final saved = container
+            .read(appControllerProvider)
+            .preferences
+            .savedSessionPlans;
+        expect(saved, hasLength(1));
+        expect(saved.single.selectedItemIds, contains(item.id));
+        expect(saved.single.mode, StudyMode.review);
+        expect(saved.single.scheduledAt?.toLocal().hour, 19);
         expect(tester.takeException(), isNull);
       } finally {
         debugDefaultTargetPlatformOverride = null;

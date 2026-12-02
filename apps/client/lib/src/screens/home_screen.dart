@@ -9,6 +9,7 @@ import 'package:go_router/go_router.dart';
 import '../domain/active_study_session.dart';
 import '../domain/app_experience_preferences.dart';
 import '../domain/language.dart';
+import '../domain/learning_day_policy.dart';
 import '../domain/learning_insights.dart';
 import '../domain/learning_item.dart';
 import '../domain/onboarding_profile.dart';
@@ -27,7 +28,7 @@ import '../state/app_state_view.dart';
 import '../state/connection_state.dart';
 import '../theme/app_theme.dart';
 import '../widgets/learning_data_flow_card.dart';
-import '../widgets/mallyong_character.dart';
+import '../widgets/shura_character.dart';
 import '../widgets/onboarding_setup_dialog.dart';
 import '../widgets/quick_content_result_handler.dart';
 import '../widgets/quick_content_sheet.dart';
@@ -432,7 +433,14 @@ class HomeScreen extends ConsumerWidget {
         builder: (context, constraints) {
           final officeCompact = isWindows && constraints.maxWidth < 560;
           final mobile = constraints.maxWidth < 720;
-          final lastStudy = state.lastStudyDate;
+          final lastLearningDay = state.learningDayEvents.isEmpty
+              ? null
+              : state.learningDayEvents
+                    .map((event) => event.learningDate)
+                    .reduce((a, b) => a.compareTo(b) >= 0 ? a : b);
+          final lastStudy = lastLearningDay == null
+              ? state.lastStudyDate
+              : DateTime.parse(lastLearningDay);
           final absentDays = lastStudy == null
               ? 0
               : DateTime.utc(now.year, now.month, now.day)
@@ -444,31 +452,36 @@ class HomeScreen extends ConsumerWidget {
                       ),
                     )
                     .inDays;
-          final completedToday = state.recentSessions.any((session) {
-            final ended = session.endedAt.toLocal();
-            return ended.year == now.year &&
-                ended.month == now.month &&
-                ended.day == now.day;
-          });
+          final completedToday = state.learningDayEvents.isNotEmpty
+              ? state.learningDayEvents.any(
+                  (event) =>
+                      event.learningDate == LearningDayPolicy.dayKey(now),
+                )
+              : state.recentSessions.any((session) {
+                  final ended = session.endedAt.toLocal();
+                  return ended.year == now.year &&
+                      ended.month == now.month &&
+                      ended.day == now.day;
+                });
           final mascotPose = !state.preferences.onboardingCompleted
-              ? MallyongPose.welcome
+              ? ShuraPose.welcome
               : activeSession != null
-              ? MallyongPose.thinking
+              ? ShuraPose.thinking
               : absentDays >= 3
-              ? MallyongPose.returning
+              ? ShuraPose.returning
               : completedToday &&
                     state.currentStreakDaysAt(now) >= 7 &&
                     state.currentStreakDaysAt(now) % 7 == 0
-              ? MallyongPose.milestone
+              ? ShuraPose.milestone
               : completedToday
-              ? MallyongPose.dailyComplete
-              : MallyongPose.idle;
+              ? ShuraPose.dailyComplete
+              : ShuraPose.idle;
           final mascotMessage = switch (mascotPose) {
-            MallyongPose.welcome => '안녕! 말룡과 3문제만 풀어 봐요.',
-            MallyongPose.thinking => '풀던 문제부터 같이 이어 가요.',
-            MallyongPose.returning => '말룡이 삐쳤어요. 3개만 복습하면 풀릴 거예요.',
-            MallyongPose.milestone => '연속 학습 기념일! 함께 해냈어요.',
-            MallyongPose.dailyComplete => '오늘도 해냈어요. 별 스티커를 받아요!',
+            ShuraPose.welcome => '안녕! 슈라와 3문제만 풀어 봐요.',
+            ShuraPose.thinking => '풀던 문제부터 같이 이어 가요.',
+            ShuraPose.returning => '슈라가 삐쳤어요. 3개만 복습하면 풀릴 거예요.',
+            ShuraPose.milestone => '연속 학습 기념일! 함께 해냈어요.',
+            ShuraPose.dailyComplete => '오늘도 해냈어요. 별 스티커를 받아요!',
             _ => '오늘 배울 단어를 가방에 담아 뒀어요.',
           };
           final wide = constraints.maxWidth >= 1020;
@@ -706,7 +719,7 @@ class HomeScreen extends ConsumerWidget {
                           if (mobile && !isDesktop) ...[
                             const SizedBox(height: 12),
                             DecoratedBox(
-                              key: const Key('home-mallyong'),
+                              key: const Key('home-shura'),
                               decoration: BoxDecoration(
                                 color:
                                     Theme.of(context).brightness ==
@@ -715,29 +728,64 @@ class HomeScreen extends ConsumerWidget {
                                     : const Color(0xFFF6F4E8),
                                 borderRadius: BorderRadius.circular(22),
                               ),
-                              child: Row(
+                              child: Stack(
                                 children: [
-                                  MallyongCharacter(
-                                    pose: mascotPose,
-                                    width: 112,
-                                    height: 112,
-                                    reduceMotion:
-                                        experience.effectiveReduceMotion,
+                                  Row(
+                                    children: [
+                                      ShuraCharacter(
+                                        pose: mascotPose,
+                                        width: 112,
+                                        height: 112,
+                                        reduceMotion:
+                                            experience.effectiveReduceMotion,
+                                      ),
+                                      Expanded(
+                                        child: Padding(
+                                          padding: const EdgeInsets.only(
+                                            right: 14,
+                                          ),
+                                          child: Text(
+                                            mascotMessage,
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .titleMedium
+                                                ?.copyWith(
+                                                  fontWeight: FontWeight.w800,
+                                                ),
+                                          ),
+                                        ),
+                                      ),
+                                    ],
                                   ),
-                                  Expanded(
-                                    child: Padding(
-                                      padding: const EdgeInsets.only(right: 14),
-                                      child: Text(
-                                        mascotMessage,
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .titleMedium
-                                            ?.copyWith(
-                                              fontWeight: FontWeight.w800,
+                                  if (completedToday)
+                                    Positioned(
+                                      right: 5,
+                                      top: 4,
+                                      child: Semantics(
+                                        label: '오늘 출석 별 스티커',
+                                        child: ExcludeSemantics(
+                                          child: Transform.rotate(
+                                            angle: 0.14,
+                                            child: Container(
+                                              key: const Key(
+                                                'home-attendance-sticker',
+                                              ),
+                                              width: 30,
+                                              height: 30,
+                                              decoration: const BoxDecoration(
+                                                color: Color(0xFFF7C75A),
+                                                shape: BoxShape.circle,
+                                              ),
+                                              child: const Icon(
+                                                Icons.star_rounded,
+                                                size: 23,
+                                                color: Color(0xFF714C0B),
+                                              ),
                                             ),
+                                          ),
+                                        ),
                                       ),
                                     ),
-                                  ),
                                 ],
                               ),
                             ),

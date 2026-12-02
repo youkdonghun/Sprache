@@ -2,6 +2,8 @@ import 'language.dart';
 
 enum StudySubjectKind { language, general }
 
+const elementaryEnglishSubjectId = 'elementary:en';
+
 const _languageSubjectPrefix = 'language:';
 
 String languageSubjectId(LanguageTag language) =>
@@ -156,6 +158,15 @@ List<StudySubject> get builtInLanguageSubjects => [
   for (final language in LanguageTag.values)
     if (language.available) StudySubject.language(language),
 ];
+
+const elementaryEnglishSubject = StudySubject(
+  id: elementaryEnglishSubjectId,
+  kind: StudySubjectKind.general,
+  name: '초등 기초 영어',
+  description: '12개 생활 주제와 기초 확장 어휘 1,000개',
+  symbol: '🦕',
+  contentLanguage: LanguageTag.english,
+);
 
 DateTime? _optionalDate(Object? value) {
   if (value == null) return null;

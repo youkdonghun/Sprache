@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sprache/src/widgets/mallyong_character.dart';
+import 'package:sprache/src/widgets/shura_character.dart';
 
 void main() {
   testWidgets('every pose has a bundled image and fits a narrow screen', (
@@ -12,14 +12,14 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
-    for (final pose in MallyongPose.values) {
-      final bytes = await rootBundle.load('assets/mascot/${pose.asset}');
+    for (final pose in ShuraPose.values) {
+      final bytes = await rootBundle.load('assets/shura/${pose.asset}');
       expect(bytes.lengthInBytes, greaterThan(1000), reason: pose.name);
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
             body: Center(
-              child: MallyongCharacter(
+              child: ShuraCharacter(
                 pose: pose,
                 width: 160,
                 height: 160,
@@ -31,7 +31,7 @@ void main() {
       );
       await tester.pump();
       expect(tester.takeException(), isNull, reason: pose.name);
-      expect(find.byType(MallyongCharacter), findsOneWidget);
+      expect(find.byType(ShuraCharacter), findsOneWidget);
     }
   });
 }

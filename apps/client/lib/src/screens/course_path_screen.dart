@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../domain/course_path.dart';
 import '../domain/progress.dart';
+import '../domain/study_subject.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
 
@@ -15,7 +16,8 @@ class CoursePathScreen extends ConsumerWidget {
     final state = ref.watch(appControllerProvider);
     final controller = ref.read(appControllerProvider.notifier);
     final activeSubject = controller.activeSubject;
-    if (!activeSubject.isLanguage) {
+    final elementary = activeSubject.id == elementaryEnglishSubjectId;
+    if (!activeSubject.isLanguage && !elementary) {
       final items = controller.selectedItems;
       final studiedCount = items
           .where((item) => state.progress.containsKey(item.id))
@@ -65,14 +67,18 @@ class CoursePathScreen extends ConsumerWidget {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      '${state.selectedLanguage.koreanName} 코스 여정',
+                                      elementary
+                                          ? '슈라의 초등 기초 영어'
+                                          : '${state.selectedLanguage.koreanName} 코스 여정',
                                       style: Theme.of(
                                         context,
                                       ).textTheme.headlineSmall,
                                     ),
                                     const SizedBox(height: 4),
                                     Text(
-                                      '단원마다 보고 익힌 뒤, 쓰고 듣고 말하며 연습해요.',
+                                      elementary
+                                          ? '12개 생활 주제부터 듣고 고르고 써 봐요. 이후 기초 어휘로 넓혀 가요.'
+                                          : '단원마다 보고 익힌 뒤, 쓰고 듣고 말하며 연습해요.',
                                       style: Theme.of(
                                         context,
                                       ).textTheme.bodyMedium,
@@ -107,7 +113,9 @@ class CoursePathScreen extends ConsumerWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                '입문 코스 · 6개 단원',
+                                elementary
+                                    ? '초등 기초 · ${path.units.length}개 단원'
+                                    : '입문 코스 · 6개 단원',
                                 style: Theme.of(context).textTheme.titleLarge,
                               ),
                               const SizedBox(height: 3),
