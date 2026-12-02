@@ -5116,6 +5116,8 @@ class _CompletionScreen extends StatelessWidget {
                         examReport == null
                             ? hasMistakes
                                   ? '틀린 표현은 아래에서 다시 풀어 볼 수 있어요.'
+                                  : wrong > 0
+                                  ? '틀렸던 표현은 복습에서 다시 만나요.'
                                   : '모든 표현을 맞혔어요.'
                             : '정답은 시험 중에 공개하지 않았어요. '
                                   '${examReport!.configuration.questionCount}문항 기준 · '
