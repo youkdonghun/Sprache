@@ -30,6 +30,15 @@ String? elementaryPictureSymbol(LearningItem item) {
   return _pictureSymbols[index];
 }
 
+String? elementaryPictureAsset(LearningItem item) {
+  final symbol = elementaryPictureSymbol(item);
+  if (symbol == null) return null;
+  final codepoints = symbol.runes
+      .map((value) => value.toRadixString(16).toUpperCase().padLeft(4, '0'))
+      .join('-');
+  return 'assets/elementary/pictures/$codepoints.png';
+}
+
 class ElementaryPictureCue extends StatelessWidget {
   const ElementaryPictureCue({required this.item, super.key});
 
@@ -38,15 +47,20 @@ class ElementaryPictureCue extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final symbol = elementaryPictureSymbol(item);
-    if (symbol == null) return const SizedBox.shrink();
+    final asset = elementaryPictureAsset(item);
+    if (symbol == null || asset == null) return const SizedBox.shrink();
     return Semantics(
       label: '${item.primaryTranslation} 그림 단서',
       image: true,
       child: ExcludeSemantics(
-        child: Text(
-          symbol,
+        child: Image.asset(
+          asset,
           key: const Key('elementary-picture-cue'),
-          style: const TextStyle(fontSize: 64),
+          width: 72,
+          height: 72,
+          filterQuality: FilterQuality.medium,
+          errorBuilder: (context, error, stackTrace) =>
+              Text(symbol, style: const TextStyle(fontSize: 64)),
         ),
       ),
     );

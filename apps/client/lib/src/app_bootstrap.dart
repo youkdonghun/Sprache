@@ -110,7 +110,14 @@ class _BootstrapLoadingApp extends StatelessWidget {
             children: [
               CircularProgressIndicator(),
               SizedBox(height: 14),
-              Text('로컬 학습 데이터를 안전하게 확인하고 있습니다…'),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 24),
+                child: Text(
+                  '학습 기록을 불러오고 있어요…',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: 16, height: 1.4),
+                ),
+              ),
             ],
           ),
         ),

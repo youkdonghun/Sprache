@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sprache/src/data/elementary_english_content.dart';
 import 'package:sprache/src/domain/course_path.dart';
@@ -7,6 +8,7 @@ import 'package:sprache/src/domain/study_subject.dart';
 import 'package:sprache/src/widgets/elementary_picture_cue.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
   test(
     'one thousand stable, distinct words have usable answer and audio modes',
     () {
@@ -70,6 +72,15 @@ void main() {
           ),
       hasLength(120),
     );
+  });
+
+  test('every introductory picture is bundled as an image asset', () async {
+    for (final item in elementaryEnglishContent.take(120)) {
+      final path = elementaryPictureAsset(item);
+      expect(path, isNotNull, reason: item.text);
+      final bytes = await rootBundle.load(path!);
+      expect(bytes.lengthInBytes, greaterThan(100), reason: item.text);
+    }
   });
 
   test('finishing a unit does not require long-term mastery', () {

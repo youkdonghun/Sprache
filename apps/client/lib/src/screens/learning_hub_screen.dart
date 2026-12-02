@@ -3247,7 +3247,7 @@ class _FavoritePracticeRow extends StatelessWidget {
     return Semantics(
       key: const Key('favorite-practice-games'),
       container: true,
-      label: '즐겨찾는 게임 ${activities.length}개. 저장한 규칙으로 바로 시작합니다.',
+      label: '즐겨찾는 게임 ${activities.length}개. 저장한 설정으로 바로 시작해요.',
       child: Row(
         children: [
           const Icon(Icons.star_rounded, size: 19),
@@ -3995,7 +3995,7 @@ class _PracticeLaunchSheetState extends State<_PracticeLaunchSheet> {
                       borderRadius: BorderRadius.circular(14),
                     ),
                     child: Text(
-                      '${widget.activity.title}에 사용할 수 있는 자료가 없습니다. '
+                      '${widget.activity.title}에 사용할 자료가 없어요. '
                       '자료실에서 필요한 표현을 추가하거나 설정을 확인해 주세요.',
                       style: TextStyle(color: colors.onErrorContainer),
                     ),
@@ -4315,8 +4315,8 @@ class _PracticeLaunchSheetState extends State<_PracticeLaunchSheet> {
                               title: const Text('XP·복습 진도 기록'),
                               subtitle: Text(
                                 _preferences.recordProgress
-                                    ? '학습 결과를 로컬 진도에 반영합니다.'
-                                    : '자유 연습: XP와 복습 일정을 바꾸지 않습니다.',
+                                    ? '학습 결과를 이 기기의 진도에 반영해요.'
+                                    : '자유 연습에서는 XP와 복습 일정이 바뀌지 않아요.',
                               ),
                               onChanged: (value) => setState(
                                 () => _preferences = _preferences.copyWith(
@@ -4330,7 +4330,7 @@ class _PracticeLaunchSheetState extends State<_PracticeLaunchSheet> {
                               value: _preferences.challengeScoringEnabled,
                               title: const Text('도전 점수 기록'),
                               subtitle: const Text(
-                                '정확도와 완료 시간을 개인 최고 기록에만 저장합니다.',
+                                '정확도와 완료 시간은 개인 최고 기록에만 저장해요.',
                               ),
                               onChanged: (value) => setState(
                                 () => _preferences = _preferences.copyWith(

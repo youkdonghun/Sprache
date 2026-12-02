@@ -1193,7 +1193,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen>
         title: const Text('작성 중이던 답안이 있어요'),
         content: Text(
           '${_checkpointSummary(checkpoint)}\n'
-          '${_relativeCheckpointTime(checkpoint.savedAt)}에 안전하게 저장했습니다.',
+          '${_relativeCheckpointTime(checkpoint.savedAt)}에 답안을 저장했어요.',
         ),
         actions: [
           TextButton(
@@ -1252,12 +1252,12 @@ class _StudyScreenState extends ConsumerState<StudyScreen>
 
   String _checkpointSummary(StudyInputCheckpoint checkpoint) {
     if (checkpoint.orderedTokens.isNotEmpty) {
-      return '배열한 토큰 ${checkpoint.orderedTokens.length}개가 남아 있습니다.';
+      return '배열한 낱말 ${checkpoint.orderedTokens.length}개가 남아 있어요.';
     }
     if (checkpoint.answerText.isNotEmpty) {
-      return '입력한 답안 ${checkpoint.answerText.runes.length}글자가 남아 있습니다.';
+      return '입력한 답안 ${checkpoint.answerText.runes.length}글자가 남아 있어요.';
     }
-    return '선택 중이던 답안이 남아 있습니다.';
+    return '선택 중이던 답안이 남아 있어요.';
   }
 
   String _relativeCheckpointTime(DateTime savedAt) {
@@ -2454,7 +2454,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen>
       if (!mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text('자료를 저장하지 못했습니다: $error')));
+      ).showSnackBar(SnackBar(content: Text('자료를 저장하지 못했어요. $error')));
       return;
     }
     if (!mounted) return;
@@ -2530,7 +2530,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen>
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
-          result.value.isEmpty ? '암기 단서를 지웠습니다.' : '암기 단서를 저장했습니다.',
+          result.value.isEmpty ? '암기 단서를 지웠어요.' : '암기 단서를 저장했어요.',
         ),
       ),
     );
@@ -3028,26 +3028,47 @@ class _StudyScreenState extends ConsumerState<StudyScreen>
             _resetOrderedTokens,
       },
     };
-    keyboardBindings.addAll(
-      accessibilityProfile.bindingsFor({
-        StudyShortcutAction.playAudio: _speak,
-        StudyShortcutAction.nextItem: _submit,
-        StudyShortcutAction.showHint: _showHint,
-        StudyShortcutAction.dontKnow: _submitDontKnow,
-        if (_index + 1 < _queue.length)
-          StudyShortcutAction.skip: _deferCurrentQuestion,
-        StudyShortcutAction.pause: _pauseAndExit,
-        if (_pendingResponse != null) ...{
-          StudyShortcutAction.rateAgain: () =>
-              _applyShortcutRating(ReviewRating.again),
-          StudyShortcutAction.rateHard: () =>
-              _applyShortcutRating(ReviewRating.hard),
-          StudyShortcutAction.rateGood: () =>
-              _applyShortcutRating(ReviewRating.good),
-          StudyShortcutAction.rateEasy: () =>
-              _applyShortcutRating(ReviewRating.easy),
+    final shortcutCallbacks = <StudyShortcutAction, VoidCallback>{
+      StudyShortcutAction.playAudio: _speak,
+      StudyShortcutAction.nextItem: _submit,
+      StudyShortcutAction.showHint: _showHint,
+      StudyShortcutAction.dontKnow: _submitDontKnow,
+      if (_index + 1 < _queue.length)
+        StudyShortcutAction.skip: _deferCurrentQuestion,
+      StudyShortcutAction.pause: _pauseAndExit,
+      if (_pendingResponse != null) ...{
+        StudyShortcutAction.rateAgain: () =>
+            _applyShortcutRating(ReviewRating.again),
+        StudyShortcutAction.rateHard: () =>
+            _applyShortcutRating(ReviewRating.hard),
+        StudyShortcutAction.rateGood: () =>
+            _applyShortcutRating(ReviewRating.good),
+        StudyShortcutAction.rateEasy: () =>
+            _applyShortcutRating(ReviewRating.easy),
+      },
+    };
+    if (_isTextInputMode && _pendingResponse == null) {
+      // Plain letters and spaces must reach the answer field. Text entry still
+      // has Ctrl+Space for audio and the configured modifier shortcuts.
+      shortcutCallbacks.removeWhere(
+        (action, _) => switch (accessibilityProfile.shortcutFor(action)) {
+          StudyShortcutKey.keyA ||
+          StudyShortcutKey.keyS ||
+          StudyShortcutKey.keyD ||
+          StudyShortcutKey.keyF ||
+          StudyShortcutKey.keyP ||
+          StudyShortcutKey.keyR ||
+          StudyShortcutKey.space ||
+          StudyShortcutKey.digit1 ||
+          StudyShortcutKey.digit2 ||
+          StudyShortcutKey.digit3 ||
+          StudyShortcutKey.digit4 => true,
+          _ => false,
         },
-      }),
+      );
+    }
+    keyboardBindings.addAll(
+      accessibilityProfile.bindingsFor(shortcutCallbacks),
     );
     return withStudyTextScale(
       CallbackShortcuts(
@@ -3819,7 +3840,7 @@ class _SessionManagementSheet extends StatelessWidget {
                   title: '처음 문제로 다시 시작',
                   subtitle: canDeriveSession
                       ? '현재 결과를 저장하고 처음 문제 순서로 다시 시작해요.'
-                      : '시험 중에는 문제 묶음과 점수 기준을 바꿀 수 없습니다.',
+                      : '시험 중에는 문제 묶음과 점수 기준을 바꿀 수 없어요.',
                   onTap: canDeriveSession
                       ? () => Navigator.pop(
                           context,
@@ -3833,7 +3854,7 @@ class _SessionManagementSheet extends StatelessWidget {
                   icon: Icons.error_outline_rounded,
                   title: '틀린 문제 $wrongCount개만 풀기',
                   subtitle: wrongCount == 0
-                      ? '아직 틀린 문제가 없습니다.'
+                      ? '아직 틀린 문제가 없어요.'
                       : '지금까지 틀린 표현만 모아 다시 풀어요.',
                   onTap: !canDeriveSession || wrongCount == 0
                       ? null
@@ -3848,7 +3869,7 @@ class _SessionManagementSheet extends StatelessWidget {
                   icon: Icons.call_split_rounded,
                   title: '남은 문제 $remainingCount개만 풀기',
                   subtitle: remainingCount == 0
-                      ? '남은 문제가 없습니다.'
+                      ? '남은 문제가 없어요.'
                       : '이미 푼 문제는 빼고 남은 문제만 이어서 풀어요.',
                   onTap: !canDeriveSession || remainingCount == 0
                       ? null
@@ -5093,11 +5114,10 @@ class _CompletionScreen extends StatelessWidget {
                       const SizedBox(height: 7),
                       Text(
                         examReport == null
-                            ? '$plannedCount문제로 시작한 학습 결과예요. '
-                                  '최고 $bestCombo콤보 · $minutes분. '
-                                  '${recordProgress ? '' : '진도 비기록 연습 · '}'
-                                  '${hasMistakes ? '틀린 표현은 바로 다시 풀어 보세요.' : '모든 표현을 맞혔어요.'}'
-                            : '정답은 시험 중에 공개하지 않았습니다. '
+                            ? hasMistakes
+                                  ? '틀린 표현은 아래에서 다시 풀어 볼 수 있어요.'
+                                  : '모든 표현을 맞혔어요.'
+                            : '정답은 시험 중에 공개하지 않았어요. '
                                   '${examReport!.configuration.questionCount}문항 기준 · '
                                   '통과 ${examReport!.configuration.passScore}점 · '
                                   '미응답 ${examReport!.unansweredCount}개.',
@@ -6019,13 +6039,13 @@ class _FeedbackCard extends StatelessWidget {
                   child: Text(
                     correct
                         ? correctionLabel != null
-                              ? '다음 문제로 갈 때 바꾼 결과만 한 번 기록해요.'
+                              ? '수정한 결과는 다음 문제로 갈 때 기록해요.'
                               : usedHint
-                              ? '힌트를 사용해 “어려움”으로 기록했어요. 곧 다시 복습해요.'
-                              : '잘 기억해서 다음 복습까지 간격이 늘어났어요.'
+                              ? '힌트를 보고 맞혔어요.\n잠시 뒤 다시 복습해요.'
+                              : '정답을 기록했어요.\n다음 복습 때 다시 만나요.'
                         : recordProgress
-                        ? '이 표현은 뒤에서 다시 나와요. 세 번 안에 떠올릴 수 있도록 도와드릴게요.'
-                        : '이번 결과만 보여 주고 XP와 복습 일정은 바꾸지 않아요.',
+                        ? '뒤에서 다시 나와요.\n그때 천천히 떠올려 봐요.'
+                        : '이번 결과는 기록하지 않아요.\nXP와 복습 일정도 그대로예요.',
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
                 ),
@@ -6330,7 +6350,7 @@ class _SessionQuizOptionsSheetState extends State<_SessionQuizOptionsSheet> {
                   title: '난이도 자동 조절',
                   description: _options.liveDifficultyLock == null
                       ? '최근 5문제의 정답률, 속도, 힌트 사용에 맞춰 다음 문제를 조절해요.'
-                      : '${_options.liveDifficultyLock!.koreanLabel} 난이도를 이 세션에 고정합니다.',
+                      : '${_options.liveDifficultyLock!.koreanLabel} 난이도를 이번 학습에 고정해요.',
                   children: [
                     ChoiceChip(
                       key: const Key('session-difficulty-auto'),
@@ -6409,7 +6429,7 @@ class _SessionQuizOptionsSheetState extends State<_SessionQuizOptionsSheet> {
                   title: '휴식 알림',
                   description: _options.breakReminderMinutes == 0
                       ? '이번 세션의 휴식 알림을 끕니다.'
-                      : '${_options.breakReminderMinutes}분마다 답안을 저장하고 안전한 휴식을 제안합니다.',
+                      : '${_options.breakReminderMinutes}분마다 답안을 저장하고 휴식을 알려 드려요.',
                   children: [
                     for (final minutes in const [0, 10, 20, 30])
                       ChoiceChip(
@@ -6483,7 +6503,7 @@ class _StudyQueuePreviewSheet extends StatelessWidget {
                   const Card(
                     child: Padding(
                       padding: EdgeInsets.all(18),
-                      child: Text('남은 문제가 없습니다.'),
+                      child: Text('남은 문제가 없어요.'),
                     ),
                   )
                 else
@@ -6627,7 +6647,7 @@ class _MatchSprintDialogState extends State<_MatchSprintDialog> {
     final transition = _matchState.selectLearning(pair.itemId);
     setState(() {
       _matchState = transition.state;
-      _matchAnnouncement = '“${pair.learningText}” 표현을 골랐습니다. 이제 맞는 뜻을 선택하세요.';
+      _matchAnnouncement = '“${pair.learningText}”을 골랐어요. 이제 맞는 뜻을 선택하세요.';
     });
   }
 

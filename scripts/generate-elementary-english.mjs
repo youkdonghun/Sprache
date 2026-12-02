@@ -19,17 +19,61 @@ const supplementaryGloss = {
 };
 const editorialGloss = {
   hello: '안녕하세요', goodbye: '안녕히 가세요', please: '부탁해요', thanks: '고마워요', yes: '네', no: '아니요', name: '이름', friend: '친구', teacher: '선생님', student: '학생',
-  mother: '어머니', father: '아버지', sister: '여자 형제', brother: '남자 형제', baby: '아기', parent: '부모', grandmother: '할머니', grandfather: '할아버지', son: '아들', daughter: '딸',
-  school: '학교', book: '책', pen: '펜', pencil: '연필', desk: '책상', chair: '의자', bag: '가방', class: '수업', lesson: '수업', question: '질문',
+  mother: '어머니', father: '아버지', sister: '자매', brother: '형제', baby: '아기', parent: '부모', grandmother: '할머니', grandfather: '할아버지', son: '아들', daughter: '딸',
+  school: '학교', book: '책', pen: '펜', pencil: '연필', desk: '책상', chair: '의자', bag: '가방', class: '학급', lesson: '수업', question: '질문',
   red: '빨간색', blue: '파란색', green: '초록색', yellow: '노란색', black: '검은색', white: '흰색', pink: '분홍색', orange: '주황색', purple: '보라색', brown: '갈색',
   one: '하나', two: '둘', three: '셋', four: '넷', five: '다섯', six: '여섯', seven: '일곱', eight: '여덟', nine: '아홉', ten: '열',
   cat: '고양이', dog: '개', bird: '새', fish: '물고기', rabbit: '토끼', horse: '말', cow: '소', pig: '돼지', duck: '오리', bear: '곰',
   apple: '사과', banana: '바나나', bread: '빵', rice: '밥', egg: '달걀', milk: '우유', water: '물', juice: '주스', cake: '케이크', cheese: '치즈',
   head: '머리', eye: '눈', ear: '귀', nose: '코', mouth: '입', hand: '손', foot: '발', leg: '다리', arm: '팔', hair: '머리카락',
-  house: '집', room: '방', door: '문', window: '창문', table: '탁자', bed: '침대', kitchen: '부엌', bathroom: '화장실', garden: '정원', light: '빛',
+  house: '집', room: '방', door: '문', window: '창문', table: '탁자', bed: '침대', kitchen: '부엌', bathroom: '화장실', garden: '정원', light: '전등',
   sun: '태양', moon: '달', star: '별', sky: '하늘', cloud: '구름', rain: '비', snow: '눈', tree: '나무', flower: '꽃', river: '강',
   run: '달리다', walk: '걷다', jump: '뛰다', sit: '앉다', stand: '서다', read: '읽다', write: '쓰다', sing: '노래하다', dance: '춤추다', play: '놀다',
-  morning: '아침', afternoon: '오후', evening: '저녁', night: '밤', today: '오늘', tomorrow: '내일', yesterday: '어제', week: '주', month: '달', year: '해',
+  morning: '아침', afternoon: '오후', evening: '저녁', night: '밤', today: '오늘', tomorrow: '내일', yesterday: '어제', week: '주', month: '한 달', year: '해',
+};
+// Child-facing senses checked against the word, not copied from a dictionary's
+// first sense. In particular, noun/verb homographs need an explicit choice.
+const childGlossCorrections = {
+  base: '바닥', basket: '바구니', bee: '벌', beside: '옆에',
+  board: '칠판', bone: '뼈', button: '단추', campaign: '운동',
+  chocolate: '초콜릿', cookie: '쿠키', cry: '울다', culture: '문화',
+  cut: '자르다', day: '하루', delicious: '맛있는', design: '디자인',
+  dialog: '대화', doll: '인형', draw: '그리다', dress: '드레스',
+  drive: '운전하다', drop: '떨어뜨리다', drum: '북', dry: '마른',
+  earth: '지구', exercise: '운동', fail: '실패하다', fan: '선풍기',
+  farm: '농장', fast: '빠른', favorite: '가장 좋아하는', feel: '느끼다',
+  field: '들판', find: '찾다', finish: '끝내다', first: '첫 번째',
+  fix: '고치다', fool: '바보', free: '무료인', gas: '가스',
+  gentleman: '신사', glass: '유리잔', goal: '목표', good: '좋은',
+  grass: '풀', great: '훌륭한', ground: '땅', group: '모둠',
+  gum: '껌', hang: '걸다', happy: '행복한', hard: '어려운',
+  hate: '싫어하다', heart: '하트', heavy: '무거운', hey: '이봐',
+  hi: '안녕', hit: '치다', hold: '잡다', however: '하지만',
+  human: '사람', hurry: '서두르다', ice: '얼음', image: '그림',
+  in: '안에', issue: '문제', jacket: '재킷', jam: '잼',
+  join: '함께하다', key: '열쇠', kick: '차다', kind: '친절한',
+  kiss: '뽀뽀하다', knife: '칼', know: '알다', lady: '숙녀',
+  large: '큰', life: '삶', like: '좋아하다', line: '선',
+  listen: '듣다', partner: '짝', pilot: '조종사', prince: '왕자', skin: '피부',
+  speed: '속도', tall: '키가 큰', telephone: '전화기',
+  thirteen: '열셋', toy: '장난감', trip: '여행', truck: '트럭',
+  wake: '일어나다', bean: '콩', playground: '놀이터',
+  golf: '골프', hockey: '하키', ride: '타다', knee: '무릎',
+  athlete: '운동선수', scientist: '과학자', angel: '천사',
+  band: '밴드', brick: '벽돌', crystal: '수정',
+  electricity: '전기', flag: '깃발',
+  little: '작은', live: '살다', look: '보다', love: '사랑하다',
+  low: '낮은', mad: '화가 난', mail: '우편', may: '~해도 된다',
+  miss: '그리워하다', need: '필요하다', note: '메모',
+  number: '숫자', nurse: '간호사', oil: '기름', old: '오래된',
+  paint: '색칠하다', pass: '지나가다', point: '점',
+  poor: '가난한', present: '선물', push: '밀다', put: '놓다',
+  quick: '빠른', quiet: '조용한', race: '경주', ready: '준비된',
+  recreation: '놀이', restaurant: '식당', return: '돌아오다',
+  right: '오른쪽', rock: '바위', sad: '슬픈', sand: '모래',
+  save: '구하다', science: '과학', season: '계절', see: '보다',
+  set: '놓다', ship: '배', shoe: '신발', show: '보여 주다',
+  shy: '수줍은', sick: '아픈', side: '옆', slow: '느린',
 };
 const supplementaryCandidates = `
   ant bee butterfly dolphin elephant fox frog giraffe goat kangaroo lion monkey mouse owl panda penguin shark sheep snake squirrel tiger turtle whale wolf zebra
@@ -84,8 +128,8 @@ for (const word of supplementaryCandidates) {
 if (selected.length !== 1000) throw new Error(`Only ${selected.length} source-matched words`);
 
 const fixedExamples = {
-  sister: ['My sister likes music.', '내 여자 형제는 음악을 좋아해요.'],
-  brother: ['My brother likes books.', '내 남자 형제는 책을 좋아해요.'],
+  sister: ['My sister likes music.', '우리 언니는 음악을 좋아해요.'],
+  brother: ['My brother likes books.', '우리 형은 책을 좋아해요.'],
   baby: ['The baby is sleeping.', '아기가 자고 있어요.'],
   parent: ['My parent is here.', '우리 부모님이 여기 계세요.'],
   son: ['Their son is kind.', '그들의 아들은 친절해요.'],
@@ -100,9 +144,10 @@ const fixedExamples = {
   friend: ['She is my friend.', '그 아이는 내 친구예요.'],
   teacher: ['Our teacher is kind.', '우리 선생님은 친절해요.'],
   student: ['I am a student.', '나는 학생이에요.'],
-  class: ['Our class starts now.', '우리 수업이 지금 시작해요.'],
+  class: ['Our class is friendly.', '우리 반 친구들은 친절해요.'],
   lesson: ['The lesson is fun.', '수업이 재미있어요.'],
   question: ['I have a question.', '질문이 있어요.'],
+  school: ['Our school is big.', '우리 학교는 커요.'],
   fish: ['I see a fish.', '물고기 한 마리가 보여요.'],
   bear: ['I see a bear.', '곰 한 마리가 보여요.'],
   apple: ['This apple is red.', '이 사과는 빨간색이에요.'],
@@ -112,7 +157,26 @@ const fixedExamples = {
   milk: ['I drink milk.', '우유를 마셔요.'],
   water: ['I drink water.', '물을 마셔요.'],
   juice: ['I drink juice.', '주스를 마셔요.'],
-  light: ['Turn on the light.', '불을 켜요.'],
+  light: ['Turn on the light.', '전등을 켜요.'],
+  head: ['My head hurts.', '머리가 아파요.'],
+  eye: ['I see with my eyes.', '눈으로 볼 수 있어요.'],
+  ear: ['I hear with my ears.', '귀로 들을 수 있어요.'],
+  nose: ['My nose is cold.', '코가 차가워요.'],
+  mouth: ['Open your mouth.', '입을 벌려요.'],
+  hand: ['Raise your hand.', '손을 들어요.'],
+  foot: ['My foot is small.', '발이 작아요.'],
+  leg: ['My legs are strong.', '다리가 튼튼해요.'],
+  arm: ['Stretch your arms.', '팔을 쭉 펴요.'],
+  hair: ['My hair is long.', '머리카락이 길어요.'],
+  house: ['Our house is small.', '우리 집은 작아요.'],
+  room: ['My room is clean.', '내 방은 깨끗해요.'],
+  door: ['Close the door.', '문을 닫아요.'],
+  window: ['Open the window.', '창문을 열어요.'],
+  table: ['The book is on the table.', '책이 탁자 위에 있어요.'],
+  bed: ['I sleep in my bed.', '침대에서 자요.'],
+  kitchen: ['We cook in the kitchen.', '부엌에서 요리해요.'],
+  bathroom: ['The bathroom is here.', '화장실은 여기예요.'],
+  garden: ['Flowers grow in the garden.', '정원에 꽃이 자라요.'],
   sun: ['The sun is bright.', '태양이 밝아요.'],
   moon: ['The moon is bright.', '달이 밝아요.'],
   rain: ['The rain is falling.', '비가 내려요.'],
@@ -141,14 +205,18 @@ function particle(word, vowel, consonant) {
 function exampleFor(word, theme, gloss) {
   if (fixedExamples[word]) return fixedExamples[word];
   if (theme === '가족') return [`This is my ${word}.`, `이분은 내 ${gloss}${particle(gloss, '예요', '이에요')}.`];
-  if (theme === '학교') return [`This is my ${word}.`, `이것은 내 ${gloss}${particle(gloss, '예요', '이에요')}.`];
+  if (theme === '학교') return [`This is my ${word}.`, `이건 내 ${gloss}${particle(gloss, '예요', '이에요')}.`];
   if (theme === '색') return [`I like ${word}.`, `${gloss}${particle(gloss, '를', '을')} 좋아해요.`];
-  if (theme === '숫자') return [`I can count to ${word}.`, `${gloss}까지 셀 수 있어요.`];
+  if (theme === '숫자') {
+    const counters = ['한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉', '열'];
+    const count = counters[themes[4][1].split(' ').indexOf(word)];
+    return [word === 'one' ? 'There is one apple.' : `There are ${word} apples.`, `사과가 ${count} 개 있어요.`];
+  }
   if (theme === '동물') return [`I see a ${word}.`, `저기 ${gloss}${particle(gloss, '가', '이')} 보여요.`];
   if (theme === '음식') return [`I like ${word}.`, `${gloss}${particle(gloss, '를', '을')} 좋아해요.`];
   if (theme === '몸') return [`This is my ${word}.`, `이것은 내 ${gloss}${particle(gloss, '예요', '이에요')}.`];
-  if (theme === '집') return [`This is our ${word}.`, `이것은 우리 ${gloss}${particle(gloss, '예요', '이에요')}.`];
-  if (theme === '자연') return [`Look at the ${word}.`, `저 ${gloss}${particle(gloss, '를', '을')} 봐요.`];
+  if (theme === '집') return [`This is our ${word}.`, `이건 우리 ${gloss}${particle(gloss, '예요', '이에요')}.`];
+  if (theme === '자연') return [`Look at the ${word}.`, `${gloss}${particle(gloss, '를', '을')} 봐요.`];
   if (theme === '시간') return [`It is ${word} now.`, `지금은 ${gloss}${particle(gloss, '예요', '이에요')}.`];
   return ['', ''];
 }
@@ -165,7 +233,7 @@ const lines = [
   'const elementaryEnglishRows = <(String, String, String, String, String)>[',
 ];
 selected.forEach(({ word, theme }, index) => {
-  const gloss = editorialGloss[word] || curriculumGloss[word] || supplementaryGloss[word] || reviewedGlosses[word] || tufsGloss.get(word) || wiktionary[word] || openDictionary[word];
+  const gloss = childGlossCorrections[word] || editorialGloss[word] || curriculumGloss[word] || supplementaryGloss[word] || reviewedGlosses[word] || tufsGloss.get(word) || wiktionary[word] || openDictionary[word];
   const simpleGloss = gloss.split(/[,;，]/)[0].replace(/^\([^)]*\)\s*/, '').trim();
   const [example, exampleTranslation] = index < 120 ? exampleFor(word, theme, simpleGloss) : ['', ''];
   lines.push(`  (${q(word)}, ${q(simpleGloss)}, ${q(theme)}, ${q(example)}, ${q(exampleTranslation)}),`);

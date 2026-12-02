@@ -259,7 +259,7 @@ class _OnboardingSetupPanelState extends State<OnboardingSetupPanel> {
     return _StepSection(
       title: '준비됐어요',
       description:
-          '${_language.koreanName} 샘플로 바로 시작합니다. 나머지 설정은 써 보면서 천천히 바꿔도 돼요.',
+          '${_language.koreanName} 샘플로 바로 시작해요. 나머지 설정은 써 보면서 천천히 바꿔도 돼요.',
       children: [
         _InfoBox(
           icon: Icons.timer_outlined,

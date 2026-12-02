@@ -478,12 +478,12 @@ class HomeScreen extends ConsumerWidget {
               ? ShuraPose.dailyComplete
               : ShuraPose.idle;
           final mascotMessage = switch (mascotPose) {
-            ShuraPose.welcome => '안녕! 슈라와 3문제만 풀어 봐요.',
-            ShuraPose.thinking => '풀던 문제부터 같이 이어 가요.',
-            ShuraPose.returning => '슈라가 삐쳤어요. 3개만 복습하면 풀릴 거예요.',
-            ShuraPose.milestone => '연속 학습 기념일! 함께 해냈어요.',
-            ShuraPose.dailyComplete => '오늘도 해냈어요. 별 스티커를 받아요!',
-            _ => '오늘 배울 단어를 가방에 담아 뒀어요.',
+            ShuraPose.welcome => '슈라와 3문제\n풀어 봐요!',
+            ShuraPose.thinking => '풀던 문제부터\n함께 이어 가요.',
+            ShuraPose.returning => '슈라가 삐쳤어요.\n3개만 복습해요!',
+            ShuraPose.milestone => '연속 학습 기념일!\n함께 해냈어요.',
+            ShuraPose.dailyComplete => '오늘도 해냈어요!\n별 스티커 받아요.',
+            _ => '오늘 배울 단어를\n가방에 담아 뒀어요.',
           };
           final wide = constraints.maxWidth >= 1020;
           final layout =
@@ -747,6 +747,9 @@ class HomeScreen extends ConsumerWidget {
                                           ),
                                           child: Text(
                                             mascotMessage,
+                                            key: const Key(
+                                              'home-shura-message',
+                                            ),
                                             style: Theme.of(context)
                                                 .textTheme
                                                 .titleMedium
@@ -2362,7 +2365,7 @@ class _ResumeSessionCard extends StatelessWidget {
                 const SizedBox(height: 5),
                 Text(
                   session.attempts == 0
-                      ? '아직 푼 문제는 없습니다. 같은 문제 순서로 다시 시작합니다.'
+                      ? '아직 푼 문제가 없어요. 같은 순서로 다시 시작해요.'
                       : '정답 ${session.correctCount} · 오답 ${session.wrongCount} · 정확도 $accuracy% · +${session.earnedXp} XP',
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
@@ -2969,7 +2972,7 @@ class _ScheduledPlansCard extends StatelessWidget {
                       ),
                       if (!compact)
                         Text(
-                          '${plans.length}개 예약 · 시작하면 일정만 완료되고 설정은 남습니다.',
+                          '${plans.length}개 예약 · 시작하면 일정만 완료되고 설정은 남아요.',
                           style: Theme.of(context).textTheme.bodySmall,
                         ),
                     ],

@@ -110,6 +110,7 @@ flutter:
   assets:
     - assets/shura/
     - assets/sounds/
+    - assets/elementary/pictures/
     - assets/templates/Sprache-easy-import-template.xlsx
     - assets/templates/Sprache-word-import-template.xlsx
     - assets/content/tatoeba-korean-sentence-pack-2026-07-28.json

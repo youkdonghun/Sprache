@@ -49,8 +49,8 @@ extension StudySessionStrategyLabel on StudySessionStrategy {
   };
 
   String get description => switch (this) {
-    StudySessionStrategy.adaptive => '오답·응답 시간·기술 숙련도를 바탕으로 취약 문제를 먼저 냅니다.',
-    StudySessionStrategy.balanced => '뜻·쓰기·듣기·문장·발음 기술과 단어·문장을 고르게 섞습니다.',
+    StudySessionStrategy.adaptive => '최근에 틀렸거나 오래 생각한 문제를 먼저 내요.',
+    StudySessionStrategy.balanced => '뜻·쓰기·듣기·문장·발음을 골고루 연습해요.',
     StudySessionStrategy.custom => '사용자가 만든 현재 큐 순서를 그대로 유지합니다.',
   };
 }
@@ -516,22 +516,22 @@ class AdaptiveStudySessionEngine {
     required DateTime now,
     required StudySessionStrategy strategy,
   }) {
-    if (strategy == StudySessionStrategy.custom) return '사용자가 정한 순서';
+    if (strategy == StudySessionStrategy.custom) return '내가 정한 순서';
     if (strategy == StudySessionStrategy.balanced) {
-      return '${skill.koreanLabel} 기술과 ${item.kind == LearningItemKind.word ? '단어' : '문장'} 비율 균형';
+      return '${skill.koreanLabel}·${item.kind == LearningItemKind.word ? '단어' : '문장'} 고루 연습';
     }
-    if (progress?.lastResult == ReviewRating.again) return '최근 오답 우선';
+    if (progress?.lastResult == ReviewRating.again) return '최근에 틀린 문제';
     if (mastery.attempts > 0 && mastery.score < 0.65) {
-      return '${skill.koreanLabel} 숙련도 보강';
+      return '${skill.koreanLabel} 다시 연습';
     }
     if (mastery.averageResponseTimeMs > _slowResponseThresholdMs) {
-      return '응답 시간이 길었던 ${skill.koreanLabel} 문제';
+      return '오래 생각한 ${skill.koreanLabel} 문제';
     }
     if (progress?.nextReviewAt case final due? when !due.isAfter(now)) {
-      return '복습 시점 도달';
+      return '복습할 때가 됐어요';
     }
-    if (mastery.attempts == 0) return '아직 측정하지 않은 ${skill.koreanLabel} 기술';
-    return '${skill.koreanLabel} 숙련도 유지';
+    if (mastery.attempts == 0) return '${skill.koreanLabel} 문제 첫 도전';
+    return '${skill.koreanLabel} 이어서 연습';
   }
 }
 

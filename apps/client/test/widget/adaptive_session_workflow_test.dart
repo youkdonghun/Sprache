@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sprache/src/data/study_store.dart';
@@ -11,6 +12,34 @@ import 'package:sprache/src/services/app_clock.dart';
 import 'package:sprache/src/state/app_state.dart';
 
 void main() {
+  testWidgets('typing shortcuts do not intercept a production answer', (
+    tester,
+  ) async {
+    await _pumpStudy(
+      tester,
+      preferences: const StudyPreferences(),
+      screen: const StudyScreen(mode: StudyMode.production, itemLimit: 1),
+    );
+    final shortcuts = tester.widget<CallbackShortcuts>(
+      find.byKey(const Key('study-screen')),
+    );
+    expect(
+      shortcuts.bindings.keys.whereType<SingleActivator>().any(
+        (binding) =>
+            binding.trigger == LogicalKeyboardKey.keyP &&
+            !binding.control &&
+            !binding.meta &&
+            !binding.alt,
+      ),
+      isFalse,
+    );
+    await tester.enterText(find.byType(TextField), 'please');
+    expect(
+      tester.widget<TextField>(find.byType(TextField)).controller?.text,
+      'please',
+    );
+  });
+
   testWidgets(
     'strategy, safe preview, break, reading and TTS are session-only',
     (tester) async {

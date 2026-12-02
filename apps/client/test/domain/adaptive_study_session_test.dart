@@ -87,7 +87,10 @@ void main() {
       );
 
       expect(recommendation.skillByItemId['multi-skill'], StudySkill.listening);
-      expect(recommendation.reasonByItemId['multi-skill'], contains('듣기 숙련도'));
+      expect(
+        recommendation.reasonByItemId['multi-skill'],
+        contains('듣기 다시 연습'),
+      );
     });
 
     test(
@@ -189,7 +192,7 @@ void main() {
         );
 
         expect(recommendation.items.first.id, 'weak');
-        expect(recommendation.reasonByItemId['weak'], '최근 오답 우선');
+        expect(recommendation.reasonByItemId['weak'], '최근에 틀린 문제');
       },
     );
 
@@ -216,7 +219,7 @@ void main() {
         expect(preview.wordCount, 1);
         expect(preview.sentenceCount, 1);
         expect(preview.sentencePercent, 50);
-        expect(preview.entries.first.reason, '사용자가 정한 순서');
+        expect(preview.entries.first.reason, '내가 정한 순서');
         expect(
           preview.entries
               .map((entry) => '${entry.skill.koreanLabel}:${entry.reason}')

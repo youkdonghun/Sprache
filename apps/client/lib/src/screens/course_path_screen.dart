@@ -60,35 +60,56 @@ class CoursePathScreen extends ConsumerWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          Row(
-                            children: [
-                              Expanded(
-                                child: Column(
+                          LayoutBuilder(
+                            builder: (context, headerConstraints) {
+                              final heading = Text(
+                                elementary
+                                    ? '슈라의 초등 기초 영어'
+                                    : '${state.selectedLanguage.koreanName} 코스 여정',
+                                style: Theme.of(
+                                  context,
+                                ).textTheme.headlineSmall,
+                              );
+                              final description = Text(
+                                elementary
+                                    ? '생활 주제 12개부터 배우고 기초 어휘로 넓혀 가요.'
+                                    : '단원마다 보고 익힌 뒤, 쓰고 듣고 말하며 연습해요.',
+                                style: Theme.of(context).textTheme.bodyMedium,
+                              );
+                              if (headerConstraints.maxWidth < 480) {
+                                return Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Text(
-                                      elementary
-                                          ? '슈라의 초등 기초 영어'
-                                          : '${state.selectedLanguage.koreanName} 코스 여정',
-                                      style: Theme.of(
-                                        context,
-                                      ).textTheme.headlineSmall,
-                                    ),
-                                    const SizedBox(height: 4),
-                                    Text(
-                                      elementary
-                                          ? '12개 생활 주제부터 듣고 고르고 써 봐요. 이후 기초 어휘로 넓혀 가요.'
-                                          : '단원마다 보고 익힌 뒤, 쓰고 듣고 말하며 연습해요.',
-                                      style: Theme.of(
-                                        context,
-                                      ).textTheme.bodyMedium,
+                                    heading,
+                                    const SizedBox(height: 6),
+                                    description,
+                                    const SizedBox(height: 8),
+                                    Align(
+                                      alignment: Alignment.centerRight,
+                                      child: _PathProgressBadge(
+                                        percent: path.progressPercent,
+                                      ),
                                     ),
                                   ],
-                                ),
-                              ),
-                              const SizedBox(width: 12),
-                              _PathProgressBadge(percent: path.progressPercent),
-                            ],
+                                );
+                              }
+                              return Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    children: [
+                                      Expanded(child: heading),
+                                      const SizedBox(width: 12),
+                                      _PathProgressBadge(
+                                        percent: path.progressPercent,
+                                      ),
+                                    ],
+                                  ),
+                                  const SizedBox(height: 6),
+                                  description,
+                                ],
+                              );
+                            },
                           ),
                           const SizedBox(height: 18),
                           _PathOverview(

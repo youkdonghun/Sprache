@@ -308,6 +308,53 @@ void main() {
     expect(find.textContaining('영어'), findsWidgets);
   });
 
+  testWidgets('360px welcome message keeps the verb together', (tester) async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.android;
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(360, 800);
+    try {
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            studyStoreProvider.overrideWithValue(
+              MemoryStudyStore(
+                preferences: const StudyPreferences(
+                  experience: AppExperiencePreferences(reduceMotion: true),
+                ),
+              ),
+            ),
+          ],
+          child: const SpracheApp(),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final message = find.byKey(const Key('home-shura-message'));
+      expect(message, findsOneWidget);
+      final widget = tester.widget<Text>(message);
+      final copy = widget.data!;
+      final painter = TextPainter(
+        text: TextSpan(
+          text: copy,
+          style: DefaultTextStyle.of(
+            tester.element(message),
+          ).style.merge(widget.style),
+        ),
+        textDirection: TextDirection.ltr,
+        textScaler: MediaQuery.textScalerOf(tester.element(message)),
+      )..layout(maxWidth: tester.getSize(message).width);
+      final last = painter.getLineBoundary(
+        TextPosition(offset: copy.length - 1),
+      );
+      final lastLine = copy.substring(last.start, last.end);
+      painter.dispose();
+      expect(lastLine, contains('풀어 봐요!'));
+      expect(tester.takeException(), isNull);
+    } finally {
+      debugDefaultTargetPlatformOverride = null;
+      tester.view.reset();
+    }
+  });
+
   testWidgets('home primary action honors the preferred study mode', (
     tester,
   ) async {
@@ -1361,6 +1408,7 @@ void main() {
           preferences: const StudyPreferences(
             onboardingCompleted: true,
             activeSubjectId: 'language:ja',
+            experience: AppExperiencePreferences(reduceMotion: true),
           ),
         );
         final item = sampleContent.singleWhere(
