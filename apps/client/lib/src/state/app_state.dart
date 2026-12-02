@@ -314,6 +314,11 @@ class AppController extends StateNotifier<AppState> {
   final Map<String, Map<String, LearningItem>> _cachedItemsByIdentity = {};
   final Map<String, DuplicateRepairCatalog> _cachedDuplicateCatalogBySubject =
       {};
+  CoursePathSnapshot? _cachedCoursePath;
+  String? _cachedCoursePathSubjectId;
+  StudyPreferences? _cachedCoursePathPreferences;
+  List<LearningItem>? _cachedCoursePathCustomItems;
+  Map<String, ProgressRecord>? _cachedCoursePathProgress;
   ImportPreview? _cachedReviewedPreview;
   List<LearningItem>? _cachedReviewedCustomItems;
   ImportReview? _cachedImportReview;
@@ -768,8 +773,26 @@ class AppController extends StateNotifier<AppState> {
   List<LearningItem> get selectedItems =>
       courseItems.where(state.preferences.includes).toList(growable: false);
 
-  CoursePathSnapshot get coursePath =>
-      _pathBuilder.build(items: selectedItems, progress: state.progress);
+  CoursePathSnapshot get coursePath {
+    final cached = _cachedCoursePath;
+    if (cached != null &&
+        _cachedCoursePathSubjectId == state.activeSubjectId &&
+        identical(_cachedCoursePathPreferences, state.preferences) &&
+        identical(_cachedCoursePathCustomItems, state.customItems) &&
+        identical(_cachedCoursePathProgress, state.progress)) {
+      return cached;
+    }
+    final path = _pathBuilder.build(
+      items: selectedItems,
+      progress: state.progress,
+    );
+    _cachedCoursePath = path;
+    _cachedCoursePathSubjectId = state.activeSubjectId;
+    _cachedCoursePathPreferences = state.preferences;
+    _cachedCoursePathCustomItems = state.customItems;
+    _cachedCoursePathProgress = state.progress;
+    return path;
+  }
 
   List<LearningItem> itemsForUnit(int unitIndex) {
     final path = coursePath;
@@ -1506,10 +1529,9 @@ class AppController extends StateNotifier<AppState> {
           : state.selectedLanguage,
       preferences: preferences,
     );
-    final pendingSync = _newPendingSyncOperation();
     _enqueueUnawaitedPersistenceWrite(() async {
       await _store.savePreferences(preferences);
-      await _replacePendingSyncSnapshot(pendingSync);
+      await _replacePendingSyncSnapshot(_newPendingSyncOperation());
     });
     _persist(queueSync: false);
   }

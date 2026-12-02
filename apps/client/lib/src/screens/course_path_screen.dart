@@ -52,7 +52,7 @@ class CoursePathScreen extends ConsumerWidget {
             key: const Key('course-path-scroll'),
             slivers: [
               SliverPadding(
-                padding: EdgeInsets.fromLTRB(padding, 22, padding, 36),
+                padding: EdgeInsets.fromLTRB(padding, 22, padding, 12),
                 sliver: SliverToBoxAdapter(
                   child: Center(
                     child: ConstrainedBox(
@@ -147,7 +147,24 @@ class CoursePathScreen extends ConsumerWidget {
                             ],
                           ),
                           const SizedBox(height: 12),
-                          for (final unit in otherUnits) ...[
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              SliverPadding(
+                padding: EdgeInsets.fromLTRB(padding, 0, padding, 36),
+                sliver: SliverList.builder(
+                  itemCount: otherUnits.length,
+                  itemBuilder: (context, index) {
+                    final unit = otherUnits[index];
+                    return Center(
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 820),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
                             _CourseUnitCard(
                               unit: unit,
                               onGuide: () =>
@@ -161,13 +178,13 @@ class CoursePathScreen extends ConsumerWidget {
                                       ),
                               ),
                             ),
-                            if (unit != otherUnits.last)
+                            if (index < otherUnits.length - 1)
                               _PathConnector(completed: unit.completed),
                           ],
-                        ],
+                        ),
                       ),
-                    ),
-                  ),
+                    );
+                  },
                 ),
               ),
             ],

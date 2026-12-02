@@ -59,7 +59,7 @@ class CoursePicker extends ConsumerWidget {
       }
       if (nextIndex == null) return KeyEventResult.ignored;
       emitSelection();
-      controller.selectSubject(subjects[nextIndex].id);
+      unawaited(_switchSubjectWithLoading(context, ref, subjects[nextIndex]));
       return KeyEventResult.handled;
     }
 
@@ -121,7 +121,7 @@ class CoursePicker extends ConsumerWidget {
                 selected: subject.id == activeSubjectId,
                 onSelect: () {
                   emitSelection();
-                  controller.selectSubject(subject.id);
+                  unawaited(_switchSubjectWithLoading(context, ref, subject));
                 },
                 onEdit: () => _showSubjectActions(context, ref, subject),
               );
@@ -130,6 +130,67 @@ class CoursePicker extends ConsumerWidget {
         ],
       ),
     );
+  }
+}
+
+Future<void> _switchSubjectWithLoading(
+  BuildContext context,
+  WidgetRef ref,
+  StudySubject subject, {
+  VoidCallback? onSelected,
+}) async {
+  if (ref.read(appControllerProvider).activeSubjectId == subject.id) {
+    onSelected?.call();
+    return;
+  }
+  final overlay = Overlay.of(context, rootOverlay: true);
+  final entry = OverlayEntry(
+    builder: (context) => Positioned.fill(
+      child: Stack(
+        children: [
+          const ModalBarrier(dismissible: false, color: Colors.black38),
+          Center(
+            child: Card(
+              key: const Key('subject-switch-loading'),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 24,
+                  vertical: 18,
+                ),
+                child: Semantics(
+                  liveRegion: true,
+                  label: '${subject.name} 불러오는 중',
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const SizedBox(
+                        width: 22,
+                        height: 22,
+                        child: CircularProgressIndicator(strokeWidth: 3),
+                      ),
+                      const SizedBox(width: 14),
+                      Text('${subject.name} 불러오는 중'),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+  overlay.insert(entry);
+  try {
+    // Show the loading state before selecting a large built-in course.
+    await WidgetsBinding.instance.endOfFrame;
+    if (!context.mounted) return;
+    ref.read(appControllerProvider.notifier).selectSubject(subject.id);
+    onSelected?.call();
+    await WidgetsBinding.instance.endOfFrame;
+  } finally {
+    entry.remove();
+    entry.dispose();
   }
 }
 
@@ -234,8 +295,14 @@ Future<void> showSubjectPicker(BuildContext context) async {
                                     .voice,
                               ).selection(),
                             );
-                            controller.selectSubject(subject.id);
-                            Navigator.pop(sheetContext);
+                            unawaited(
+                              _switchSubjectWithLoading(
+                                sheetContext,
+                                ref,
+                                subject,
+                                onSelected: () => Navigator.pop(sheetContext),
+                              ),
+                            );
                           },
                         ),
                       );

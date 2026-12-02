@@ -183,6 +183,54 @@ void main() {
   });
 
   testWidgets(
+    'elementary path builds nearby units and still reaches the last unit',
+    (tester) async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.android;
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(390, 844);
+      addTearDown(() {
+        debugDefaultTargetPlatformOverride = null;
+        tester.view.reset();
+      });
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            studyStoreProvider.overrideWithValue(
+              MemoryStudyStore(
+                preferences: const StudyPreferences(
+                  onboardingCompleted: true,
+                  activeSubjectId: elementaryEnglishSubjectId,
+                ),
+              ),
+            ),
+          ],
+          child: const SpracheApp(),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final container = ProviderScope.containerOf(
+        tester.element(find.byType(SpracheApp)),
+      );
+      final controller = container.read(appControllerProvider.notifier);
+      final path = controller.coursePath;
+      expect(identical(path, controller.coursePath), isTrue);
+      container.read(appRouterProvider).go('/path');
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('course-unit-33')), findsNothing);
+      await tester.scrollUntilVisible(
+        find.byKey(const Key('course-unit-33')),
+        600,
+        scrollable: find.descendant(
+          of: find.byKey(const Key('course-path-scroll')),
+          matching: find.byType(Scrollable),
+        ),
+      );
+      expect(find.byKey(const Key('course-unit-33')), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
     'picture helps meaning study without revealing listening answers',
     (tester) async {
       final speech = _SilentTtsAdapter();

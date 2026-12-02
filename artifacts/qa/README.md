@@ -27,3 +27,9 @@
 - `production-final-gate.png`, `production-final-feedback.png`, `production-final-completion.png`, `production-final-return.png`: 같은 실행에서 추출한 첫 진입, 슈라가 보이는 정답 반응과 별도 +10 XP, 학습 +30 XP·출석 +10 XP, 재진입 후 연속 1일·누적 40 XP 화면이다. 정답 반응의 슈라 자산을 미리 불러오도록 수정한 빌드다.
 - 빌드 기준 코드 커밋 `afeb8f4`, debug APK SHA-256 `3148250F2C5370529CA5943A0B2BE7F4830E522FC2D73D30962DA4A56FDB031B`. `integration_test/reduced_motion_attendance_e2e_test.dart` Android 실행 1건 통과(1분 53초). `shura_character_test.dart`와 `connection_diagnostic_test.dart` 위젯 테스트 7건 통과. 게스트 진입 전 저장 실패 시 게이트에 남는 경로, 로그인 취소 뒤 체험 진입과 답변 전·후 재시작, 같은 날 출석 1회 및 날짜 경계는 별도 자동 테스트로 확인했다.
 - 녹화에 앱 소리가 들어가지 않아 효과음 청각 검증이나 햅틱 체감 검증으로 해석하지 않는다. Google 계정을 이용한 실제 두 기기 동기화도 이 영상의 범위 밖이다. 위 전체 Flutter 회귀의 프레임워크 예외 4건과 Windows 개발자 모드의 심볼릭 링크 제한도 남아 있다.
+
+## 초등 영어 진입 지연 개선
+
+- 과목 선택 시 로딩 표시를 먼저 한 프레임 그린 뒤 상태를 바꾸고, 초등 코스의 34개 단원 카드를 화면에 필요한 만큼만 생성한다. 동일한 과목·설정·진도에서는 코스 계산 결과를 재사용하며, 과목 변경 시 동기화 스냅샷 생성은 저장 작업으로 넘겼다. 앱 시작의 로컬 데이터 복원에도 별도 진행 표시를 둔다.
+- `integration_test/elementary_course_entry_e2e_test.dart`가 Android 36 에뮬레이터에서 1건 통과했다. 디버그 빌드에서 과목 전환 1,701ms, 코스 화면 진입 474ms(`artifacts/qa/elementary-course-entry-android-final.log`). 과목 선택의 로딩 표시, 34개 단원 수, 첫 화면에서 먼 단원을 생성하지 않는 점, 마지막 단원까지의 스크롤을 확인했다. 이 값은 에뮬레이터 디버그 빌드의 테스트 측정값으로 실기기 지연의 보증치는 아니다.
+- 초등 콘텐츠·과목 전환·연결 진단 관련 Flutter 테스트 24건과 390px 코스 화면 테스트 1건 통과. Android 실기기의 체감 및 기존 APK와의 정량 비교는 아직 검증하지 않았다.

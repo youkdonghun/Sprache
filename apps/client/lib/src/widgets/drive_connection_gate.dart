@@ -26,18 +26,49 @@ class _DriveConnectionGateState extends ConsumerState<DriveConnectionGate> {
     // in-memory workflow.
     if (config.mockMode) return widget.child;
     final app = ref.watch(appControllerProvider);
+    if (!app.isHydrated) {
+      return ColoredBox(
+        color: Theme.of(context).colorScheme.surface,
+        child: SafeArea(
+          child: Center(
+            child: Semantics(
+              liveRegion: true,
+              label: '학습 데이터를 불러오는 중',
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 320),
+                child: Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        '학습 데이터를 불러오는 중',
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
+                      const SizedBox(height: 16),
+                      const LinearProgressIndicator(
+                        key: Key('app-startup-progress'),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+    }
     final connection = ref.watch(connectionControllerProvider);
     // A local preview can be opened before Drive authorization. A linked user
     // also retains access to cached learning while offline.
     // Web access tokens intentionally live only in memory, so a PWA restart
     // can temporarily leave the runtime disconnected until the next explicit
     // sync/reconnect. The persisted binding is enough to open the app offline.
-    if (app.isHydrated &&
-        app.learnerAccessStage != LearnerAccessStage.awaitingChoice) {
+    if (app.learnerAccessStage != LearnerAccessStage.awaitingChoice) {
       return widget.child;
     }
 
-    final busy = connection.busy || !app.isHydrated;
+    final busy = connection.busy;
     final stage = connection.stage;
     final error = connection.diagnostic;
     return ColoredBox(
@@ -125,9 +156,7 @@ class _DriveConnectionGateState extends ConsumerState<DriveConnectionGate> {
                         ),
                         const SizedBox(height: 9),
                         Text(
-                          !app.isHydrated
-                              ? '학습 데이터를 준비하고 있어요.'
-                              : stage == null
+                          stage == null
                               ? 'Google Drive 연결을 준비하고 있어요.'
                               : stage.label,
                           textAlign: TextAlign.center,

@@ -16,6 +16,34 @@ import 'package:sprache/src/state/app_state.dart';
 import 'package:sprache/src/state/connection_state.dart';
 
 void main() {
+  testWidgets('production startup names the wait while local data loads', (
+    tester,
+  ) async {
+    final store = _SlowProfileStore();
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          studyStoreProvider.overrideWithValue(store),
+          appConfigProvider.overrideWithValue(
+            const AppConfig(
+              googleAndroidClientId: '',
+              googleDesktopClientId: '',
+              googleServerClientId: '',
+              appEnvironment: 'test',
+              mockMode: false,
+            ),
+          ),
+        ],
+        child: const SpracheApp(),
+      ),
+    );
+    expect(find.byKey(const Key('app-startup-progress')), findsOneWidget);
+    expect(find.text('학습 데이터를 불러오는 중'), findsOneWidget);
+    store.ready.complete();
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('start-guest-preview')), findsOneWidget);
+  });
+
   testWidgets('production startup can enter the local sample without Drive', (
     tester,
   ) async {
@@ -280,6 +308,16 @@ void main() {
     expect(find.textContaining('private study content'), findsNothing);
     expect(tester.takeException(), isNull);
   });
+}
+
+class _SlowProfileStore extends MemoryStudyStore {
+  final ready = Completer<void>();
+
+  @override
+  Future<StoredProfile> loadProfile() async {
+    await ready.future;
+    return super.loadProfile();
+  }
 }
 
 class _FailingPreferenceStore extends MemoryStudyStore {

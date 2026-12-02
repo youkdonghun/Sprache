@@ -350,6 +350,51 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets(
+    'switching to elementary English shows loading before changing subjects',
+    (tester) async {
+      tester.view.physicalSize = const Size(360, 760);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final container = ProviderContainer(
+        overrides: [studyStoreProvider.overrideWithValue(MemoryStudyStore())],
+      );
+      addTearDown(container.dispose);
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: MaterialApp(
+            home: Scaffold(
+              body: Builder(
+                builder: (context) => FilledButton(
+                  onPressed: () => showSubjectPicker(context),
+                  child: const Text('주제 선택'),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('주제 선택'));
+      await tester.pumpAndSettle();
+    await tester.ensureVisible(
+      find.byKey(const Key('shell-subject-elementary:en')),
+    );
+    await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('shell-subject-elementary:en')));
+      await tester.pump();
+      expect(find.text('초등 기초 영어 불러오는 중'), findsOneWidget);
+      await tester.pumpAndSettle();
+      expect(
+        container.read(appControllerProvider).activeSubjectId,
+        elementaryEnglishSubjectId,
+      );
+      expect(find.text('초등 기초 영어 불러오는 중'), findsNothing);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
   testWidgets('bundled baseball pack creates a subject and opens review', (
     tester,
   ) async {
