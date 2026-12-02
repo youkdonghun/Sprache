@@ -52,7 +52,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('start-guest-preview')), findsOneWidget);
     debugPrint('QA_PRODUCTION_GUEST_READY: start Android recording');
-    await Future<void>.delayed(const Duration(seconds: 25));
+    await Future<void>.delayed(const Duration(seconds: 60));
     await tester.tap(find.byKey(const Key('start-guest-preview')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('home-header')), findsOneWidget);
@@ -90,7 +90,7 @@ void main() {
       tester.widget<ShuraCharacter>(find.byType(ShuraCharacter)).reduceMotion,
       isTrue,
     );
-    for (var second = 0; second < 8; second++) {
+    for (var second = 0; second < 12; second++) {
       await Future<void>.delayed(const Duration(seconds: 1));
       await tester.pump();
     }
@@ -103,7 +103,8 @@ void main() {
     expect(restarted.state.learningDayEvents, hasLength(1));
     expect(restarted.state.totalXp, 40);
     expect(restarted.state.learnerAccessStage, LearnerAccessStage.localLearner);
-    for (var second = 0; second < 5; second++) {
+    debugPrint('QA_PRODUCTION_HOME_RESTORED: stop Android recording');
+    for (var second = 0; second < 20; second++) {
       await Future<void>.delayed(const Duration(seconds: 1));
       await tester.pump();
     }
