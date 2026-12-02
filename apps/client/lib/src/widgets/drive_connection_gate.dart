@@ -184,8 +184,9 @@ class _DriveConnectionGateState extends ConsumerState<DriveConnectionGate> {
                                       .read(appControllerProvider.notifier)
                                       .startGuestPreview();
                                 } on Object {
-                                  if (mounted)
+                                  if (mounted) {
                                     setState(() => _saveError = true);
+                                  }
                                 }
                               },
                         child: const Text('로그인 없이 3문제 체험'),

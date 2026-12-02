@@ -11,6 +11,7 @@ import 'package:sprache/src/domain/study_preferences.dart';
 import 'package:sprache/src/routing/app_router.dart';
 import 'package:sprache/src/services/app_clock.dart';
 import 'package:sprache/src/state/app_state.dart';
+import 'package:sprache/src/state/connection_state.dart';
 import 'package:sprache/src/widgets/shura_character.dart';
 
 void main() {
