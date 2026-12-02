@@ -1065,7 +1065,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       if (picked == null || picked.files.isEmpty) return;
       final file = picked.files.single;
       if (file.size > SettingsTransferCodec.maxBytes || file.bytes == null) {
-        throw const SettingsTransferException('설정 파일은 512KB 이하여야 합니다.');
+        throw const SettingsTransferException('설정 파일은 512KB 이하만 가져올 수 있어요.');
       }
       final bundle = const SettingsTransferCodec().decode(
         utf8.decode(file.bytes!, allowMalformed: false),
@@ -1228,7 +1228,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       if (picked == null || picked.files.isEmpty) return;
       final file = picked.files.single;
       if (file.size > BackupArchiveCodec.maxArchiveBytes) {
-        throw const BackupArchiveException('백업 파일은 10MB 이하여야 합니다.');
+        throw const BackupArchiveException('백업 파일은 10MB 이하만 가져올 수 있어요.');
       }
       final bytes = file.bytes;
       if (bytes == null) {

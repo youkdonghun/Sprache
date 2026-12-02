@@ -157,7 +157,7 @@ void main() {
 
       expect(clipboardText, contains('진단 코드: GOOGLE-TOKEN-EXCHANGE'));
       expect(clipboardText, contains('로컬 데이터: 유지됨'));
-      expect(find.text('오류 진단 내용을 복사했습니다.'), findsOneWidget);
+      expect(find.text('오류 진단 내용을 복사했어요.'), findsOneWidget);
       expect(tester.takeException(), isNull);
     } finally {
       tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(

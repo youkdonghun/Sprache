@@ -330,7 +330,7 @@ class GoogleDriveClient {
     if (manifestId == null) {
       throw const DriveDataIntegrityException(
         'drive_manifest_missing',
-        '보존 항목을 확인할 manifest.json이 없습니다.',
+        '보존 항목을 확인할 manifest.json 파일이 없어요.',
       );
     }
     final manifest = await _readJsonStrict(manifestId, label: 'manifest.json');
@@ -387,7 +387,7 @@ class GoogleDriveClient {
     if (manifestId == null) {
       throw const DriveDataIntegrityException(
         'drive_manifest_missing',
-        '정리 전에 manifest.json을 다시 확인할 수 없습니다.',
+        '정리 전에 manifest.json 파일을 다시 확인할 수 없어요.',
       );
     }
     final manifest = await _readJsonStrict(manifestId, label: 'manifest.json');
@@ -395,7 +395,7 @@ class GoogleDriveClient {
     if (_datasetFingerprint(manifest) != inventory.manifestFingerprint) {
       throw const DriveDataIntegrityException(
         'drive_retention_conflict',
-        '보존 항목을 확인한 뒤 다른 기기에서 manifest가 바뀌었습니다. 목록을 새로 확인해 주세요.',
+        '보존 항목을 확인한 뒤 다른 기기에서 manifest가 바뀌었어요. 목록을 새로 확인해 주세요.',
       );
     }
     final referencedIds = {
@@ -411,13 +411,13 @@ class GoogleDriveClient {
       if (candidate == null || !candidate.eligibleForCleanup) {
         throw const DriveDataIntegrityException(
           'drive_retention_not_eligible',
-          '30일 보존 기간을 지나지 않았거나 확인 목록에 없는 파일은 정리할 수 없습니다.',
+          '30일 보존 기간이 지나지 않았거나 확인 목록에 없는 파일은 정리할 수 없어요.',
         );
       }
       if (referencedIds.contains(fileId)) {
         throw const DriveDataIntegrityException(
           'drive_retention_referenced',
-          '현재 manifest가 참조하는 파일은 정리할 수 없습니다.',
+          '현재 manifest가 참조하는 파일은 정리할 수 없어요.',
         );
       }
       await _trashFile(fileId);
@@ -513,7 +513,7 @@ class GoogleDriveClient {
       if (manifestId == null) {
         throw const DriveDataIntegrityException(
           'drive_manifest_missing',
-          'manifest.json을 찾을 수 없습니다.',
+          'manifest.json 파일을 찾을 수 없어요.',
         );
       }
       quarantineSourceId = manifestId;
@@ -555,7 +555,7 @@ class GoogleDriveClient {
         }
         throw const DriveDataIntegrityException(
           'drive_manifest_entry_missing',
-          'snapshot 파일은 있지만 manifest 항목이 없습니다.',
+          'snapshot 파일은 있지만 manifest 항목이 없어요.',
         );
       }
       final snapshotId = snapshotEntry['fileId'] as String? ?? '';
@@ -566,7 +566,7 @@ class GoogleDriveClient {
           !RegExp(r'^[0-9a-fA-F]{64}$').hasMatch(expectedSha)) {
         throw DriveDataIntegrityException(
           'drive_manifest_invalid',
-          'snapshot manifest 항목의 ID, revision 또는 SHA-256이 올바르지 않습니다.',
+          'snapshot manifest 항목의 ID, revision, SHA-256 값을 확인해 주세요.',
           preview: safePreview,
         );
       }
@@ -612,8 +612,8 @@ class GoogleDriveClient {
                 ? 'drive_manifest_revision_mismatch'
                 : 'drive_manifest_sha_mismatch',
             revisionChanged
-                ? 'manifest revision과 Drive 파일 내용이 함께 변경되었습니다.'
-                : 'snapshot SHA-256이 manifest와 일치하지 않습니다.',
+                ? 'manifest revision과 Drive 파일 내용이 함께 바뀌었어요.'
+                : 'snapshot SHA-256 값이 manifest와 다르게 나와요.',
             preview: revisionChanged
                 ? '$safePreview · manifest revision $expectedRevision · '
                       'Drive revision $actualRevision'
@@ -693,7 +693,7 @@ class GoogleDriveClient {
       if (entry == null) {
         throw DriveDataIntegrityException(
           'drive_manifest_entry_missing',
-          '$path manifest 항목이 없습니다.',
+          '$path manifest 항목이 없어요.',
           preview: _mapPreview('manifest.json', manifest),
         );
       }
@@ -762,7 +762,7 @@ class GoogleDriveClient {
         !RegExp(r'^[0-9a-fA-F]{64}$').hasMatch(expectedSha)) {
       throw DriveDataIntegrityException(
         'drive_manifest_invalid',
-        '$path manifest 항목의 ID, revision 또는 SHA-256이 올바르지 않습니다.',
+        '$path manifest 항목의 ID, revision, SHA-256 값을 확인해 주세요.',
         preview: '$path manifest 항목',
       );
     }
@@ -780,8 +780,8 @@ class GoogleDriveClient {
             ? 'drive_manifest_revision_mismatch'
             : 'drive_manifest_sha_mismatch',
         revisionChanged
-            ? '$path revision과 파일 내용이 함께 변경되었습니다.'
-            : '$path SHA-256이 manifest와 일치하지 않습니다.',
+            ? '$path revision과 파일 내용이 함께 바뀌었어요.'
+            : '$path SHA-256 값이 manifest와 다르게 나와요.',
         preview: revisionChanged
             ? '$preview · manifest revision $expectedRevision · '
                   'Drive revision $actualRevision'
@@ -844,7 +844,7 @@ class GoogleDriveClient {
         !RegExp(r'^[0-9a-fA-F]{64}$').hasMatch(expectedPayloadSha)) {
       throw DriveDataIntegrityException(
         'drive_snapshot_invalid',
-        'canonical snapshot envelope 형식이 올바르지 않습니다.',
+        'canonical snapshot envelope 형식을 확인해 주세요.',
         preview: preview,
       );
     }
@@ -852,7 +852,7 @@ class GoogleDriveClient {
         writerOperationId != expectedWriterOperationId) {
       throw DriveDataIntegrityException(
         'drive_upload_conflict',
-        'snapshot 저장 직후 다른 기기의 쓰기가 확인되었습니다. 원격 데이터를 다시 병합해야 합니다.',
+        'snapshot을 저장한 직후 다른 기기에서 파일을 바꿨어요. Drive 데이터를 다시 합쳐야 해요.',
         preview: preview,
       );
     }
@@ -863,7 +863,7 @@ class GoogleDriveClient {
     if (actualPayloadSha.toLowerCase() != expectedPayloadSha.toLowerCase()) {
       throw DriveDataIntegrityException(
         'drive_snapshot_sha_mismatch',
-        'canonical snapshot 내부 SHA-256 검증에 실패했습니다.',
+        'canonical snapshot 내부 SHA-256 검증에 실패했어요.',
         preview: preview,
       );
     }
@@ -900,7 +900,7 @@ class GoogleDriveClient {
         currentFingerprint != _lastPulledDatasetFingerprint) {
       throw const DriveDataIntegrityException(
         'drive_upload_conflict',
-        '내려받은 뒤 다른 기기에서 동기화 dataset을 변경했습니다. 다시 병합해야 합니다.',
+        '파일을 내려받은 뒤 다른 기기에서 동기화 데이터를 바꿨어요. 다시 합쳐야 해요.',
       );
     }
     final now = _clock().toUtc();
@@ -952,7 +952,7 @@ class GoogleDriveClient {
           currentCanonicalFingerprint != _lastPulledCanonicalFingerprint) {
         throw const DriveDataIntegrityException(
           'drive_upload_conflict',
-          'canonical snapshot이 다른 기기에서 변경되었습니다. 최신 데이터를 다시 병합해야 합니다.',
+          '다른 기기에서 canonical snapshot을 바꿨어요. 최신 데이터를 다시 합쳐야 해요.',
         );
       }
     } else {
@@ -970,7 +970,7 @@ class GoogleDriveClient {
     if (_datasetFingerprint(latestManifest) != currentFingerprint) {
       throw const DriveDataIntegrityException(
         'drive_upload_conflict',
-        '섹션 업로드 중 다른 기기에서 manifest를 변경했습니다. 새 파일은 적용하지 않고 다시 병합해야 합니다.',
+        '파일을 올리는 동안 다른 기기에서 manifest를 바꿨어요. 새 파일은 적용하지 않고 다시 합쳐야 해요.',
       );
     }
 
@@ -994,7 +994,7 @@ class GoogleDriveClient {
       await _restoreCanonicalSnapshot(snapshotFileId, previousSnapshotBytes);
       throw const DriveDataIntegrityException(
         'drive_upload_conflict',
-        'canonical snapshot 저장 직후 다른 기기의 쓰기가 확인되었습니다. 원격 데이터를 다시 병합해야 합니다.',
+        'canonical snapshot을 저장한 직후 다른 기기에서 파일을 바꿨어요. Drive 데이터를 다시 합쳐야 해요.',
       );
     }
     try {
@@ -1009,7 +1009,7 @@ class GoogleDriveClient {
       await _restoreCanonicalSnapshot(snapshotFileId, previousSnapshotBytes);
       throw const DriveDataIntegrityException(
         'drive_snapshot_invalid',
-        '저장된 canonical snapshot을 다시 검증할 수 없습니다.',
+        '저장된 canonical snapshot을 다시 검증할 수 없어요.',
       );
     }
 
@@ -1022,7 +1022,7 @@ class GoogleDriveClient {
       await _restoreCanonicalSnapshot(snapshotFileId, previousSnapshotBytes);
       throw const DriveDataIntegrityException(
         'drive_upload_conflict',
-        'canonical snapshot 업로드 중 다른 기기에서 manifest를 변경했습니다. 최신 데이터를 다시 병합해야 합니다.',
+        'canonical snapshot을 올리는 동안 다른 기기에서 manifest를 바꿨어요. 최신 데이터를 다시 합쳐야 해요.',
       );
     }
     final nextEntry = <String, Object?>{
@@ -1059,7 +1059,7 @@ class GoogleDriveClient {
             _datasetFingerprint(nextManifest)) {
       throw const DriveDataIntegrityException(
         'drive_upload_conflict',
-        'manifest 저장 직후 다른 기기의 쓰기가 확인되었습니다. 원격 데이터를 다시 병합해야 합니다.',
+        'manifest를 저장한 직후 다른 기기에서 파일을 바꿨어요. Drive 데이터를 다시 합쳐야 해요.',
       );
     }
     _hasPulledSnapshot = true;
@@ -1087,7 +1087,7 @@ class GoogleDriveClient {
     if (files.length > 1) {
       throw const DriveDataIntegrityException(
         'drive_appdata_binding_duplicate',
-        '숨김 Drive 설정 파일이 중복되어 안전하게 선택할 수 없습니다.',
+        '숨김 Drive 설정 파일이 중복돼 어느 파일을 쓸지 정할 수 없어요.',
       );
     }
     if (files.isEmpty) return null;
@@ -1095,7 +1095,7 @@ class GoogleDriveClient {
     if (file.name != appDataBindingFileName || file.mimeType != _jsonMimeType) {
       throw const DriveDataIntegrityException(
         'drive_appdata_binding_invalid',
-        '숨김 Drive 설정 파일의 이름 또는 형식이 올바르지 않습니다.',
+        '숨김 Drive 설정 파일의 이름이나 형식을 확인해 주세요.',
       );
     }
     return file;
@@ -1116,7 +1116,7 @@ class GoogleDriveClient {
     if (datasetVersion == null || datasetVersion < 1) {
       throw const DriveDataIntegrityException(
         'drive_manifest_invalid',
-        'manifest datasetVersion이 올바르지 않습니다.',
+        'manifest datasetVersion 값을 확인해 주세요.',
       );
     }
     final files = _manifestFiles(manifest);
@@ -1125,14 +1125,14 @@ class GoogleDriveClient {
         !SyncDatasetCodec.sectionPaths.every(files.containsKey)) {
       throw const DriveDataIntegrityException(
         'drive_manifest_invalid',
-        '분할 manifest에 필수 데이터 파일 항목이 없습니다.',
+        '분할 manifest에 필요한 데이터 파일 항목이 없어요.',
       );
     }
     if (layout == SyncDatasetCodec.canonicalLayout &&
         !files.containsKey(SyncDatasetCodec.canonicalPath)) {
       throw const DriveDataIntegrityException(
         'drive_manifest_invalid',
-        'canonical manifest에 snapshot 파일 항목이 없습니다.',
+        'canonical manifest에 snapshot 파일 항목이 없어요.',
       );
     }
     if (layout == null &&
@@ -1140,7 +1140,7 @@ class GoogleDriveClient {
         !files.containsKey(SyncDatasetCodec.canonicalPath)) {
       throw const DriveDataIntegrityException(
         'drive_manifest_invalid',
-        'legacy manifest에 snapshot 파일 항목이 없습니다.',
+        'legacy manifest에 snapshot 파일 항목이 없어요.',
       );
     }
     _datasetFingerprint(manifest);
@@ -1155,7 +1155,7 @@ class GoogleDriveClient {
     if (response.bodyBytes.length > _maximumAppDataBindingBytes) {
       throw const DriveDataIntegrityException(
         'drive_appdata_binding_too_large',
-        '숨김 Drive 설정 파일이 허용 크기를 초과했습니다.',
+        '숨김 Drive 설정 파일이 허용 크기를 넘었어요.',
       );
     }
     try {
@@ -1174,7 +1174,7 @@ class GoogleDriveClient {
     } on TypeError {
       throw const DriveDataIntegrityException(
         'drive_appdata_binding_invalid',
-        '숨김 Drive 설정 파일의 필드 형식이 올바르지 않습니다.',
+        '숨김 Drive 설정 파일의 필드 형식을 확인해 주세요.',
       );
     }
   }
@@ -1205,7 +1205,7 @@ class GoogleDriveClient {
         updatedAt == null) {
       throw const DriveDataIntegrityException(
         'drive_appdata_binding_invalid',
-        '숨김 Drive 설정 파일에 필수 바인딩 정보가 없습니다.',
+        '숨김 Drive 설정 파일에 필요한 연결 정보가 없어요.',
       );
     }
     return DriveAppDataBinding(
@@ -1249,12 +1249,12 @@ class GoogleDriveClient {
     } on FormatException {
       throw const DriveDataIntegrityException(
         'drive_appdata_binding_create_invalid',
-        'Drive가 숨김 설정 파일 ID를 반환하지 않았습니다.',
+        'Drive에서 숨김 설정 파일 ID를 받지 못했어요.',
       );
     } on TypeError {
       throw const DriveDataIntegrityException(
         'drive_appdata_binding_create_invalid',
-        'Drive가 숨김 설정 파일 ID를 반환하지 않았습니다.',
+        'Drive에서 숨김 설정 파일 ID를 받지 못했어요.',
       );
     }
   }
@@ -1332,12 +1332,12 @@ class GoogleDriveClient {
       } on FormatException {
         throw const DriveDataIntegrityException(
           'drive_file_list_invalid',
-          'Drive 파일 목록 응답이 올바르지 않습니다.',
+          'Drive 파일 목록 응답을 읽을 수 없어요.',
         );
       } on TypeError {
         throw const DriveDataIntegrityException(
           'drive_file_list_invalid',
-          'Drive 파일 목록 응답이 올바르지 않습니다.',
+          'Drive 파일 목록 응답을 읽을 수 없어요.',
         );
       }
     } while (pageToken != null && pageToken.isNotEmpty);
@@ -1392,7 +1392,7 @@ class GoogleDriveClient {
         !RegExp(r'^[0-9a-fA-F]{64}$').hasMatch(expectedSha)) {
       throw DriveDataIntegrityException(
         'drive_manifest_invalid',
-        '$path manifest 항목이 올바르지 않습니다.',
+        '$path manifest 항목을 확인해 주세요.',
       );
     }
     final metadata = await _readMetadata(fileId);
@@ -1405,7 +1405,7 @@ class GoogleDriveClient {
       if (currentSha.toLowerCase() != expectedSha.toLowerCase()) {
         throw DriveDataIntegrityException(
           conflictCode,
-          '$path 파일 내용이 다른 기기에서 변경되었습니다. 다시 내려받아 병합해야 합니다.',
+          '다른 기기에서 $path 파일을 바꿨어요. 다시 내려받아 합쳐야 해요.',
         );
       }
     }
@@ -1687,7 +1687,7 @@ class GoogleDriveClient {
     if (schemaVersion == null || schemaVersion < 1) {
       throw const DriveDataIntegrityException(
         'drive_manifest_invalid',
-        'manifest schemaVersion이 올바르지 않습니다.',
+        'manifest schemaVersion 값을 확인해 주세요.',
       );
     }
     if (schemaVersion > 1) {
@@ -1700,7 +1700,7 @@ class GoogleDriveClient {
     if (layout != null && layout is! String) {
       throw const DriveDataIntegrityException(
         'drive_manifest_invalid',
-        'manifest layout 형식이 올바르지 않습니다.',
+        'manifest layout 형식을 확인해 주세요.',
       );
     }
     if (layout is String &&
@@ -1708,7 +1708,7 @@ class GoogleDriveClient {
         layout != SyncDatasetCodec.canonicalLayout) {
       throw const DriveDataIntegrityException(
         'drive_manifest_newer_layout',
-        'manifest 동기화 레이아웃을 현재 앱에서 지원하지 않습니다.',
+        '현재 앱은 이 manifest 동기화 형식을 지원하지 않아요.',
       );
     }
     if (manifest['appRootFolderId'] != appRootId) {
@@ -1726,7 +1726,7 @@ class GoogleDriveClient {
     if (raw is! Map) {
       throw const DriveDataIntegrityException(
         'drive_manifest_invalid',
-        'manifest files 객체가 없습니다.',
+        'manifest files 항목이 없어요.',
       );
     }
     try {
@@ -1737,7 +1737,7 @@ class GoogleDriveClient {
     } catch (_) {
       throw const DriveDataIntegrityException(
         'drive_manifest_invalid',
-        'manifest files 항목 형식이 올바르지 않습니다.',
+        'manifest files 항목의 형식을 확인해 주세요.',
       );
     }
   }
@@ -1751,7 +1751,7 @@ class GoogleDriveClient {
         !RegExp(r'^[0-9a-fA-F]{64}$').hasMatch(checksum)) {
       throw const DriveDataIntegrityException(
         'drive_manifest_invalid',
-        'snapshot manifest 항목의 ID, revision 또는 SHA-256이 올바르지 않습니다.',
+        'snapshot manifest 항목의 ID, revision, SHA-256 값을 확인해 주세요.',
       );
     }
     return '$fileId|$revision|${checksum.toLowerCase()}';

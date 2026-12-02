@@ -962,7 +962,7 @@ class AppController extends StateNotifier<AppState> {
     LearningGroupDefinition definition,
   ) async {
     if (definition.subjectId != state.activeSubjectId) {
-      throw const FormatException('현재 학습 주제의 그룹만 수정할 수 있습니다.');
+      throw const FormatException('현재 학습 주제의 그룹만 수정할 수 있어요.');
     }
     await _upsertLearningGroupDefinition(
       definition.copyWith(updatedAt: DateTime.now().toUtc()),
@@ -1512,10 +1512,10 @@ class AppController extends StateNotifier<AppState> {
     final validLanguageOverride =
         normalized.kind == StudySubjectKind.language && builtIn != null;
     if (normalized.kind != StudySubjectKind.general && !validLanguageOverride) {
-      throw const FormatException('지원하는 기본 언어 주제만 수정할 수 있습니다.');
+      throw const FormatException('지원하는 기본 언어 주제만 수정할 수 있어요.');
     }
     if (normalized.kind == StudySubjectKind.general && builtIn != null) {
-      throw const FormatException('내장 언어 주제와 같은 ID를 사용할 수 없습니다.');
+      throw const FormatException('내장 언어 주제와 같은 ID를 쓸 수 없어요.');
     }
     final now = DateTime.now().toUtc();
     final byId = {
@@ -1588,7 +1588,7 @@ class AppController extends StateNotifier<AppState> {
         .where((candidate) => candidate.id == normalized)
         .firstOrNull;
     if (subject == null) {
-      throw FormatException('복원할 학습 주제를 찾을 수 없습니다: $normalized');
+      throw FormatException('복원할 학습 주제를 찾을 수 없어요: $normalized');
     }
     final now = DateTime.now().toUtc();
     final hiddenSubjectIds = {...state.preferences.hiddenSubjectIds}
@@ -1615,7 +1615,7 @@ class AppController extends StateNotifier<AppState> {
   Future<void> resetStudySubjectOverride(String subjectId) async {
     final normalized = normalizeStudySubjectId(subjectId);
     if (!builtInLanguageSubjects.any((subject) => subject.id == normalized)) {
-      throw const FormatException('기본 언어 주제만 초기 상태로 복원할 수 있습니다.');
+      throw const FormatException('기본 언어 주제만 초기 상태로 복원할 수 있어요.');
     }
     final customSubjects = state.preferences.customSubjects
         .where((subject) => subject.id != normalized)
@@ -1643,7 +1643,7 @@ class AppController extends StateNotifier<AppState> {
   }) async {
     final normalizedSubjectId = normalizeStudySubjectId(subjectId);
     if (!allSubjects.any((subject) => subject.id == normalizedSubjectId)) {
-      throw FormatException('분배 대상 주제를 찾을 수 없습니다: $normalizedSubjectId');
+      throw FormatException('분배 대상 주제를 찾을 수 없어요: $normalizedSubjectId');
     }
     final now = DateTime.now().toUtc();
     final previous = state.preferences.importDistributionRules
@@ -2317,7 +2317,7 @@ class AppController extends StateNotifier<AppState> {
     SmartCollectionDefinition collection,
   ) async {
     if (collection.subjectId != state.activeSubjectId) {
-      throw ArgumentError('스마트 컬렉션은 현재 학습 주제 안에서만 저장할 수 있습니다.');
+      throw ArgumentError('스마트 컬렉션은 현재 학습 주제 안에서만 저장할 수 있어요.');
     }
     final changedAt = DateTime.now().toUtc();
     final normalized = collection.copyWith(updatedAt: changedAt);
@@ -5321,7 +5321,7 @@ class AppController extends StateNotifier<AppState> {
     BackupRestoreSelection selection = const BackupRestoreSelection(),
   }) async {
     if (!selection.any) {
-      throw ArgumentError.value(selection, 'selection', '복원 범주가 없습니다.');
+      throw ArgumentError.value(selection, 'selection', '복원할 범주가 없어요.');
     }
     final current = exportSyncSnapshot();
     final incoming = archive.snapshot;

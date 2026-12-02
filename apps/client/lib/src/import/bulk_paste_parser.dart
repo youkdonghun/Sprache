@@ -141,7 +141,7 @@ class BulkPasteParser {
             line: line,
             kind: BulkPasteIssueKind.missingTerm,
             source: _issueSource(source),
-            message: '$line행의 문제(단어)가 비어 있습니다.',
+            message: '$line행에 문제(단어)가 없어요.',
           ),
         );
         return;
@@ -152,7 +152,7 @@ class BulkPasteParser {
             line: line,
             kind: BulkPasteIssueKind.missingMeaning,
             source: _issueSource(source),
-            message: '$line행의 정답(뜻)이 비어 있습니다.',
+            message: '$line행에 정답(뜻)이 없어요.',
           ),
         );
         return;
@@ -166,7 +166,7 @@ class BulkPasteParser {
             line: line,
             kind: BulkPasteIssueKind.duplicate,
             source: _issueSource(source),
-            message: '$line행은 $firstLine행과 같은 문제·정답이라 건너뛰었습니다.',
+            message: '$line행은 $firstLine행과 문제·정답이 같아 건너뛰었어요.',
           ),
         );
         return;
@@ -183,7 +183,7 @@ class BulkPasteParser {
               line: line.line,
               kind: BulkPasteIssueKind.malformedQuotes,
               source: _issueSource(line.value),
-              message: '${line.line}행의 큰따옴표가 닫히지 않았습니다.',
+              message: '${line.line}행의 큰따옴표가 닫히지 않았어요.',
             ),
           );
           continue;
@@ -196,7 +196,7 @@ class BulkPasteParser {
               kind: BulkPasteIssueKind.missingDelimiter,
               source: _issueSource(line.value),
               message:
-                  '${line.line}행에서 구분자를 찾지 못했습니다. '
+                  '${line.line}행에서 구분자를 찾지 못했어요. '
                   '탭, 쉼표, 세미콜론, 콜론, 파이프 또는 양쪽을 띄운 대시를 사용하세요.',
             ),
           );
@@ -209,7 +209,7 @@ class BulkPasteParser {
               line: line.line,
               kind: BulkPasteIssueKind.missingDelimiter,
               source: _issueSource(line.value),
-              message: '${line.line}행의 문제와 정답을 나누지 못했습니다.',
+              message: '${line.line}행의 문제와 정답을 나누지 못했어요.',
             ),
           );
           continue;
@@ -226,7 +226,7 @@ class BulkPasteParser {
               line: termLine.line,
               kind: BulkPasteIssueKind.unmatchedLine,
               source: _issueSource(termLine.value),
-              message: '${termLine.line}행 문제에 대응하는 다음 줄 정답이 없습니다.',
+              message: '${termLine.line}행 문제에 맞는 다음 줄 정답이 없어요.',
             ),
           );
           break;
@@ -261,7 +261,7 @@ class BulkPasteParser {
 
   void _checkEntryLimit(int count) {
     if (count > maxEntries) {
-      throw FormatException('한 번에 최대 $maxEntries개까지 붙여넣을 수 있습니다.');
+      throw FormatException('한 번에 최대 $maxEntries개까지 붙여넣을 수 있어요.');
     }
   }
 

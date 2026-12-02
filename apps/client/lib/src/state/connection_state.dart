@@ -150,10 +150,10 @@ class ReconnectSyncSummary {
 
   String get message {
     if (comparedChanges == 0 && uploaded == 0 && downloaded == 0) {
-      return '오프라인 변경을 Drive와 안전하게 확인했습니다.';
+      return '이 기기의 변경 내용을 Drive와 확인했어요.';
     }
     final parts = <String>[
-      '오프라인 변경을 안전하게 병합했습니다.',
+      '이 기기와 Drive의 변경 내용을 합쳤어요.',
       if (uploaded > 0) '올림 $uploaded',
       if (downloaded > 0) '받음 $downloaded',
       if (conflicts > 0) '충돌 검토 $conflicts',
@@ -788,7 +788,7 @@ class ConnectionController extends StateNotifier<ConnectionState> {
         ? _service as DriveFolderReselectionService
         : null;
     if (reselectionService == null) {
-      throw StateError('이 환경에서는 Drive 폴더를 다시 선택할 수 없습니다.');
+      throw StateError('이 환경에서는 Drive 폴더를 다시 선택할 수 없어요.');
     }
     await _establishConnection(
       connectionOperation: reselectionService.reselectDriveFolder,
@@ -1200,7 +1200,7 @@ class ConnectionController extends StateNotifier<ConnectionState> {
         ? _service as AccountBindingDeletionService
         : null;
     if (deletionService == null) {
-      throw StateError('이 환경에서는 계정 연결 기록을 삭제할 수 없습니다.');
+      throw StateError('이 환경에서는 계정 연결 기록을 삭제할 수 없어요.');
     }
     _resetRetry();
     state = state.copyWith(
@@ -1277,93 +1277,93 @@ class ConnectionController extends StateNotifier<ConnectionState> {
     if (error is RemoteSnapshotValidationException) {
       final quarantineMessage = quarantine == null
           ? ''
-          : ' 손상 의심 snapshot은 Drive의 quarantine 폴더에 사본으로 보관했습니다.';
-      return 'Drive 데이터 검증에 실패해 동기화를 중단했습니다. '
-          '이 기기의 정상 데이터는 유지되었습니다.$quarantineMessage '
+          : ' 손상이 의심되는 저장본은 Drive의 quarantine 폴더에 사본으로 보관했어요.';
+      return 'Drive 저장본에 문제가 있어 동기화를 멈췄어요. '
+          '이 기기의 학습 데이터는 그대로예요.$quarantineMessage '
           '(${error.first.path})';
     }
     if (error is DriveDataIntegrityException) {
       if (error.code == 'drive_upload_conflict') {
-        return '다른 기기의 변경을 감지했습니다. 로컬 데이터는 유지했으며 '
-            '최신 데이터를 다시 병합해 재시도합니다.';
+        return '다른 기기에서 변경한 내용을 찾았어요. 이 기기의 데이터는 그대로 두고 '
+            '변경 내용을 다시 합쳐 동기화해요.';
       }
       if (error.code == 'drive_manifest_newer_schema' ||
           error.code == 'drive_manifest_newer_layout') {
-        return 'Drive 데이터가 이 앱보다 최신 형식입니다. 앱을 업데이트한 뒤 다시 시도해 주세요.';
+        return 'Drive 저장본이 이 앱보다 최신 형식이에요. 앱을 업데이트한 뒤 다시 시도해 주세요.';
       }
       final quarantineMessage = error.quarantine == null
-          ? '원격 격리 사본은 만들지 못했지만'
-          : '손상 의심 파일은 Drive의 quarantine 폴더에 사본으로 보관했고';
-      return 'Drive 파일 무결성 검증에 실패했습니다. $quarantineMessage '
-          '이 기기의 정상 데이터는 그대로 유지했습니다. (${error.code})';
+          ? 'Drive에 격리 사본을 만들지는 못했어요.'
+          : '손상이 의심되는 파일은 Drive의 quarantine 폴더에 사본으로 보관했어요.';
+      return 'Drive 파일에 문제가 있어 동기화를 멈췄어요. $quarantineMessage '
+          '이 기기의 학습 데이터는 그대로예요. (${error.code})';
     }
     if (error is DriveRequestException) {
       return switch (error.failure) {
         DriveRequestFailure.authenticationExpired =>
-          'Google 로그인 세션이 만료되었습니다. 계정을 다시 연결하면 로컬 학습을 이어서 동기화할 수 있습니다.',
+          'Google 로그인이 만료됐어요. 계정을 다시 연결하면 이 기기의 학습 내용을 동기화할 수 있어요.',
         DriveRequestFailure.permissionRevoked =>
-          'Sprache의 Google Drive 권한이 해제되었습니다. Google 계정을 다시 연결하고 Drive 권한을 허용해 주세요.',
+          'Sprache의 Google Drive 권한이 해제됐어요. Google 계정을 다시 연결하고 Drive 권한을 허용해 주세요.',
         DriveRequestFailure.resourceMissing =>
-          '연결한 Drive 폴더 또는 Sprache 파일을 찾을 수 없습니다. Google을 다시 연결해 저장 폴더를 선택해 주세요.',
+          '연결한 Drive 폴더나 Sprache 파일을 찾을 수 없어요. Google을 다시 연결해 저장 폴더를 선택해 주세요.',
         DriveRequestFailure.rateLimited =>
-          'Google Drive 요청이 일시적으로 제한되었습니다. 로컬 변경은 대기열에 안전하게 보관했으며 잠시 후 자동 재시도합니다.',
+          'Google Drive 요청이 잠시 제한됐어요. 이 기기의 변경 내용은 대기열에 보관하고 잠시 후 다시 시도해요.',
         DriveRequestFailure.quotaExceeded =>
-          'Google Drive 저장공간이 부족하거나 사용 한도를 초과했습니다. Drive 공간을 확보한 뒤 다시 동기화해 주세요.',
+          'Google Drive 저장 공간이 부족하거나 사용 한도를 넘었어요. Drive 공간을 확보한 뒤 다시 동기화해 주세요.',
         DriveRequestFailure.serviceUnavailable =>
-          'Google Drive 서버가 일시적으로 응답하지 않습니다. 로컬 변경은 유지되며 잠시 후 자동 재시도합니다.',
+          'Google Drive 서버가 잠시 응답하지 않아요. 이 기기의 변경 내용은 보관하고 잠시 후 다시 시도해요.',
         DriveRequestFailure.requestFailed =>
-          'Google Drive 요청을 완료하지 못했습니다. 로컬 변경은 유지되었습니다. (HTTP ${error.statusCode})',
+          'Google Drive 요청을 마치지 못했어요. 이 기기의 변경 내용은 그대로예요. (HTTP ${error.statusCode})',
       };
     }
     if (error is GoogleOAuthException) {
       if (_isClientSecretConfigurationError(error)) {
-        return '이 Windows 빌드의 Google 토큰 교환 설정이 완전하지 않습니다. '
-            '로컬 학습 데이터는 그대로 유지되니 최신 Sprache 설치본으로 업데이트한 뒤 다시 연결해 주세요.';
+        return '이 Windows 앱의 Google 로그인 설정이 빠져 있어요. '
+            '이 기기의 학습 데이터는 그대로예요. 최신 Sprache로 업데이트한 뒤 다시 연결해 주세요.';
       }
       return switch (error.code) {
         'google_client_id_missing' =>
-          'Google Cloud의 Windows용 OAuth Client ID가 설정되지 않았습니다. '
+          'Google Cloud의 Windows용 OAuth Client ID가 설정되지 않았어요. '
               '“데스크톱 앱” 유형의 Client ID를 빌드 설정에 추가해 주세요.',
         'google_client_secret_missing' =>
-          '이 Windows 빌드에 Google 토큰 교환 설정이 빠져 있습니다. 최신 설치본으로 업데이트해 주세요.',
+          '이 Windows 앱에 Google 로그인 설정이 빠져 있어요. 최신 설치본으로 업데이트해 주세요.',
         'google_oauth_timeout' ||
         'google_oauth_unreachable' ||
         'google_oauth_invalid_response' ||
         'google_oauth_http_error' =>
-          'Google 인증 서버에 연결하지 못했습니다. 로컬 데이터는 유지됩니다. '
+          'Google 인증 서버에 연결하지 못했어요. 이 기기의 데이터는 그대로예요. '
               '인터넷 연결을 확인하고 잠시 후 다시 시도해 주세요.',
         'redirect_uri_mismatch' =>
-          'Google OAuth 리디렉션 주소가 데스크톱 클라이언트 설정과 맞지 않습니다. '
+          'Google 로그인 회신 주소가 데스크톱 앱 설정과 맞지 않아요. '
               'Google Cloud에서 앱 유형이 “데스크톱 앱”인지 확인해 주세요.',
         'invalid_grant' =>
-          'Google 인증 코드가 만료되었거나 PKCE 검증에 실패했습니다. 브라우저 창을 닫고 다시 연결해 주세요.',
+          'Google 인증 코드가 만료됐거나 검증에 실패했어요. 브라우저 창을 닫고 다시 연결해 주세요.',
         'invalid_client' =>
-          'Google OAuth Client ID가 잘못되었거나 삭제되었습니다. 앱 설정의 데스크톱 Client ID를 확인해 주세요.',
-        'access_denied' => 'Google 권한 동의가 취소되었습니다. 다시 연결해 권한을 허용해 주세요.',
+          'Google OAuth Client ID가 잘못됐거나 삭제됐어요. 앱 설정의 데스크톱 Client ID를 확인해 주세요.',
+        'access_denied' => 'Google 권한 동의를 취소했어요. 다시 연결해 권한을 허용해 주세요.',
         final String code when code.isNotEmpty =>
-          'Google 인증에 실패했습니다. ($code'
+          'Google 인증에 실패했어요. ($code'
               '${error.description == null ? '' : ' · ${_redactCredentialText(error.description!)}'})',
-        _ => 'Google 인증에 실패했습니다. (HTTP ${error.statusCode})',
+        _ => 'Google 인증에 실패했어요. (HTTP ${error.statusCode})',
       };
     }
     if (_isTransportFailure(error)) {
-      return '인터넷 연결이 중간에 끊겨 Google Drive 동기화를 완료하지 못했습니다. '
-          '정상 로컬 데이터와 업로드 대기 작업은 유지됩니다. 네트워크를 확인한 뒤 다시 시도해 주세요.';
+      return '인터넷 연결이 끊겨 Google Drive 동기화를 마치지 못했어요. '
+          '이 기기의 데이터와 업로드 대기 작업은 그대로예요. 네트워크를 확인한 뒤 다시 시도해 주세요.';
     }
     final text = error.toString().replaceFirst('Bad state: ', '');
     if (text.contains('not configured')) {
-      return 'Google Cloud OAuth Client ID가 아직 설정되지 않았습니다.';
+      return 'Google Cloud OAuth Client ID가 아직 설정되지 않았어요.';
     }
     if (text.contains('timeout')) {
-      return 'Google 연결 시간이 초과되었습니다. 브라우저에서 계정 동의와 '
+      return 'Google 연결 시간이 초과됐어요. 브라우저에서 계정 동의와 '
           'Drive 폴더 선택을 10분 안에 완료한 뒤 다시 시도해 주세요. '
-          'Windows 주소의 127.0.0.1은 정상적인 임시 로그인 회신 주소입니다.';
+          'Windows 주소의 127.0.0.1은 로그인에 쓰는 임시 주소예요.';
     }
     if (text.contains('drive_permission_revoked')) {
-      return 'Google Drive 권한이 해제되었습니다. 계정을 다시 연결해 주세요.';
+      return 'Google Drive 권한이 해제됐어요. 계정을 다시 연결해 주세요.';
     }
     if (text.contains('drive_folder_missing')) {
-      return '연결한 Drive 폴더를 찾을 수 없습니다. 폴더를 다시 선택해 주세요.';
+      return '연결한 Drive 폴더를 찾을 수 없어요. 폴더를 다시 선택해 주세요.';
     }
     return text;
   }
@@ -1535,63 +1535,63 @@ class ConnectionController extends StateNotifier<ConnectionState> {
     if (error is RemoteSnapshotValidationException) {
       return [
         if (quarantine != null)
-          'Drive의 Sprache/quarantine에서 격리 사본과 안전 미리보기를 확인합니다.',
-        'Drive의 원격 파일을 수정하거나 정상 백업으로 교체합니다.',
-        '이 기기의 내보내기 백업을 먼저 보관한 뒤 동기화를 다시 실행합니다.',
+          'Drive의 Sprache/quarantine에서 격리 사본과 미리보기를 확인하세요.',
+        'Drive 파일을 수정하거나 정상 백업으로 교체하세요.',
+        '이 기기의 백업을 먼저 저장한 뒤 다시 동기화하세요.',
       ];
     }
     if (error is DriveDataIntegrityException) {
       if (error.code == 'drive_manifest_newer_schema' ||
           error.code == 'drive_manifest_newer_layout') {
         return const [
-          'Sprache를 최신 버전으로 업데이트합니다.',
-          '업데이트 후 같은 Drive 폴더로 다시 동기화합니다.',
+          'Sprache를 최신 버전으로 업데이트하세요.',
+          '업데이트한 뒤 같은 Drive 폴더로 다시 동기화하세요.',
         ];
       }
       return [
         if (error.quarantine != null)
-          'Drive의 Sprache/quarantine에서 격리 사본과 안전 미리보기를 확인합니다.',
-        '정상 백업을 복원하거나 손상 원격 파일을 정리한 뒤 다시 동기화합니다.',
-        '복구가 끝날 때까지 이 기기의 정상 로컬 데이터를 삭제하지 않습니다.',
+          'Drive의 Sprache/quarantine에서 격리 사본과 미리보기를 확인하세요.',
+        '정상 백업을 복원하거나 손상된 Drive 파일을 정리한 뒤 다시 동기화하세요.',
+        '복구가 끝날 때까지 이 기기의 학습 데이터는 삭제하지 마세요.',
       ];
     }
     if (error is DriveRequestException) {
       return switch (error.failure) {
         DriveRequestFailure.authenticationExpired => const [
-          'Google 다시 연결을 눌러 로그인합니다.',
-          '기존과 같은 Drive 폴더를 선택합니다.',
+          '“Google 다시 연결”을 눌러 로그인하세요.',
+          '기존에 쓰던 Drive 폴더를 선택하세요.',
         ],
         DriveRequestFailure.permissionRevoked => const [
-          'Google 다시 연결을 눌러 Drive 권한을 다시 허용합니다.',
-          '기존과 같은 Drive 폴더를 선택한 뒤 동기화합니다.',
+          '“Google 다시 연결”을 눌러 Drive 권한을 다시 허용하세요.',
+          '기존에 쓰던 Drive 폴더를 선택한 뒤 동기화하세요.',
         ],
         DriveRequestFailure.resourceMissing => const [
-          'Drive 휴지통에서 기존 Sprache 폴더를 복원하거나 새 폴더를 준비합니다.',
-          'Google 다시 연결에서 사용할 폴더를 다시 선택합니다.',
+          'Drive 휴지통에서 기존 Sprache 폴더를 복원하거나 새 폴더를 준비하세요.',
+          '“Google 다시 연결”에서 사용할 폴더를 다시 선택하세요.',
         ],
         DriveRequestFailure.rateLimited => const [
-          '앱을 닫지 않아도 대기열이 유지됩니다.',
-          '잠시 기다리거나 다시 시도를 눌러 동기화합니다.',
+          '앱을 열어 둔 동안에도 대기열은 유지돼요.',
+          '잠시 기다리거나 “다시 시도”를 눌러 동기화하세요.',
         ],
         DriveRequestFailure.quotaExceeded => const [
-          'Google Drive 저장공간을 확보합니다.',
-          '설정에서 지금 동기화를 다시 실행합니다.',
+          'Google Drive 저장 공간을 확보하세요.',
+          '설정에서 “지금 동기화”를 다시 누르세요.',
         ],
         DriveRequestFailure.serviceUnavailable => const [
-          '인터넷 연결을 확인하고 잠시 기다립니다.',
-          '설정에서 지금 동기화를 다시 실행합니다.',
+          '인터넷 연결을 확인하고 잠시 기다리세요.',
+          '설정에서 “지금 동기화”를 다시 누르세요.',
         ],
         DriveRequestFailure.requestFailed => const [
-          '진단 코드를 복사해 HTTP 상태를 확인합니다.',
-          '네트워크를 확인한 뒤 동기화를 다시 실행합니다.',
+          '진단 코드를 복사해 HTTP 상태를 확인하세요.',
+          '네트워크를 확인한 뒤 다시 동기화하세요.',
         ],
       };
     }
     if (_isTransportFailure(error)) {
       return const [
-        'Wi-Fi 또는 모바일 데이터 연결을 확인합니다.',
-        '로컬 변경과 업로드 대기 작업은 그대로 두고 잠시 기다립니다.',
-        '설정에서 지금 동기화를 다시 실행합니다.',
+        'Wi-Fi 또는 모바일 데이터 연결을 확인하세요.',
+        '이 기기의 변경 내용과 업로드 대기 작업을 그대로 두고 잠시 기다리세요.',
+        '설정에서 “지금 동기화”를 다시 누르세요.',
       ];
     }
     return const [];

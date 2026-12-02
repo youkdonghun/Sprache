@@ -25,7 +25,7 @@ void main() {
         isA<ImportLimitException>().having(
           (error) => error.message,
           'message',
-          contains('저장 후 사용자 자료'),
+          contains('저장하면 사용자 자료'),
         ),
       ),
     );

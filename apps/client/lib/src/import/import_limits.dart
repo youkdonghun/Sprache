@@ -31,7 +31,7 @@ class ImportLimits {
   void ensureFileSize(int byteLength) {
     if (byteLength <= maxFileBytes) return;
     throw ImportLimitException(
-      '파일이 ${_formatNumber(maxFileBytes ~/ (1024 * 1024))}MB 제한을 넘었습니다. '
+      '파일이 ${_formatNumber(maxFileBytes ~/ (1024 * 1024))}MB 제한을 넘었어요. '
       '파일을 나누어 다시 가져와 주세요.',
     );
   }
@@ -39,7 +39,7 @@ class ImportLimits {
   void ensureTextLength(int characterLength) {
     if (characterLength <= maxTextCharacters) return;
     throw ImportLimitException(
-      '텍스트가 ${_formatNumber(maxTextCharacters)}자 제한을 넘었습니다. '
+      '글이 ${_formatNumber(maxTextCharacters)}자 제한을 넘었어요. '
       '파일을 나누어 다시 가져와 주세요.',
     );
   }
@@ -47,7 +47,7 @@ class ImportLimits {
   void ensureRowCount(int rowCount) {
     if (rowCount <= maxRows) return;
     throw ImportLimitException(
-      '학습 행이 ${_formatNumber(maxRows)}행 제한을 넘었습니다. '
+      '학습 자료가 ${_formatNumber(maxRows)}행 제한을 넘었어요. '
       '여러 파일로 나누어 순서대로 가져와 주세요.',
     );
   }
@@ -55,7 +55,7 @@ class ImportLimits {
   void ensureColumnCount(int columnCount) {
     if (columnCount <= maxColumns) return;
     throw ImportLimitException(
-      '열이 ${_formatNumber(maxColumns)}열 제한을 넘었습니다. '
+      '열이 ${_formatNumber(maxColumns)}개 제한을 넘었어요. '
       '사용하지 않는 열을 지우고 다시 가져와 주세요.',
     );
   }
@@ -68,7 +68,7 @@ class ImportLimits {
     ].join(' ');
     throw ImportLimitException(
       '${location.isEmpty ? '한 셀' : location}의 내용이 '
-      '${_formatNumber(maxCellCharacters)}자 제한을 넘었습니다. '
+      '${_formatNumber(maxCellCharacters)}자 제한을 넘었어요. '
       '내용을 줄이거나 여러 항목으로 나누어 주세요.',
     );
   }
@@ -76,7 +76,7 @@ class ImportLimits {
   void ensureGeneratedItemCount(int itemCount) {
     if (itemCount <= maxGeneratedItems) return;
     throw ImportLimitException(
-      '단어와 자동 생성 예문이 합계 ${_formatNumber(maxGeneratedItems)}개 제한을 넘었습니다. '
+      '단어와 자동 생성 예문이 합계 ${_formatNumber(maxGeneratedItems)}개 제한을 넘었어요. '
       '예문 수를 줄이거나 파일을 나누어 다시 가져와 주세요.',
     );
   }
@@ -84,7 +84,7 @@ class ImportLimits {
   void ensureDatasetItemCount(int itemCount) {
     if (itemCount <= maxDatasetItems) return;
     throw ImportLimitException(
-      '저장 후 사용자 자료가 ${_formatNumber(maxDatasetItems)}개 제한을 넘습니다. '
+      '저장하면 사용자 자료가 ${_formatNumber(maxDatasetItems)}개 제한을 넘어요. '
       '기존 자료를 정리하거나 가져올 파일을 나누어 주세요.',
     );
   }

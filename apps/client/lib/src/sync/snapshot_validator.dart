@@ -90,11 +90,7 @@ class SyncSnapshotValidator {
               value == null ||
               value < 0 ||
               value > 1000000000) {
-            _add(
-              issues,
-              r'$.profile.xpByReplica',
-              '기기 ID와 XP 값의 형식이 올바르지 않습니다.',
-            );
+            _add(issues, r'$.profile.xpByReplica', '기기 ID와 XP 값의 형식을 확인해 주세요.');
             break;
           }
         }
@@ -149,7 +145,7 @@ class SyncSnapshotValidator {
             _add(
               issues,
               r'$.profile.dailyXpByCourseAndReplica',
-              '코스별 기기 XP 객체의 형식이 올바르지 않습니다.',
+              '코스별 기기 XP 값의 형식을 확인해 주세요.',
             );
             break;
           }
@@ -165,7 +161,7 @@ class SyncSnapshotValidator {
             _add(
               issues,
               r'$.profile.dailyXpByCourseAndReplica',
-              '기기 ID와 오늘 XP 값의 형식이 올바르지 않습니다.',
+              '기기 ID와 오늘 XP 값의 형식을 확인해 주세요.',
             );
             break;
           }
@@ -190,7 +186,7 @@ class SyncSnapshotValidator {
                   badge.trim().isEmpty ||
                   badge.runes.length > 80,
             ))) {
-      _add(issues, r'$.profile.badges', '80자 이하 문자열을 최대 100개까지 저장할 수 있습니다.');
+      _add(issues, r'$.profile.badges', '80자 이하 이름을 최대 100개까지 저장할 수 있어요.');
     }
     _validateDate(profile['lastStudyDate'], r'$.profile.lastStudyDate', issues);
     final learningDays = profile['learningDayEvents'];
@@ -209,7 +205,7 @@ class SyncSnapshotValidator {
             _add(
               issues,
               '\$.profile.learningDayEvents[$index]',
-              '학습일 기록 형식 또는 고유 ID가 올바르지 않습니다.',
+              '학습일 기록의 형식이나 고유 ID를 확인해 주세요.',
             );
           }
         }
@@ -224,7 +220,7 @@ class SyncSnapshotValidator {
     try {
       StudyPreferences.fromJson(settings);
     } catch (_) {
-      _add(issues, r'$.settings', '학습 설정의 필드 형식이 올바르지 않습니다.');
+      _add(issues, r'$.settings', '학습 설정의 필드 형식을 확인해 주세요.');
     }
     _validateAdvancedSettings(settings, issues);
     final onboardingCompleted = settings['onboardingCompleted'];
@@ -325,7 +321,7 @@ class SyncSnapshotValidator {
         _add(
           issues,
           r'$.settings.customSubjects',
-          '사용자 학습 주제는 최대 100개까지 저장할 수 있습니다.',
+          '사용자 학습 주제는 최대 100개까지 저장할 수 있어요.',
         );
       } else {
         for (var index = 0; index < rawSubjects.length; index++) {
@@ -342,7 +338,7 @@ class SyncSnapshotValidator {
             if (subject.kind != StudySubjectKind.general && !builtInOverride) {
               _add(issues, '$path.kind', '사용자 주제 또는 지원 언어의 표시 설정이어야 합니다.');
             } else if (!subjectIds.add(subject.id)) {
-              _add(issues, '$path.id', '같은 학습 주제 ID가 두 번 포함되어 있습니다.');
+              _add(issues, '$path.id', '같은 학습 주제 ID가 두 번 들어 있어요.');
             }
           } on FormatException catch (error) {
             _add(issues, path, error.message);
@@ -412,7 +408,7 @@ class SyncSnapshotValidator {
             if (!validSubjectIds.contains(rule.subjectId)) {
               _add(issues, '$path.subjectId', '저장된 학습 주제를 가리켜야 합니다.');
             } else if (!keys.add(rule.key)) {
-              _add(issues, '$path.key', '같은 분배 키가 두 번 포함되어 있습니다.');
+              _add(issues, '$path.key', '같은 분배 키가 두 번 들어 있어요.');
             }
           } on FormatException catch (error) {
             _add(issues, path, error.message);
@@ -441,7 +437,7 @@ class SyncSnapshotValidator {
             if (!validSubject) {
               _add(issues, '$path.subjectId', '저장된 학습 주제의 그룹이어야 합니다.');
             } else if (!learningGroupIds.add(group.id)) {
-              _add(issues, path, '같은 학습 그룹이 두 번 포함되어 있습니다.');
+              _add(issues, path, '같은 학습 그룹이 두 번 들어 있어요.');
             }
           } on FormatException catch (error) {
             _add(issues, path, error.message);
@@ -618,7 +614,7 @@ class SyncSnapshotValidator {
         _add(
           issues,
           r'$.settings.savedSessionPlans',
-          '저장한 학습 일정은 최대 20개까지 허용됩니다.',
+          '학습 일정은 최대 20개까지 저장할 수 있어요.',
         );
       } else {
         final ids = <String>{};
@@ -633,9 +629,9 @@ class SyncSnapshotValidator {
           if (planId is! String ||
               planId.trim().isEmpty ||
               planId.runes.length > 80) {
-            _add(issues, '$path.planId', '80자 이하의 일정 ID가 필요합니다.');
+            _add(issues, '$path.planId', '80자 이하의 일정 ID를 입력해 주세요.');
           } else if (!ids.add(planId)) {
-            _add(issues, '$path.planId', '같은 일정 ID가 두 번 포함되어 있습니다.');
+            _add(issues, '$path.planId', '같은 일정 ID가 두 번 들어 있어요.');
           }
           _validateSessionPlan(
             rawPlan,
@@ -964,7 +960,7 @@ class SyncSnapshotValidator {
       _add(
         issues,
         fieldPath,
-        '홈 섹션은 최대 ${AppHomeSection.values.length}개까지 허용합니다.',
+        '홈 섹션은 최대 ${AppHomeSection.values.length}개까지 사용할 수 있어요.',
       );
       return;
     }
@@ -976,7 +972,7 @@ class SyncSnapshotValidator {
         continue;
       }
       if (!seen.add(value)) {
-        _add(issues, '$fieldPath[$index]', '홈 섹션을 중복해서 지정할 수 없습니다.');
+        _add(issues, '$fieldPath[$index]', '같은 홈 섹션을 두 번 지정할 수 없어요.');
       }
     }
   }
@@ -995,7 +991,7 @@ class SyncSnapshotValidator {
       return;
     }
     if (raw.length > 100) {
-      _add(issues, fieldPath, '과목별 팔레트는 최대 100개까지 허용합니다.');
+      _add(issues, fieldPath, '과목별 팔레트는 최대 100개까지 저장할 수 있어요.');
       return;
     }
     for (final entry in raw.entries) {
@@ -1025,7 +1021,7 @@ class SyncSnapshotValidator {
       if (raw is! List<Object?>) {
         _add(issues, fieldPath, '테마 프로필 배열이어야 합니다.');
       } else if (raw.length > 5) {
-        _add(issues, fieldPath, '테마 프로필은 최대 5개까지 허용합니다.');
+        _add(issues, fieldPath, '테마 프로필은 최대 5개까지 저장할 수 있어요.');
       } else {
         for (final (index, value) in raw.indexed) {
           final profile = AppThemeProfile.tryFromJson(value);
@@ -1038,7 +1034,7 @@ class SyncSnapshotValidator {
             continue;
           }
           if (!validIds.add(profile.id)) {
-            _add(issues, '$fieldPath[$index].id', '테마 프로필 ID는 중복될 수 없습니다.');
+            _add(issues, '$fieldPath[$index].id', '테마 프로필 ID는 중복될 수 없어요.');
           }
         }
       }
@@ -1181,7 +1177,7 @@ class SyncSnapshotValidator {
       return;
     }
     if (raw.length > maximumEntries) {
-      _add(issues, fieldPath, '활동 ID는 최대 $maximumEntries개까지 허용합니다.');
+      _add(issues, fieldPath, '활동 ID는 최대 $maximumEntries개까지 저장할 수 있어요.');
       return;
     }
     final seen = <String>{};
@@ -1191,7 +1187,7 @@ class SyncSnapshotValidator {
         continue;
       }
       if (!seen.add(value)) {
-        _add(issues, '$fieldPath[$index]', '활동 ID를 중복해서 지정할 수 없습니다.');
+        _add(issues, '$fieldPath[$index]', '같은 활동 ID를 두 번 지정할 수 없어요.');
       }
     }
   }
@@ -1213,14 +1209,14 @@ class SyncSnapshotValidator {
       return;
     }
     if (values.length > 50) {
-      _add(issues, fieldPath, '활동별 값은 최대 50개까지 허용합니다.');
+      _add(issues, fieldPath, '활동별 값은 최대 50개까지 저장할 수 있어요.');
       return;
     }
     for (final entry in values.entries) {
       final id = entry.key;
       final value = _integer(entry.value);
       if (id is! String || !_isSafePreferenceId(id)) {
-        _add(issues, fieldPath, '안전한 활동 ID만 사용할 수 있습니다.');
+        _add(issues, fieldPath, '허용된 형식의 활동 ID만 쓸 수 있어요.');
       } else if (value == null ||
           value < minimum ||
           value > maximum ||
@@ -1244,7 +1240,7 @@ class SyncSnapshotValidator {
       return;
     }
     if (values.length > 50) {
-      _add(issues, fieldPath, '추천 숨김은 최대 50개까지 허용합니다.');
+      _add(issues, fieldPath, '숨긴 추천은 최대 50개까지 저장할 수 있어요.');
       return;
     }
     for (final entry in values.entries) {
@@ -1252,7 +1248,7 @@ class SyncSnapshotValidator {
           !_isSafePreferenceId(entry.key! as String) ||
           entry.value is! String ||
           DateTime.tryParse(entry.value! as String) == null) {
-        _add(issues, fieldPath, '안전한 활동 ID와 ISO 날짜만 사용할 수 있습니다.');
+        _add(issues, fieldPath, '허용된 활동 ID와 ISO 형식 날짜만 쓸 수 있어요.');
       }
     }
   }
@@ -1271,7 +1267,7 @@ class SyncSnapshotValidator {
       return;
     }
     if (values.length > 100) {
-      _add(issues, fieldPath, '일일 도전 완료 기록은 최대 100개까지 허용합니다.');
+      _add(issues, fieldPath, '일일 도전 완료 기록은 최대 100개까지 저장할 수 있어요.');
       return;
     }
     for (final entry in values.entries) {
@@ -1291,7 +1287,7 @@ class SyncSnapshotValidator {
           day is! String ||
           day.length != 10 ||
           canonicalDay != day) {
-        _add(issues, fieldPath, '안전한 주제·활동 범위와 YYYY-MM-DD 날짜만 사용할 수 있습니다.');
+        _add(issues, fieldPath, '허용된 주제·활동 범위와 YYYY-MM-DD 날짜만 쓸 수 있어요.');
       }
     }
   }
@@ -1329,7 +1325,11 @@ class SyncSnapshotValidator {
           ids.isEmpty ||
           ids.length > 3 ||
           ids.any((id) => id is! String || !_isSafePreferenceId(id))) {
-        _add(issues, fieldPath, 'YYYY-MM-DD·주제 키와 최대 3개의 안전한 활동 ID가 필요합니다.');
+        _add(
+          issues,
+          fieldPath,
+          'YYYY-MM-DD 날짜, 주제 키, 허용된 형식의 활동 ID 최대 3개를 입력해 주세요.',
+        );
       }
     }
   }
@@ -1348,7 +1348,7 @@ class SyncSnapshotValidator {
       return;
     }
     if (values.length > 50) {
-      _add(issues, fieldPath, '최고 기록은 최대 50개까지 허용합니다.');
+      _add(issues, fieldPath, '최고 기록은 최대 50개까지 저장할 수 있어요.');
       return;
     }
     for (final entry in values.entries) {
@@ -1366,7 +1366,7 @@ class SyncSnapshotValidator {
       final elapsedValue = _integer(elapsed);
       if (elapsedValue != null &&
           (elapsedValue < 1 || elapsedValue > 86400000)) {
-        _add(issues, '$fieldPath.$id.bestElapsedMs', '완료 시간 범위를 벗어났습니다.');
+        _add(issues, '$fieldPath.$id.bestElapsedMs', '완료 시간이 허용 범위를 벗어났어요.');
       } else if (elapsed != null && elapsedValue == null) {
         _add(issues, '$fieldPath.$id.bestElapsedMs', '완료 시간은 정수여야 합니다.');
       }
@@ -1391,7 +1391,7 @@ class SyncSnapshotValidator {
       return;
     }
     if (values.length > 10) {
-      _add(issues, fieldPath, '플레이리스트는 최대 10개까지 허용합니다.');
+      _add(issues, fieldPath, '플레이리스트는 최대 10개까지 저장할 수 있어요.');
       return;
     }
     final usedIds = <String>{};
@@ -1591,7 +1591,7 @@ class SyncSnapshotValidator {
         _add(
           issues,
           '$path.$field',
-          '$maxRunes자 이하 문자열을 최대 $maxLength개까지 저장할 수 있습니다.',
+          '$maxRunes자 이하 글을 최대 $maxLength개까지 저장할 수 있어요.',
         );
       }
     }
@@ -1699,7 +1699,7 @@ class SyncSnapshotValidator {
               final weekday = _integer(value);
               return weekday == null || weekday < 1 || weekday > 7;
             }))) {
-      _add(issues, '$path.routineWeekdays', '1부터 7까지의 요일을 최대 7개 저장할 수 있습니다.');
+      _add(issues, '$path.routineWeekdays', '1부터 7까지의 요일을 최대 7개 저장할 수 있어요.');
     }
     final routineMinuteOfDay = plan['routineMinuteOfDay'];
     if (routineMinuteOfDay != null) {
@@ -1726,7 +1726,7 @@ class SyncSnapshotValidator {
       return;
     }
     if (raw.length > 100000) {
-      _add(issues, r'$.progress', '100,000개를 초과할 수 없습니다.');
+      _add(issues, r'$.progress', '100,000개를 넘을 수 없어요.');
       return;
     }
     final ids = <String>{};
@@ -1738,9 +1738,9 @@ class SyncSnapshotValidator {
       if (itemId is! String ||
           itemId.trim().isEmpty ||
           itemId.runes.length > 160) {
-        _add(issues, '$path.itemId', '160자 이하의 ID가 필요합니다.');
+        _add(issues, '$path.itemId', '160자 이하의 ID를 입력해 주세요.');
       } else if (!ids.add(itemId)) {
-        _add(issues, '$path.itemId', '같은 itemId가 두 번 포함되어 있습니다.');
+        _add(issues, '$path.itemId', '같은 itemId가 두 번 들어 있어요.');
       }
       final status = record['status'];
       if (status != null &&
@@ -1782,7 +1782,7 @@ class SyncSnapshotValidator {
       _add(
         issues,
         r'$.customItems',
-        '${DatasetCapacityPolicy.maxCustomItems}개를 초과할 수 없습니다.',
+        '${DatasetCapacityPolicy.maxCustomItems}개를 넘을 수 없어요.',
       );
       return;
     }
@@ -1794,7 +1794,7 @@ class SyncSnapshotValidator {
       try {
         final item = itemCodec.fromJson(value);
         if (!ids.add(item.id)) {
-          _add(issues, '$path.id', '같은 콘텐츠 ID가 두 번 포함되어 있습니다.');
+          _add(issues, '$path.id', '같은 콘텐츠 ID가 두 번 들어 있어요.');
         }
       } catch (error) {
         _add(issues, path, error.toString());
@@ -1812,7 +1812,7 @@ class SyncSnapshotValidator {
       return;
     }
     if (raw.length > 50000) {
-      _add(issues, r'$.customItemTombstones', '50,000개를 초과할 수 없습니다.');
+      _add(issues, r'$.customItemTombstones', '50,000개를 넘을 수 없어요.');
       return;
     }
     final ids = <String>{};
@@ -1822,9 +1822,9 @@ class SyncSnapshotValidator {
       if (tombstone == null) continue;
       final id = tombstone['id'];
       if (id is! String || id.trim().isEmpty || id.runes.length > 160) {
-        _add(issues, '$path.id', '160자 이하의 ID가 필요합니다.');
+        _add(issues, '$path.id', '160자 이하의 ID를 입력해 주세요.');
       } else if (!ids.add(id)) {
-        _add(issues, '$path.id', '같은 삭제 ID가 두 번 포함되어 있습니다.');
+        _add(issues, '$path.id', '같은 삭제 ID가 두 번 들어 있어요.');
       }
       _date(tombstone['deletedAt'], '$path.deletedAt', issues, required: true);
     }
@@ -1840,7 +1840,7 @@ class SyncSnapshotValidator {
       return;
     }
     if (raw.length > 20) {
-      _add(issues, r'$.recentSessions', '최근 학습 기록은 최대 20개까지 저장할 수 있습니다.');
+      _add(issues, r'$.recentSessions', '최근 학습 기록은 최대 20개까지 저장할 수 있어요.');
       return;
     }
     final ids = <String>{};
@@ -1851,13 +1851,13 @@ class SyncSnapshotValidator {
       try {
         final session = StudySessionSummary.fromJson(sessionMap);
         if (!ids.add(session.sessionId)) {
-          _add(issues, '$path.sessionId', '같은 학습 기록 ID가 두 번 포함되어 있습니다.');
+          _add(issues, '$path.sessionId', '같은 학습 기록 ID가 두 번 들어 있어요.');
         }
         if (!isSupportedCourseId(session.courseId)) {
           _add(issues, '$path.courseId', '지원하지 않는 코스입니다.');
         }
         if (session.endedAt.isBefore(session.startedAt)) {
-          _add(issues, '$path.endedAt', '종료 시각은 시작 시각보다 빠를 수 없습니다.');
+          _add(issues, '$path.endedAt', '종료 시각은 시작 시각보다 빠를 수 없어요.');
         }
         _validatePronunciationMetrics(
           sessionMap['pronunciationMetrics'],
@@ -1896,7 +1896,7 @@ class SyncSnapshotValidator {
       if (metric == null) continue;
       final unknown = metric.keys.where((key) => !allowedKeys.contains(key));
       if (unknown.isNotEmpty) {
-        _add(issues, path, '발음 기록에는 점수·시각·평가 방식만 저장할 수 있습니다.');
+        _add(issues, path, '발음 기록에는 점수·시각·평가 방식만 저장할 수 있어요.');
       }
       final recordedAt = DateTime.tryParse(
         metric['recordedAt'] as String? ?? '',
@@ -1925,7 +1925,7 @@ class SyncSnapshotValidator {
       _add(
         issues,
         '$sessionPath.attemptMetrics',
-        '응답 지표는 최대 ${StudyLimits.maxActiveQueueEntries}개까지 저장할 수 있습니다.',
+        '응답 지표는 최대 ${StudyLimits.maxActiveQueueEntries}개까지 저장할 수 있어요.',
       );
       return;
     }
@@ -1944,7 +1944,7 @@ class SyncSnapshotValidator {
       if (metric == null) continue;
       final unknown = metric.keys.where((key) => !allowedKeys.contains(key));
       if (unknown.isNotEmpty) {
-        _add(issues, path, '응답 지표에는 답안·문제 문구를 저장할 수 없습니다.');
+        _add(issues, path, '응답 지표에는 답안이나 문제 문구를 저장할 수 없어요.');
       }
       final recordedAt = DateTime.tryParse(
         metric['recordedAt'] as String? ?? '',
@@ -1971,7 +1971,7 @@ class SyncSnapshotValidator {
       _add(
         issues,
         '$sessionPath.attemptReviews',
-        '문항별 결과는 최대 ${StudyLimits.maxActiveQueueEntries}개까지 저장할 수 있습니다.',
+        '문항별 결과는 최대 ${StudyLimits.maxActiveQueueEntries}개까지 저장할 수 있어요.',
       );
       return;
     }
@@ -1994,7 +1994,7 @@ class SyncSnapshotValidator {
       if (review == null) continue;
       final unknown = review.keys.where((key) => !allowedKeys.contains(key));
       if (unknown.isNotEmpty) {
-        _add(issues, path, '문항별 결과에는 알 수 없는 필드를 저장할 수 없습니다.');
+        _add(issues, path, '문항별 결과에는 알 수 없는 필드를 저장할 수 없어요.');
       }
       final sequence = _integer(review['sequence']);
       if (sequence == null || sequence < 1 || !sequences.add(sequence)) {
@@ -2068,7 +2068,7 @@ class SyncSnapshotValidator {
           issues,
           r'$.activeStudy.session.itemIds',
           '오답 재출제를 포함해 최대 '
-              '${StudyLimits.maxActiveQueueEntries}개의 항목만 포함할 수 있습니다.',
+              '항목은 ${StudyLimits.maxActiveQueueEntries}개까지만 넣을 수 있어요.',
         );
       }
       if (session.initialItemIds.isEmpty ||
@@ -2078,7 +2078,7 @@ class SyncSnapshotValidator {
         _add(
           issues,
           r'$.activeStudy.session.initialItemIds',
-          '중복 없이 1개부터 ${StudyLimits.maxSessionItems}개의 최초 문제 ID가 필요합니다.',
+          '첫 문제 ID를 중복 없이 1개부터 ${StudyLimits.maxSessionItems}개까지 입력해 주세요.',
         );
       }
       final knownItemIds = {...session.itemIds, ...session.initialItemIds};
@@ -2102,7 +2102,7 @@ class SyncSnapshotValidator {
         _add(
           issues,
           r'$.activeStudy.session.journey',
-          '세션 수명주기 기록은 최대 50개까지 저장할 수 있습니다.',
+          '학습 진행 상태 기록은 최대 50개까지 저장할 수 있어요.',
         );
       }
       _validateAttemptMetrics(
@@ -2113,10 +2113,10 @@ class SyncSnapshotValidator {
         issues: issues,
       );
       if (session.updatedAt.isBefore(session.startedAt)) {
-        _add(issues, r'$.activeStudy.session.updatedAt', '시작 시각보다 빠를 수 없습니다.');
+        _add(issues, r'$.activeStudy.session.updatedAt', '시작 시각보다 빠를 수 없어요.');
       }
       if (changedAt != null && changedAt.isBefore(session.updatedAt)) {
-        _add(issues, r'$.activeStudy.changedAt', '세션의 마지막 변경 시각보다 빠를 수 없습니다.');
+        _add(issues, r'$.activeStudy.changedAt', '학습을 마지막으로 바꾼 시각보다 빠를 수 없어요.');
       }
     } catch (error) {
       _add(issues, r'$.activeStudy.session', error.toString());
@@ -2155,7 +2155,7 @@ class SyncSnapshotValidator {
     bool required = false,
   }) {
     if (raw == null) {
-      if (required) _add(issues, path, '날짜 값이 필요합니다.');
+      if (required) _add(issues, path, '날짜를 입력해 주세요.');
       return null;
     }
     if (raw is! String || DateTime.tryParse(raw) == null) {

@@ -144,7 +144,7 @@ class MemoryImportArchiveStagingService implements ImportArchiveStagingService {
     if (sha256.convert(bytes).toString() != sha256Hex) {
       throw const LocalStorageException(
         'staged_import_sha_mismatch',
-        '가져올 원본 파일을 확인하지 못했습니다.',
+        '가져올 원본 파일을 확인하지 못했어요.',
       );
     }
     final entry = StagedImportArchive(
@@ -206,7 +206,7 @@ class FileImportArchiveStagingService implements ImportArchiveStagingService {
     if (sha256.convert(bytes).toString() != sha256Hex) {
       throw const LocalStorageException(
         'staged_import_sha_mismatch',
-        '가져오기 원본의 무결성 확인에 실패했습니다.',
+        '가져올 원본 파일이 손상되지 않았는지 확인하지 못했어요.',
       );
     }
     final directory = await _directoryProvider();
@@ -226,7 +226,7 @@ class FileImportArchiveStagingService implements ImportArchiveStagingService {
         await temporary.delete();
         throw const LocalStorageException(
           'staged_import_write_failed',
-          '가져오기 원본의 임시 보관에 실패했습니다.',
+          '가져올 원본 파일을 임시로 보관하지 못했어요.',
         );
       }
       await temporary.rename(dataFile.path);
@@ -300,7 +300,7 @@ class FileImportArchiveStagingService implements ImportArchiveStagingService {
     if (!RegExp(r'^[a-f0-9]{64}$').hasMatch(id)) {
       throw const LocalStorageException(
         'staged_import_id_invalid',
-        '가져오기 원본 대기열 ID가 올바르지 않습니다.',
+        '가져오기 대기열 ID를 확인해 주세요.',
       );
     }
     final directory = await _directoryProvider();
@@ -377,7 +377,7 @@ class LocalStorageBundleBuilder {
     if (archiveBytes.length > BackupArchiveCodec.maxArchiveBytes) {
       throw const LocalStorageException(
         'local_archive_too_large',
-        '로컬 보관본이 10MB 제한을 넘었습니다.',
+        '이 기기 저장본이 10MB 제한을 넘었어요.',
       );
     }
     final archiveFingerprint = sha256.convert(archiveBytes).toString();
@@ -540,7 +540,7 @@ class FileSystemLocalStorageBackend implements LocalStorageBackend {
     } catch (_) {
       throw const LocalStorageException(
         'local_folder_not_writable',
-        '선택한 폴더에 저장할 수 없습니다. 다른 폴더를 선택해 주세요.',
+        '선택한 폴더에 저장할 수 없어요. 다른 폴더를 선택해 주세요.',
       );
     }
   }
@@ -567,7 +567,7 @@ class FileSystemLocalStorageBackend implements LocalStorageBackend {
         if (await target.exists()) {
           throw const LocalStorageException(
             'local_generation_conflict',
-            '같은 로컬 저장 세대가 이미 존재합니다. 다시 시도해 주세요.',
+            '같은 기기 저장본이 이미 있어요. 다시 시도해 주세요.',
           );
         }
         await temporary.rename(target.path);
@@ -618,7 +618,7 @@ class FileSystemLocalStorageBackend implements LocalStorageBackend {
       if (error is LocalStorageException) rethrow;
       throw const LocalStorageException(
         'local_write_failed',
-        '로컬 보관본을 저장하지 못했습니다. 폴더 연결을 확인해 주세요.',
+        '이 기기 저장본을 저장하지 못했어요. 폴더 연결을 확인해 주세요.',
       );
     }
   }
@@ -682,7 +682,7 @@ class FileSystemLocalStorageBackend implements LocalStorageBackend {
     if (sha256.convert(bytes).toString() != sha256Hex) {
       throw const LocalStorageException(
         'local_import_sha_mismatch',
-        '가져오기 원본의 무결성 확인에 실패했습니다.',
+        '가져올 원본 파일이 손상되지 않았는지 확인하지 못했어요.',
       );
     }
     final root = _storageRoot(location);
@@ -730,7 +730,7 @@ class FileSystemLocalStorageBackend implements LocalStorageBackend {
         location.locationId.trim().isEmpty) {
       throw const LocalStorageException(
         'local_location_invalid',
-        '로컬 보관 폴더 정보가 올바르지 않습니다.',
+        '이 기기 저장 폴더 정보를 확인해 주세요.',
       );
     }
     final selected = Directory(location.locationId).absolute;
@@ -751,14 +751,14 @@ class FileSystemLocalStorageBackend implements LocalStorageBackend {
         )) {
       throw const LocalStorageException(
         'local_path_invalid',
-        '로컬 저장 파일 경로가 올바르지 않습니다.',
+        '이 기기 저장 파일의 경로를 확인해 주세요.',
       );
     }
     final resolved = path.normalize(path.joinAll([root.path, ...segments]));
     if (!path.isWithin(root.path, resolved)) {
       throw const LocalStorageException(
         'local_path_outside_root',
-        '로컬 저장 폴더 밖의 경로는 사용할 수 없습니다.',
+        '이 기기 저장 폴더 밖의 경로는 쓸 수 없어요.',
       );
     }
     return File(resolved);
@@ -774,7 +774,7 @@ class FileSystemLocalStorageBackend implements LocalStorageBackend {
         sha256.convert(bytes).toString() != expectedSha256) {
       throw const LocalStorageException(
         'local_write_verification_failed',
-        '기록한 로컬 파일의 무결성 확인에 실패했습니다.',
+        '기록한 기기 저장 파일이 손상되지 않았는지 확인하지 못했어요.',
       );
     }
   }
@@ -871,7 +871,7 @@ class AndroidSafLocalStorageBackend implements LocalStorageBackend {
     } on PlatformException catch (error) {
       throw LocalStorageException(
         error.code,
-        error.message ?? '선택한 Android 폴더 권한을 확인할 수 없습니다.',
+        error.message ?? '선택한 Android 폴더의 권한을 확인할 수 없어요.',
       );
     }
   }
@@ -896,7 +896,7 @@ class AndroidSafLocalStorageBackend implements LocalStorageBackend {
     } on PlatformException catch (error) {
       throw LocalStorageException(
         error.code,
-        error.message ?? 'Android 로컬 보관본을 저장하지 못했습니다.',
+        error.message ?? 'Android 기기 저장본을 저장하지 못했어요.',
       );
     }
   }
@@ -910,7 +910,7 @@ class AndroidSafLocalStorageBackend implements LocalStorageBackend {
     } on PlatformException catch (error) {
       throw LocalStorageException(
         error.code,
-        error.message ?? 'Android 로컬 보관본을 읽지 못했습니다.',
+        error.message ?? 'Android 기기 저장본을 읽지 못했어요.',
       );
     }
   }
@@ -925,7 +925,7 @@ class AndroidSafLocalStorageBackend implements LocalStorageBackend {
     } on PlatformException catch (error) {
       throw LocalStorageException(
         error.code,
-        error.message ?? 'Android 로컬 보관본을 확인하지 못했습니다.',
+        error.message ?? 'Android 기기 저장본을 확인하지 못했어요.',
       );
     }
   }
@@ -948,7 +948,7 @@ class AndroidSafLocalStorageBackend implements LocalStorageBackend {
       if (raw == null) {
         throw const LocalStorageException(
           'local_import_archive_failed',
-          '가져오기 원본을 로컬 폴더에 보관하지 못했습니다.',
+          '가져올 원본 파일을 이 기기의 폴더에 보관하지 못했어요.',
         );
       }
       return LocalImportArchiveResult(
@@ -958,7 +958,7 @@ class AndroidSafLocalStorageBackend implements LocalStorageBackend {
     } on PlatformException catch (error) {
       throw LocalStorageException(
         error.code,
-        error.message ?? '가져오기 원본을 Android 폴더에 보관하지 못했습니다.',
+        error.message ?? '가져올 원본 파일을 Android 폴더에 보관하지 못했어요.',
       );
     }
   }
@@ -980,7 +980,7 @@ class AndroidSafLocalStorageBackend implements LocalStorageBackend {
     if (locationId.isEmpty || displayName.isEmpty) {
       throw const LocalStorageException(
         'local_picker_invalid_result',
-        '선택한 Android 폴더 정보를 읽지 못했습니다.',
+        '선택한 Android 폴더 정보를 읽지 못했어요.',
       );
     }
     return LocalStorageLocation(
@@ -996,7 +996,7 @@ Map<String, Object?> _decodeManifest(List<int> bytes) {
   if (raw is! Map) {
     throw const LocalStorageException(
       'local_manifest_invalid',
-      '로컬 manifest 형식이 올바르지 않습니다.',
+      '이 기기의 manifest 파일 형식을 확인해 주세요.',
     );
   }
   final manifest = Map<String, Object?>.from(raw);
@@ -1041,7 +1041,7 @@ Future<Uint8List> _readFileBounded(
   if (raw is! Map) {
     throw const LocalStorageException(
       'local_archive_missing',
-      '로컬 보관본 항목이 없습니다.',
+      '이 기기 저장본 항목이 없어요.',
     );
   }
   final relativePath = raw['relativePath'];
@@ -1050,7 +1050,7 @@ Future<Uint8List> _readFileBounded(
   if (relativePath is! String || fingerprint is! String || byteLength is! num) {
     throw const LocalStorageException(
       'local_manifest_entry_invalid',
-      '로컬 manifest 항목이 올바르지 않습니다.',
+      '이 기기의 manifest 항목을 확인해 주세요.',
     );
   }
   return (

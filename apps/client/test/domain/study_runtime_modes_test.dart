@@ -90,7 +90,7 @@ void main() {
       );
 
       expect(decision.level, LiveDifficultyLevel.supportive);
-      expect(decision.reason, contains('정확도'));
+      expect(decision.reason, contains('정답률'));
     });
 
     test('fast hint-free success moves to challenge mode', () {

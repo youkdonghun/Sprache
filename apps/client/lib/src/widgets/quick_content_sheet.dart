@@ -2893,7 +2893,7 @@ class _TemplateNameDialogState extends State<_TemplateNameDialog> {
           final normalized = value?.trim() ?? '';
           if (normalized.isEmpty) return '템플릿 이름을 입력해 주세요.';
           if (normalized.runes.length > 40) {
-            return '템플릿 이름은 40자 이하여야 합니다.';
+            return '템플릿 이름은 40자 이내로 적어 주세요.';
           }
           return null;
         },

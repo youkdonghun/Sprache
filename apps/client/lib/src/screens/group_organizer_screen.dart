@@ -2270,7 +2270,7 @@ class _GroupNameDialogState extends State<_GroupNameDialog> {
         ' ',
       );
       if (description.runes.length > 120) {
-        throw const FormatException('학습 그룹 설명은 120자 이하여야 합니다.');
+        throw const FormatException('학습 그룹 설명은 120자 이내로 적어 주세요.');
       }
       Navigator.pop(
         context,

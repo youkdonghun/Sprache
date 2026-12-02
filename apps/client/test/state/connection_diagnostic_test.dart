@@ -194,7 +194,7 @@ void main() {
       expect(controller.state.phase, ConnectionPhase.failed);
       expect(controller.state.runtimeReady, isFalse);
       expect(controller.state.userInitiatedOperation, isFalse);
-      expect(controller.state.diagnostic?.message, contains('로컬 변경은 유지'));
+      expect(controller.state.diagnostic?.message, contains('이 기기의 변경 내용은 보관'));
       expect(controller.state.diagnostic?.retryable, isTrue);
       expect(service.pullCalls, 0);
       expect(service.pushCalls, 0);
@@ -236,7 +236,7 @@ void main() {
 
     final diagnostic = controller.state.diagnostic;
     expect(diagnostic?.code, 'GOOGLE-TOKEN-EXCHANGE-400-INVALID-REQUEST');
-    expect(diagnostic?.message, contains('Google 토큰 교환 설정'));
+    expect(diagnostic?.message, contains('Google 로그인 설정'));
     expect(diagnostic?.message, isNot(contains('desktop-client-secret')));
     expect(diagnostic?.clipboardText, isNot(contains('desktop-client-secret')));
     expect(diagnostic?.retryable, isFalse);
@@ -257,8 +257,8 @@ void main() {
     final diagnostic = controller.state.diagnostic!;
     expect(controller.state.phase, ConnectionPhase.failed);
     expect(diagnostic.code, 'NETWORK-CONNECTION-INTERRUPTED');
-    expect(diagnostic.message, contains('인터넷 연결이 중간에 끊겨'));
-    expect(diagnostic.message, contains('로컬 데이터'));
+    expect(diagnostic.message, contains('인터넷 연결이 끊겨'));
+    expect(diagnostic.message, contains('이 기기의 데이터'));
     expect(diagnostic.message, isNot(contains('ClientException')));
     expect(diagnostic.message, isNot(contains('googleapis.com')));
     expect(diagnostic.detail, 'ClientException');
@@ -323,7 +323,7 @@ void main() {
       expect(quota.code, 'DRIVE-QUOTA-EXCEEDED');
       expect(quota.reconnectRequired, isFalse);
       expect(quota.retryable, isFalse);
-      expect(quota.message, contains('저장공간'));
+      expect(quota.message, contains('저장 공간'));
 
       final missing = await diagnose(
         const DriveRequestException(

@@ -155,7 +155,7 @@ ContentValidationIssue? inspectReadingFormat(
       if (withoutUmlautShortcut.contains(':')) {
         return error(
           'pinyin_umlaut_format',
-          '병음의 콜론 표기는 u:에만 사용할 수 있습니다. 가능하면 ü를 사용하세요.',
+          '병음에서 콜론은 u:에만 쓸 수 있어요. 가능하면 ü를 사용하세요.',
         );
       }
       if (hasToneNumber) {
@@ -231,7 +231,7 @@ class LearningContentValidator {
       _error(issues, 'subject_id_format', 'subjectId', error.message);
     }
     if (item.id.contains(RegExp(r'[\x00-\x20]'))) {
-      _error(issues, 'id_format', 'id', 'ID에는 공백이나 제어 문자를 사용할 수 없습니다.');
+      _error(issues, 'id_format', 'id', 'ID에는 공백이나 제어 문자를 쓸 수 없어요.');
     }
     _requiredLength(
       issues,
@@ -241,14 +241,14 @@ class LearningContentValidator {
       max: 600,
     );
     if (item.translations.isEmpty) {
-      _error(issues, 'translation_required', 'translations', '한국어 뜻이 필요합니다.');
+      _error(issues, 'translation_required', 'translations', '한국어 뜻을 입력해 주세요.');
     }
     if (item.translations.length > 20) {
       _error(
         issues,
         'translation_limit',
         'translations',
-        '뜻은 항목당 20개까지 저장할 수 있습니다.',
+        '뜻은 항목당 20개까지 저장할 수 있어요.',
       );
     }
     for (final translation in item.translations) {
@@ -265,7 +265,7 @@ class LearningContentValidator {
         issues,
         'answer_required',
         'acceptedAnswers',
-        '허용 정답이 한 개 이상 필요합니다.',
+        '허용할 정답을 한 개 이상 입력해 주세요.',
       );
     }
     if (item.acceptedAnswers.length > 50) {
@@ -273,16 +273,11 @@ class LearningContentValidator {
         issues,
         'answer_limit',
         'acceptedAnswers',
-        '허용 정답은 항목당 50개까지 저장할 수 있습니다.',
+        '허용 정답은 항목당 50개까지 저장할 수 있어요.',
       );
     }
     if (item.readings.length > 8) {
-      _error(
-        issues,
-        'reading_limit',
-        'readings',
-        '읽기 표기는 항목당 8개까지 저장할 수 있습니다.',
-      );
+      _error(issues, 'reading_limit', 'readings', '읽기 표기는 항목당 8개까지 저장할 수 있어요.');
     }
     for (final reading in item.readings) {
       if (!profile.readingSchemes.contains(reading.scheme)) {
@@ -290,7 +285,7 @@ class LearningContentValidator {
           issues,
           'reading_scheme',
           'readings',
-          '${item.learningLanguage.koreanName}에서는 ${reading.scheme.name} 읽기 표기를 사용할 수 없습니다.',
+          '${item.learningLanguage.koreanName}에서는 ${reading.scheme.name} 읽기 표기를 쓸 수 없어요.',
         );
       }
       _requiredLength(
@@ -306,14 +301,14 @@ class LearningContentValidator {
       }
     }
     if (item.tags.length > 24) {
-      _error(issues, 'tag_limit', 'tags', '태그는 항목당 24개까지 저장할 수 있습니다.');
+      _error(issues, 'tag_limit', 'tags', '태그는 항목당 24개까지 저장할 수 있어요.');
     }
     if (item.sentenceTokens.length > 200) {
       _error(
         issues,
         'token_limit',
         'sentenceTokens',
-        '문장 토큰은 항목당 200개까지 저장할 수 있습니다.',
+        '문장 토큰은 항목당 200개까지 저장할 수 있어요.',
       );
     }
     if (item.level.length > 30) {
@@ -398,7 +393,7 @@ class LearningContentValidator {
         issues,
         'capability_required',
         'capabilities',
-        '사용 가능한 학습 방식이 한 개 이상 필요합니다.',
+        '사용할 학습 방식을 한 개 이상 선택해 주세요.',
       );
     }
 
@@ -408,7 +403,7 @@ class LearningContentValidator {
           issues,
           'word_tokens',
           'sentenceTokens',
-          '단어 항목에는 문장 배열 토큰을 넣을 수 없습니다.',
+          '단어 항목에는 문장 배열 토큰을 넣을 수 없어요.',
         );
       }
       if (item.capabilities.contains(ExerciseCapability.sentenceOrder) ||
@@ -417,7 +412,7 @@ class LearningContentValidator {
           issues,
           'word_capability',
           'capabilities',
-          '단어 항목에는 문장 배열이나 문장 빈칸 방식을 사용할 수 없습니다.',
+          '단어 항목에서는 문장 배열이나 문장 빈칸 문제를 만들 수 없어요.',
         );
       }
       if (item.partOfSpeech == null) {
@@ -425,7 +420,7 @@ class LearningContentValidator {
           issues,
           'part_of_speech_missing',
           'partOfSpeech',
-          '같은 철자의 다른 용법을 구분하려면 품사를 지정하는 것이 좋습니다.',
+          '품사를 지정하면 같은 철자의 다른 쓰임을 구분하기 쉬워요.',
         );
       }
     } else {
@@ -434,7 +429,7 @@ class LearningContentValidator {
           issues,
           'sentence_part_of_speech',
           'partOfSpeech',
-          '문장 항목에는 품사를 지정할 수 없습니다.',
+          '문장 항목에는 품사를 지정할 수 없어요.',
         );
       }
       final usesTokenExercise =
@@ -446,7 +441,7 @@ class LearningContentValidator {
             issues,
             'sentence_tokens_required',
             'sentenceTokens',
-            '문장 배열 학습에는 두 개 이상의 명시적 토큰이 필요합니다.',
+            '문장 배열 학습에는 문장 조각을 두 개 이상 직접 지정해 주세요.',
           );
         } else if (_comparable(item.sentenceTokens.join()) !=
             _comparable(item.text)) {
@@ -454,7 +449,7 @@ class LearningContentValidator {
             issues,
             'sentence_tokens_mismatch',
             'sentenceTokens',
-            '문장 토큰을 합친 결과가 학습 문장과 일치하지 않습니다.',
+            '문장 조각을 합친 결과가 학습 문장과 달라요. 문장 조각을 확인해 주세요.',
           );
         }
       }
@@ -465,7 +460,7 @@ class LearningContentValidator {
         issues,
         'reading_missing',
         'readings',
-        '${item.learningLanguage.koreanName} 발음 학습을 위해 읽기 표기를 추가하는 것이 좋습니다.',
+        '${item.learningLanguage.koreanName} 발음 학습에 도움이 되도록 읽기 표기를 추가해 보세요.',
       );
     }
     if (item.translations.isNotEmpty &&
@@ -474,7 +469,7 @@ class LearningContentValidator {
         issues,
         'translation_same_as_text',
         'translations',
-        '학습 표현과 한국어 뜻이 같습니다. 번역을 다시 확인해 주세요.',
+        '학습 표현과 한국어 뜻이 같아요. 번역을 다시 확인해 주세요.',
       );
     }
 
@@ -604,7 +599,7 @@ class LearningContentValidator {
     required int max,
   }) {
     if (value.isEmpty) {
-      _error(issues, '${field}_required', field, '$label이 비어 있습니다.');
+      _error(issues, '${field}_required', field, '필수 항목을 입력해 주세요: $label');
     } else if (value.runes.length > max) {
       _error(issues, '${field}_length', field, '$label은 $max자 이하여야 합니다.');
     }

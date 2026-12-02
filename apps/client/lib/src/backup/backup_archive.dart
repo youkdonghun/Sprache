@@ -138,7 +138,7 @@ class BackupArchiveCodec {
     try {
       json = Map<String, Object?>.from(decoded);
     } catch (_) {
-      throw const BackupArchiveException('백업 키 형식이 올바르지 않습니다.', path: r'$');
+      throw const BackupArchiveException('백업 키의 형식을 확인해 주세요.', path: r'$');
     }
     return validate(json);
   }
@@ -161,7 +161,7 @@ class BackupArchiveCodec {
         .toList();
     if (missing.isNotEmpty) {
       throw BackupArchiveException(
-        '필수 항목이 없습니다: ${missing.join(', ')}',
+        '필수 항목이 없어요: ${missing.join(', ')}',
         path: r'$',
       );
     }
@@ -200,7 +200,7 @@ class BackupArchiveCodec {
     final exportedAt = _date(json['exportedAt']);
     if (exportedAt == null) {
       throw const BackupArchiveException(
-        'ISO 8601 내보내기 시각이 필요합니다.',
+        'ISO 8601 형식의 내보내기 시각을 입력해 주세요.',
         path: r'$.exportedAt',
       );
     }
@@ -212,7 +212,7 @@ class BackupArchiveCodec {
         .firstOrNull;
     if (selectedLanguage == null) {
       throw const BackupArchiveException(
-        '지원하는 학습 언어 코드가 필요합니다.',
+        '지원하는 학습 언어 코드를 입력해 주세요.',
         path: r'$.profile.selectedLanguage',
       );
     }
@@ -226,7 +226,7 @@ class BackupArchiveCodec {
     }
     if (rawSessions.length > maxSessions) {
       throw const BackupArchiveException(
-        '학습 기록은 최대 5,000개까지 복원할 수 있습니다.',
+        '학습 기록은 최대 5,000개까지 복원할 수 있어요.',
         path: r'$.sessions',
       );
     }
@@ -241,7 +241,7 @@ class BackupArchiveCodec {
       final rawJourney = sessionJson['journey'];
       if (rawJourney is List<Object?> && rawJourney.length > 1000) {
         throw BackupArchiveException(
-          '한 학습 기록의 여정은 최대 1,000개까지 허용됩니다.',
+          '한 학습 기록의 세부 항목은 최대 1,000개까지 복원할 수 있어요.',
           path: '$path.journey',
         );
       }
@@ -249,7 +249,7 @@ class BackupArchiveCodec {
       try {
         session = StudySessionSummary.fromJson(sessionJson);
       } on FormatException {
-        throw BackupArchiveException('학습 기록 필드 형식이 올바르지 않습니다.', path: path);
+        throw BackupArchiveException('학습 기록 필드의 형식을 확인해 주세요.', path: path);
       }
       if (session.sessionId.runes.length > 160) {
         throw BackupArchiveException(
@@ -265,13 +265,13 @@ class BackupArchiveCodec {
       }
       if (session.endedAt.isBefore(session.startedAt)) {
         throw BackupArchiveException(
-          '종료 시각은 시작 시각보다 빠를 수 없습니다.',
+          '종료 시각은 시작 시각보다 빠를 수 없어요.',
           path: '$path.endedAt',
         );
       }
       if (!sessionIds.add(session.sessionId)) {
         throw BackupArchiveException(
-          '같은 세션 ID가 두 번 포함되어 있습니다.',
+          '같은 학습 기록 ID가 두 번 들어 있어요.',
           path: '$path.sessionId',
         );
       }
@@ -312,7 +312,7 @@ class BackupArchiveCodec {
     try {
       return Map<String, Object?>.from(raw);
     } catch (_) {
-      throw BackupArchiveException('객체 키 형식이 올바르지 않습니다.', path: path);
+      throw BackupArchiveException('객체 키의 형식을 확인해 주세요.', path: path);
     }
   }
 

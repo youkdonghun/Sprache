@@ -35,13 +35,13 @@ extension StudyModeAnswerDirectionSupport on StudyMode {
   };
 
   String get answerDirectionExplanation => switch (this) {
-    StudyMode.meaning => '뜻 고르기는 외국어에서 한국어 방향으로 고정됩니다.',
-    StudyMode.production => '직접 쓰기는 한국어에서 외국어 방향으로 고정됩니다.',
-    StudyMode.cloze => '문장 빈칸은 원문의 빈칸을 채우는 방식으로 고정됩니다.',
-    StudyMode.sentenceOrder => '문장 배열은 뜻을 보고 원문을 만드는 방식으로 고정됩니다.',
-    StudyMode.listening => '듣고 쓰기는 들은 외국어를 그대로 입력하는 방식으로 고정됩니다.',
-    StudyMode.pronunciation => '발음 따라하기는 목표 외국어를 듣고 말하는 방식으로 고정됩니다.',
-    _ => '이번 세션에서 문제와 정답의 언어 방향을 선택할 수 있습니다.',
+    StudyMode.meaning => '외국어 표현을 보고 한국어 뜻을 골라요.',
+    StudyMode.production => '한국어 뜻을 보고 외국어 표현을 직접 써요.',
+    StudyMode.cloze => '원문의 빈칸에 알맞은 말을 넣어요.',
+    StudyMode.sentenceOrder => '뜻을 보고 낱말을 배열해 원문을 만들어요.',
+    StudyMode.listening => '외국어 표현을 듣고 그대로 써요.',
+    StudyMode.pronunciation => '외국어 표현을 듣고 따라 말해요.',
+    _ => '이번 학습에서 문제와 정답의 언어 방향을 고를 수 있어요.',
   };
 }
 
@@ -53,8 +53,8 @@ extension StudyGradingStrictnessLabel on StudyGradingStrictness {
   };
 
   String get description => switch (this) {
-    StudyGradingStrictness.lenient => '문장부호와 한 글자 오타를 허용합니다.',
-    StudyGradingStrictness.balanced => '입력형 문제만 긴 답의 한 글자 오타를 허용합니다.',
+    StudyGradingStrictness.lenient => '문장부호와 한 글자 오타를 허용해요.',
+    StudyGradingStrictness.balanced => '입력형 문제의 긴 답에서 한 글자 오타를 허용해요.',
     StudyGradingStrictness.strict => '문장부호를 포함해 정확히 일치해야 합니다.',
   };
 
@@ -77,8 +77,8 @@ extension PracticeInputProfileLabel on PracticeInputProfile {
   };
 
   String get description => switch (this) {
-    PracticeInputProfile.standard => '컴팩트한 조작과 설정된 자동 넘김을 사용합니다.',
-    PracticeInputProfile.accessible => '큰 버튼, 수동 넘김, 시간 제한 없는 게임을 사용합니다.',
+    PracticeInputProfile.standard => '작은 조작 버튼을 쓰고 설정에 따라 자동으로 넘겨요.',
+    PracticeInputProfile.accessible => '큰 버튼을 쓰고 직접 넘겨요. 게임 시간 제한도 없어요.',
   };
 
   double get minimumControlHeight =>

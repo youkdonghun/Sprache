@@ -40,7 +40,7 @@ class ExamConfiguration {
         passScore == null ||
         passScore < 1 ||
         passScore > 100) {
-      throw const FormatException('시험 설정이 올바르지 않습니다.');
+      throw const FormatException('시험 설정을 확인해 주세요.');
     }
     return ExamConfiguration(
       questionCount: questionCount,
@@ -109,8 +109,8 @@ extension LiveDifficultyLevelLabel on LiveDifficultyLevel {
 
   String get explanation => switch (this) {
     LiveDifficultyLevel.supportive => '선택지를 줄이고 회상 단계를 낮춥니다.',
-    LiveDifficultyLevel.standard => '현재 세션의 기본 난이도를 유지합니다.',
-    LiveDifficultyLevel.challenge => '선택지를 늘리고 직접 회상하는 문제를 우선합니다.',
+    LiveDifficultyLevel.standard => '이번 학습은 기본 난이도로 이어가요.',
+    LiveDifficultyLevel.challenge => '선택지를 늘리고 직접 떠올리는 문제를 먼저 풀어요.',
   };
 
   int choiceCountFor(int configuredCount) => switch (this) {
@@ -153,7 +153,7 @@ class LiveDifficultyEngine {
     if (manualLock != null) {
       return LiveDifficultyDecision(
         level: manualLock,
-        reason: '사용자가 ${manualLock.koreanLabel} 난이도로 고정했습니다.',
+        reason: '${manualLock.koreanLabel} 난이도로 고정했어요.',
       );
     }
     final recent = attempts.toList(growable: false);
@@ -163,7 +163,7 @@ class LiveDifficultyEngine {
     if (window.length < 3) {
       return const LiveDifficultyDecision(
         level: LiveDifficultyLevel.standard,
-        reason: '초기 3문항은 균형 난이도로 측정합니다.',
+        reason: '처음 3문제는 기본 난이도로 풀어요.',
       );
     }
     final correct = window.where((attempt) => attempt.correct).length;
@@ -182,14 +182,14 @@ class LiveDifficultyEngine {
       return LiveDifficultyDecision(
         level: LiveDifficultyLevel.supportive,
         reason:
-            '최근 ${window.length}문항 정확도 ${(accuracy * 100).round()}%를 반영해 한 단계 낮춰습니다.',
+            '최근 ${window.length}문제 정답률 ${(accuracy * 100).round()}%에 맞춰 난이도를 한 단계 낮췄어요.',
       );
     }
     final hintFree = window.every((attempt) => !attempt.usedHint);
     if (accuracy >= 0.85 && averageMs <= 8000 && hintFree) {
       return LiveDifficultyDecision(
         level: LiveDifficultyLevel.challenge,
-        reason: '최근 ${window.length}문항을 빠르고 정확하게 풀어 한 단계 높였습니다.',
+        reason: '최근 ${window.length}문제를 빠르고 정확하게 풀어 난이도를 한 단계 높였어요.',
       );
     }
     return LiveDifficultyDecision(

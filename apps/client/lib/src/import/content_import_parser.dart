@@ -156,10 +156,10 @@ class ContentImportParser {
         .map((value) => value.toString().trim().replaceFirst('\uFEFF', ''))
         .toList();
     if (headers.any((header) => header.isEmpty)) {
-      throw const FormatException('CSV 헤더 이름은 비어 있을 수 없습니다.');
+      throw const FormatException('CSV의 제목 행에 빈 이름이 있어요. 열 이름을 입력해 주세요.');
     }
     if (headers.toSet().length != headers.length) {
-      throw const FormatException('CSV에 중복된 헤더 이름이 있습니다.');
+      throw const FormatException('CSV의 제목 행에 같은 열 이름이 두 번 있어요.');
     }
     final parsedRows = <_ImportRow>[];
     final effectiveMapping = columnMapping.isEmpty
@@ -229,10 +229,10 @@ class ContentImportParser {
           .map((value) => value.trim().replaceFirst('\uFEFF', ''))
           .toList(growable: false);
       if (headers.any((header) => header.isEmpty)) {
-        throw FormatException('${sheet.name} 시트의 헤더 이름은 비어 있을 수 없습니다.');
+        throw FormatException('${sheet.name} 시트의 제목 행에 빈 열 이름이 있어요.');
       }
       if (headers.toSet().length != headers.length) {
-        throw FormatException('${sheet.name} 시트에 중복된 헤더 이름이 있습니다.');
+        throw FormatException('${sheet.name} 시트의 제목 행에 같은 열 이름이 두 번 있어요.');
       }
       final effectiveMapping = columnMapping.isEmpty
           ? mapper.suggest(headers)
@@ -240,7 +240,7 @@ class ContentImportParser {
       final missing = mapper.missingRequired(effectiveMapping);
       if (missing.isNotEmpty) {
         throw FormatException(
-          '${sheet.name} 시트에서 ${missing.map((field) => field.label).join('·')} 열을 찾지 못했습니다.',
+          '${sheet.name} 시트에서 ${missing.map((field) => field.label).join('·')} 열을 찾지 못했어요.',
         );
       }
       final parsedRows = <_ImportRow>[];
@@ -272,8 +272,8 @@ class ContentImportParser {
     }
     throw FormatException(
       sheetName == null
-          ? '엑셀에서 term(표현)과 meaning(뜻) 헤더가 있는 시트를 찾지 못했습니다.'
-          : '선택한 “$sheetName” 시트에서 문제와 정답 헤더를 찾지 못했습니다.',
+          ? 'Excel에서 term(표현)과 meaning(뜻) 열이 있는 시트를 찾지 못했어요.'
+          : '선택한 “$sheetName” 시트에서 문제와 정답 열을 찾지 못했어요.',
     );
   }
 
@@ -544,7 +544,7 @@ class ContentImportParser {
         issues.add(
           ImportIssue(
             row: rowNumber,
-            message: '$label은 예문과 예문 뜻을 모두 입력해야 문장 학습 항목으로 추가됩니다.',
+            message: '$label에 예문과 예문 뜻을 모두 입력하면 문장 학습 항목으로 추가해요.',
           ),
         );
         return;
@@ -742,11 +742,11 @@ class ContentImportParser {
     final text = _string(row, ['term', 'text', 'en', 'foreign']);
     final rawMeaning = _string(row, ['meaning', 'translation', 'ko']);
     if (text.isEmpty) {
-      throw const FormatException('학습할 외국어 텍스트가 비어 있습니다.');
+      throw const FormatException('학습할 외국어 표현을 입력해 주세요.');
     }
     final meanings = _splitMeanings(rawMeaning);
     if (meanings.isEmpty) {
-      throw const FormatException('한국어 뜻이 비어 있습니다.');
+      throw const FormatException('한국어 뜻을 입력해 주세요.');
     }
     final routeDistributionKey = distributionKey?.trim() ?? '';
     final rawDistributionKey = routeDistributionKey.isNotEmpty
@@ -808,7 +808,7 @@ class ContentImportParser {
     ]);
     if (genericReading.isNotEmpty && language == LanguageTag.korean) {
       throw FormatException(
-        '${language.koreanName} 학습 항목에는 별도 읽기 표기가 필요하지 않습니다.',
+        '${language.koreanName} 학습 항목에는 별도 읽기 표기가 필요하지 않아요.',
       );
     }
     final effectiveKana = kana.isNotEmpty
@@ -1128,11 +1128,11 @@ class ContentImportParser {
     required String target,
   }) => switch (language) {
     LanguageTag.japanese =>
-      '$target의 한자 발음을 추측하지 않았습니다. kana 또는 romaji를 추가하면 '
-          '한국어 읽기를 자동으로 보완할 수 있습니다. 기기 음성 재생은 계속 사용할 수 있습니다.',
+      '$target의 한자 발음을 추측하지 않았어요. kana 또는 romaji를 추가하면 '
+          '한국어 읽기를 보완할 수 있어요. 기기 음성은 계속 재생할 수 있어요.',
     LanguageTag.simplifiedChinese =>
-      '$target의 한자 발음을 추측하지 않았습니다. pinyin을 추가하면 '
-          '한국어 읽기를 자동으로 보완할 수 있습니다. 기기 음성 재생은 계속 사용할 수 있습니다.',
+      '$target의 한자 발음을 추측하지 않았어요. pinyin을 추가하면 '
+          '한국어 읽기를 보완할 수 있어요. 기기 음성은 계속 재생할 수 있어요.',
     _ => '',
   };
 
