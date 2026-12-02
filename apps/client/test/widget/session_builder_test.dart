@@ -172,7 +172,7 @@ void main() {
       );
 
       expect(notifications.permissionRequests, 1);
-      expect(find.textContaining('기기 알림을 저장했습니다'), findsOneWidget);
+      expect(find.textContaining('기기 알림을 저장했어요'), findsOneWidget);
       expect(tester.takeException(), isNull);
     } finally {
       debugDefaultTargetPlatformOverride = null;

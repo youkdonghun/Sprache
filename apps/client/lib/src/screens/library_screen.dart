@@ -1272,7 +1272,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
           _selectedForGroup.clear();
           _selectionAnchorId = null;
         });
-        _showLibraryMessage('선택을 해제했습니다. 한 번 더 뒤로 가면 화면을 닫습니다.');
+        _showLibraryMessage('선택을 해제했어요. 한 번 더 뒤로 가면 화면이 닫혀요.');
       },
       child: CallbackShortcuts(
         bindings: {
@@ -1311,7 +1311,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
         initialValue: '',
         confirmLabel: '저장',
         hintText: '예: 여행 명사 복습',
-        helperText: '자료가 바뀌면 조건에 맞는 목록도 자동으로 갱신됩니다.',
+        helperText: '자료가 바뀌면 조건에 맞는 목록도 자동으로 바뀌어요.',
       ),
     );
     final name = rawName?.trim() ?? '';
@@ -1346,7 +1346,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                 },
         );
     await controller.upsertSmartCollection(definition);
-    if (mounted) _showLibraryMessage('“$name” 스마트 컬렉션을 저장했습니다.');
+    if (mounted) _showLibraryMessage('“$name” 스마트 컬렉션을 저장했어요.');
   }
 
   Future<void> _openDuplicateRepair(DuplicateRepairCatalog catalog) async {
@@ -1366,7 +1366,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
       result = await controller.mergeDuplicateCustomItems(request);
     } on Object {
       if (mounted) {
-        _showLibraryMessage('자료가 변경되어 합치지 못했습니다. 목록을 다시 확인해 주세요.');
+        _showLibraryMessage('자료가 바뀌어 합치지 못했어요. 목록을 다시 확인해 주세요.');
       }
       return;
     }
@@ -1448,7 +1448,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
     await ref
         .read(appControllerProvider.notifier)
         .deleteSmartCollection(collection.id);
-    if (mounted) _showLibraryMessage('“${collection.name}” 컬렉션을 삭제했습니다.');
+    if (mounted) _showLibraryMessage('“${collection.name}” 컬렉션을 삭제했어요.');
   }
 
   Future<void> _toggleSmartCollectionPin(
@@ -1479,21 +1479,19 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
     switch (action.type) {
       case _TrashActionType.restore:
         final restored = await controller.restoreTrashEntry(action.entryId!);
-        if (mounted) _showLibraryMessage('$restored개 자료를 복원했습니다.');
+        if (mounted) _showLibraryMessage('$restored개 자료를 복원했어요.');
       case _TrashActionType.restoreAll:
         var restored = 0;
         for (final entry in entries) {
           restored += await controller.restoreTrashEntry(entry.entryId);
         }
-        if (mounted) _showLibraryMessage('$restored개 자료를 복원했습니다.');
+        if (mounted) _showLibraryMessage('$restored개 자료를 복원했어요.');
       case _TrashActionType.empty:
         final confirmed = await showDialog<bool>(
           context: context,
           builder: (context) => AlertDialog(
             title: const Text('휴지통 비우기'),
-            content: const Text(
-              '모든 학습 주제의 휴지통 자료를 영구 삭제합니다. 이 작업은 되돌릴 수 없습니다.',
-            ),
+            content: const Text('모든 학습 주제의 휴지통 자료를 영구 삭제해요. 이 작업은 되돌릴 수 없어요.'),
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(context, false),
@@ -1509,7 +1507,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
         );
         if (confirmed != true || !mounted) return;
         await controller.emptyTrash();
-        if (mounted) _showLibraryMessage('휴지통을 비웠습니다.');
+        if (mounted) _showLibraryMessage('휴지통을 비웠어요.');
     }
   }
 
@@ -1524,7 +1522,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
     if (correction == null || !mounted) return;
     await controller.upsertContentCorrection(correction);
     if (mounted) {
-      _showLibraryMessage('원본은 유지하고 이 기기의 교정 메모를 저장했습니다.');
+      _showLibraryMessage('원본은 그대로 두고 이 기기에 교정 메모를 저장했어요.');
     }
   }
 
@@ -1674,7 +1672,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
       ),
     );
     if (!mounted || savedCount == null) return;
-    _showLibraryMessage('$savedCount개 자료를 내 편집본으로 저장했어요. Drive 동기화에도 반영됩니다.');
+    _showLibraryMessage('$savedCount개 자료를 내 편집본으로 저장했어요. Drive 동기화에도 반영돼요.');
   }
 
   Future<void> _toggleSelectedFavorites() async {
@@ -1692,8 +1690,8 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
     }
     _showLibraryMessage(
       makeFavorite
-          ? '${items.length}개 자료를 저장한 표현에 추가했습니다.'
-          : '${items.length}개 자료의 저장 표시를 해제했습니다.',
+          ? '${items.length}개 자료를 저장한 표현에 추가했어요.'
+          : '${items.length}개 자료의 저장 표시를 해제했어요.',
     );
   }
 
@@ -1712,8 +1710,8 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
     }
     _showLibraryMessage(
       include
-          ? '${items.length}개 자료를 학습에 다시 포함했습니다.'
-          : '${items.length}개 자료를 학습에서 잠시 제외했습니다.',
+          ? '${items.length}개 자료를 학습에 다시 포함했어요.'
+          : '${items.length}개 자료를 학습에서 잠시 제외했어요.',
     );
   }
 
@@ -1761,8 +1759,8 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
     }
     if (!mounted) return;
     _showLibraryMessage(
-      '${items.length}개 사용자 자료에서 태그를 ${edit.remove ? '제거' : '추가'}했습니다.'
-      '${items.length == allSelected.length ? '' : ' 기본 언어팩은 변경하지 않았습니다.'}',
+      '${items.length}개 사용자 자료에서 태그를 ${edit.remove ? '제거' : '추가'}했어요.'
+      '${items.length == allSelected.length ? '' : ' 기본 언어팩은 그대로예요.'}',
     );
   }
 
@@ -1794,7 +1792,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
         bytes: bytes,
       );
       if (path != null && mounted) {
-        _showLibraryMessage('${items.length}개 자료를 내보냈습니다.');
+        _showLibraryMessage('${items.length}개 자료를 내보냈어요.');
         await _showExportCompletionActions(
           path: path,
           fileName: fileName,
@@ -1803,7 +1801,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
       }
     } catch (_) {
       if (mounted) {
-        _showLibraryMessage('내보내지 못했습니다. 저장 위치 권한을 확인해 주세요.');
+        _showLibraryMessage('내보내지 못했어요. 저장 위치 권한을 확인해 주세요.');
       }
     }
   }
@@ -1870,7 +1868,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
           }
         case PlatformCompletionAction.copyPath:
           await Clipboard.setData(ClipboardData(text: path));
-          if (mounted) _showLibraryMessage('파일 경로를 복사했습니다.');
+          if (mounted) _showLibraryMessage('파일 경로를 복사했어요.');
       }
     } on Object {
       if (mounted) _showLibraryMessage('선택한 작업을 열지 못했지만 파일은 저장되어 있어요.');
@@ -1884,7 +1882,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
         .map((item) => item.id)
         .toSet();
     if (customIds.isEmpty) {
-      _showLibraryMessage('삭제할 수 있는 사용자 자료가 선택되지 않았습니다.');
+      _showLibraryMessage('삭제할 수 있는 사용자 자료를 선택해 주세요.');
       return;
     }
     final confirmed = await showDialog<bool>(
@@ -1893,7 +1891,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
         title: const Text('선택한 사용자 자료 삭제'),
         content: Text(
           '${customIds.length}개를 휴지통으로 옮겨요.\n'
-          '기본 언어팩과 학습 기록은 그대로 남습니다.',
+          '기본 언어팩과 학습 기록은 그대로 남아요.',
         ),
         actions: [
           TextButton(
@@ -1941,7 +1939,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
     messenger.showSnackBar(
       SnackBar(
         content: Text(
-          message ?? '${batch.entries.length}개 사용자 자료를 휴지통으로 옮겼습니다.',
+          message ?? '${batch.entries.length}개 사용자 자료를 휴지통으로 옮겼어요.',
         ),
         duration: const Duration(seconds: 8),
         action: SnackBarAction(
@@ -1957,7 +1955,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
         .read(appControllerProvider.notifier)
         .restoreTrashBatch(batch.id);
     if (mounted) {
-      _showLibraryMessage('$restored개 자료를 복원했습니다.');
+      _showLibraryMessage('$restored개 자료를 복원했어요.');
     }
   }
 
@@ -2086,9 +2084,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
       }
     });
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text('선택한 표현을 “$group” 그룹에 ${copy ? '복사' : '이동'}했습니다.'),
-      ),
+      SnackBar(content: Text('선택한 표현을 “$group” 그룹에 ${copy ? '복사' : '이동'}했어요.')),
     );
   }
 
@@ -2166,7 +2162,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
       _groupSelectionMode = false;
     });
     final subject = controller.activeSubject;
-    _showLibraryMessage('$moved개 자료를 “${subject.name}” 주제로 이동했습니다.');
+    _showLibraryMessage('$moved개 자료를 “${subject.name}” 주제로 옮겼어요.');
   }
 
   void _showLibraryMessage(String message) {
@@ -2236,7 +2232,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
     setState(() => _groupFilter = nextName);
     ScaffoldMessenger.of(
       context,
-    ).showSnackBar(SnackBar(content: Text('$changed개 항목의 그룹 이름을 바꿨습니다.')));
+    ).showSnackBar(SnackBar(content: Text('$changed개 항목의 그룹 이름을 바꿨어요.')));
   }
 
   Future<void> _deleteSelectedGroup() async {
@@ -2251,8 +2247,8 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
       builder: (context) => AlertDialog(
         title: Text('‘$current’ 그룹 삭제'),
         content: Text(
-          '$itemCount개 단어·문장에서 이 그룹 표시만 제거합니다.\n'
-          '학습 항목과 진도는 삭제되지 않습니다.',
+          '$itemCount개 단어·문장에서 이 그룹 표시만 지워요.\n'
+          '학습 항목과 진도는 그대로예요.',
         ),
         actions: [
           TextButton(
@@ -2284,7 +2280,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
     });
     ScaffoldMessenger.of(
       context,
-    ).showSnackBar(SnackBar(content: Text('$changed개 항목에서 그룹 표시를 제거했습니다.')));
+    ).showSnackBar(SnackBar(content: Text('$changed개 항목에서 그룹 표시를 지웠어요.')));
   }
 
   Future<void> _startGroup(String group, {required bool memorize}) async {
@@ -2425,7 +2421,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
       builder: (context) => AlertDialog(
         title: const Text('기본 원본으로 되돌릴까요?'),
         content: Text(
-          '“${item.text}”의 내 편집본을 없애고 “${original.primaryTranslation}” 원본을 다시 사용합니다. 학습 기록과 즐겨찾기는 유지됩니다.',
+          '“${item.text}”의 내 편집본을 지우고 “${original.primaryTranslation}” 원본을 다시 사용해요. 학습 기록과 즐겨찾기는 그대로예요.',
         ),
         actions: [
           TextButton(
@@ -2451,7 +2447,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
         ref.read(connectionControllerProvider.notifier).syncAutomatically(),
       );
     }
-    _showLibraryMessage('기본 원본으로 되돌렸어요. 학습 기록은 그대로 유지됩니다.');
+    _showLibraryMessage('기본 원본으로 되돌렸어요. 학습 기록은 그대로예요.');
   }
 }
 
@@ -2878,9 +2874,7 @@ class _ContentCorrectionDialogState extends State<_ContentCorrectionDialog> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const Text(
-              '기본 언어팩 원본은 바꾸지 않습니다. 내 기기와 Drive 동기화 데이터에 교정 메모만 저장합니다.',
-            ),
+            const Text('기본 언어팩 원본은 그대로예요. 이 기기와 Drive에 교정 메모만 저장해요.'),
             const SizedBox(height: 12),
             DropdownButtonFormField<String>(
               key: const Key('content-correction-field'),
@@ -3085,7 +3079,7 @@ class _GroupQuizPresetSheet extends StatelessWidget {
               ),
               const SizedBox(height: 4),
               Text(
-                '$itemCount개 자료 중 원하는 길이와 방식을 고르면 바로 시작합니다.',
+                '$itemCount개 자료에서 학습 분량과 방식을 고르면 바로 시작해요.',
                 style: Theme.of(context).textTheme.bodyMedium,
               ),
               const SizedBox(height: 14),
@@ -4108,7 +4102,7 @@ class _DuplicateRepairSheet extends StatelessWidget {
                               '“${group.items[0].text}”와 '
                               '“${group.items[1].text}”는 같은 표현이 아니라 '
                               '비슷한 후보입니다. 선택한 대표 자료로 합치면 '
-                              '나머지 자료 ID와 학습 기록이 통합됩니다.',
+                              '나머지 자료 ID와 학습 기록을 합쳐요.',
                             ),
                             actions: [
                               TextButton(
@@ -4234,7 +4228,7 @@ class _DuplicateGroupEditorState extends State<_DuplicateGroupEditor> {
                       '${widget.group.items[0].text}  ↔  '
                       '${widget.group.items[1].text}',
                     )
-                  : '같은 표현·언어·주제로 묶였습니다.',
+                  : '같은 표현·언어·주제로 묶었어요.',
             ),
             const SizedBox(height: 8),
             Text('남길 대표 자료', style: Theme.of(context).textTheme.labelLarge),
@@ -5675,7 +5669,7 @@ class _ItemDetailsState extends ConsumerState<_ItemDetails> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('발음을 재생하지 못했습니다. 설정의 읽기·음성에서 설치 음성을 확인해 주세요.'),
+            content: Text('발음을 재생하지 못했어요. 설정의 읽기·음성에서 설치 음성을 확인해 주세요.'),
           ),
         );
       }
@@ -5913,7 +5907,7 @@ class _ItemDetailsState extends ConsumerState<_ItemDetails> {
     if (!launched && context.mounted) {
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('원문 주소를 열지 못했습니다.')));
+      ).showSnackBar(const SnackBar(content: Text('원문 주소를 열지 못했어요.')));
     }
   }
 }

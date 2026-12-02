@@ -26,7 +26,7 @@ class ExamHubScreen extends ConsumerWidget {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              error is StateError ? error.message : '시험을 시작하지 못했습니다.',
+              error is StateError ? error.message : '시험을 시작하지 못했어요.',
             ),
           ),
         );
@@ -89,7 +89,7 @@ class ExamHubScreen extends ConsumerWidget {
                   const _ExamLoadingCard()
                 else if (pack == null)
                   _ExamErrorCard(
-                    message: state.errorMessage ?? '사용할 수 있는 시험팩이 없습니다.',
+                    message: state.errorMessage ?? '사용할 수 있는 시험팩이 없어요.',
                     onRetry: () =>
                         unawaited(controller.prepare(forceRefresh: true)),
                   )
@@ -136,7 +136,7 @@ class ExamHubScreen extends ConsumerWidget {
                     key: const Key('choose-exam-part'),
                     icon: Icons.view_list_rounded,
                     title: '파트별 연습',
-                    description: 'Part 1~7 중 하나를 시간 제한 없이 연습합니다.',
+                    description: 'Part 1~7 중 하나를 시간 제한 없이 연습해요.',
                     badge: '파트 선택',
                     onTap: () => unawaited(choosePart()),
                   ),
@@ -156,7 +156,7 @@ class ExamHubScreen extends ConsumerWidget {
                       key: const Key('start-wrong-exam'),
                       icon: Icons.replay_rounded,
                       title: '틀린 문제 다시 풀기',
-                      description: '최근 답안을 기준으로 아직 틀린 문제만 모았습니다.',
+                      description: '최근 답안을 기준으로 틀린 문제만 모았어요.',
                       badge: '${state.library.wrongQuestionIds.length}문제',
                       onTap: () =>
                           unawaited(start(ExamSessionMode.wrongAnswers)),

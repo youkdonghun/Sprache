@@ -63,7 +63,7 @@ class _ContentQualityScreenState extends ConsumerState<ContentQualityScreen> {
                         ),
                         const SizedBox(height: 3),
                         Text(
-                          '자료는 그대로 저장할 수 있어요. 더 다양한 문제에 필요한 정보만 확인합니다.',
+                          '자료는 그대로 저장할 수 있어요. 다양한 문제에 필요한 정보만 확인해요.',
                           style: Theme.of(context).textTheme.bodyMedium,
                         ),
                       ],

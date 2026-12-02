@@ -465,7 +465,7 @@ class _ItemEditorScreenState extends ConsumerState<ItemEditorScreen> {
                               initialValue: _partOfSpeech,
                               decoration: const InputDecoration(
                                 labelText: '품사',
-                                helperText: '같은 철자의 다른 뜻과 용법을 구분합니다.',
+                                helperText: '같은 철자라도 뜻과 쓰임이 다르면 따로 적어요.',
                               ),
                               items: [
                                 for (final part in PartOfSpeech.values)
@@ -764,8 +764,8 @@ class _ItemEditorScreenState extends ConsumerState<ItemEditorScreen> {
                           ),
                           child: Text(
                             _original == null
-                                ? '콘텐츠 버전 1로 저장됩니다.'
-                                : '현재 콘텐츠 버전 ${_original!.source.contentVersion} · 수정 저장 시 자동으로 증가합니다.',
+                                ? '콘텐츠 버전 1로 저장해요.'
+                                : '현재 콘텐츠 버전 ${_original!.source.contentVersion} · 수정해 저장하면 버전이 올라가요.',
                             style: Theme.of(context).textTheme.bodySmall,
                           ),
                         ),
@@ -852,7 +852,7 @@ class _ItemEditorScreenState extends ConsumerState<ItemEditorScreen> {
             Text(
               hasOverride
                   ? '아래 입력칸은 내 편집본입니다. “원본으로”를 누르면 모든 기기에서 기본 내용으로 돌아갑니다.'
-                  : '아래에서 바꾼 값만 내 편집본으로 저장되며 기본 데이터는 그대로 남습니다.',
+                  : '아래에서 바꾼 값만 내 편집본으로 저장해요. 기본 데이터는 그대로예요.',
               style: Theme.of(context).textTheme.bodySmall,
             ),
           ],
@@ -867,7 +867,7 @@ class _ItemEditorScreenState extends ConsumerState<ItemEditorScreen> {
       builder: (context) => AlertDialog(
         title: const Text('기본 원본으로 되돌릴까요?'),
         content: Text(
-          '“${original.text}”의 내 편집본을 없애고 앱의 기본 뜻과 예문을 다시 사용합니다. 학습 기록과 즐겨찾기는 유지됩니다.',
+          '“${original.text}”의 내 편집본을 지우고 앱의 기본 뜻과 예문을 다시 사용해요. 학습 기록과 즐겨찾기는 그대로예요.',
         ),
         actions: [
           TextButton(
@@ -910,7 +910,7 @@ class _ItemEditorScreenState extends ConsumerState<ItemEditorScreen> {
         ).toString(),
       );
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('기본 원본으로 되돌렸어요. 학습 기록은 그대로 유지됩니다.')),
+        const SnackBar(content: Text('기본 원본으로 되돌렸어요. 학습 기록은 그대로예요.')),
       );
     } finally {
       if (mounted) setState(() => _saving = false);
@@ -1402,7 +1402,7 @@ class _MissingItem extends StatelessWidget {
           const Icon(Icons.search_off_rounded, size: 48),
           const SizedBox(height: 12),
           Text(
-            '수정할 사용자 표현을 찾지 못했습니다.',
+            '수정할 사용자 표현을 찾지 못했어요.',
             style: Theme.of(context).textTheme.titleMedium,
           ),
           const SizedBox(height: 16),

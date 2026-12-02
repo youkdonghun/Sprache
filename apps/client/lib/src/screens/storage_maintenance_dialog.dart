@@ -56,7 +56,7 @@ class _StorageMaintenanceDialogState extends State<StorageMaintenanceDialog> {
     } catch (_) {
       if (mounted) {
         setState(
-          () => _error = '오래된 저장 파일을 확인하지 못했습니다. Drive 연결과 폴더 권한을 확인해 주세요.',
+          () => _error = '오래된 저장 파일을 확인하지 못했어요. Drive 연결과 폴더 권한을 확인해 주세요.',
         );
       }
     } finally {
@@ -71,7 +71,7 @@ class _StorageMaintenanceDialogState extends State<StorageMaintenanceDialog> {
       title: '로컬 복구 사본을 삭제할까요?',
       body:
           '선택한 ${_selectedLocal.length}개는 30일 이상 지난 사본입니다. '
-          '이 작업은 휴지통을 거치지 않으며 되돌릴 수 없습니다.',
+          '이 작업은 휴지통을 거치지 않아 되돌릴 수 없어요.',
       action: '영구 삭제',
     );
     if (!approved || !mounted) return;
@@ -83,11 +83,11 @@ class _StorageMaintenanceDialogState extends State<StorageMaintenanceDialog> {
       );
       if (!mounted) return;
       _showMessage(
-        '복구 사본 ${result.deletedCount}개(${_formatBytes(result.deletedBytes)})를 삭제했습니다.',
+        '복구 사본 ${result.deletedCount}개(${_formatBytes(result.deletedBytes)})를 삭제했어요.',
       );
       await _refresh();
     } catch (_) {
-      if (mounted) _showMessage('목록이 바뀌었거나 삭제 권한이 없습니다. 새로고침 후 다시 시도해 주세요.');
+      if (mounted) _showMessage('목록이 바뀌었거나 삭제 권한이 없어요. 새로고침 후 다시 시도해 주세요.');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -113,11 +113,11 @@ class _StorageMaintenanceDialogState extends State<StorageMaintenanceDialog> {
       );
       if (!mounted) return;
       _showMessage(
-        'Drive 파일 ${result.trashedCount}개(${_formatBytes(result.trashedBytes)})를 휴지통으로 옮겼습니다.',
+        'Drive 파일 ${result.trashedCount}개(${_formatBytes(result.trashedBytes)})를 휴지통으로 옮겼어요.',
       );
       await _refresh();
     } catch (_) {
-      if (mounted) _showMessage('Drive 파일 목록이 바뀌었습니다. 다시 확인한 뒤 시도해 주세요.');
+      if (mounted) _showMessage('Drive 파일 목록이 바뀌었어요. 다시 확인한 뒤 시도해 주세요.');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -186,7 +186,7 @@ class _StorageMaintenanceDialogState extends State<StorageMaintenanceDialog> {
                   ),
                 ],
               ),
-              const Text('자동 삭제하지 않습니다. 30일 보존 기간이 지난 항목만 직접 선택할 수 있습니다.'),
+              const Text('자동으로 삭제하지 않아요. 30일 보존 기간이 지난 항목만 직접 선택할 수 있어요.'),
               const SizedBox(height: 14),
               if (_busy) const LinearProgressIndicator(),
               if (_error != null)
@@ -266,7 +266,7 @@ class _LocalRetentionSection extends StatelessWidget {
       key: const Key('local-recovery-retention'),
       title: '이 기기의 복구 사본',
       subtitle: items.isEmpty
-          ? '보존된 사본이 없습니다.'
+          ? '보존된 사본이 없어요.'
           : '${items.length}개 · 정리 가능 ${inventory!.eligibleCount}개',
       action: OutlinedButton.icon(
         onPressed: onDelete,
@@ -330,9 +330,9 @@ class _DriveRetentionSection extends StatelessWidget {
       key: const Key('drive-retention'),
       title: 'Drive의 이전 저장 파일',
       subtitle: !connected
-          ? 'Drive 연결 후 확인할 수 있습니다.'
+          ? 'Drive 연결 후 확인할 수 있어요.'
           : items.isEmpty
-          ? '현재 저장본에서 쓰지 않는 파일이 없습니다.'
+          ? '현재 저장본에서 쓰지 않는 파일이 없어요.'
           : '${items.length}개 · 정리 가능 ${inventory!.eligibleCount}개',
       action: OutlinedButton.icon(
         onPressed: onTrash,

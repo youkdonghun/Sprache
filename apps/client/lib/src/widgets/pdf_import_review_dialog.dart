@@ -128,13 +128,13 @@ class _PdfImportReviewDialogState extends State<_PdfImportReviewDialog> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Text(
-                    '단어–뜻으로 명확히 읽힌 ${widget.result.mappedPairCount}개만 먼저 선택했습니다. 일반 문서 후보는 뜻을 입력한 뒤 선택해 주세요.',
+                    '단어와 뜻이 확인된 ${widget.result.mappedPairCount}개만 먼저 선택했어요. 나머지는 뜻을 입력한 뒤 선택해 주세요.',
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
                   if (_missingMeaningCount > 0) ...[
                     const SizedBox(height: 6),
                     Text(
-                      '선택한 후보 중 $_missingMeaningCount개에 뜻이 없습니다.',
+                      '선택한 후보 중 $_missingMeaningCount개에 뜻이 없어요.',
                       style: TextStyle(
                         color: Theme.of(context).colorScheme.error,
                         fontWeight: FontWeight.w800,
@@ -175,7 +175,7 @@ class _PdfImportReviewDialogState extends State<_PdfImportReviewDialog> {
             ),
             Expanded(
               child: visible.isEmpty
-                  ? const Center(child: Text('이 조건에 맞는 후보가 없습니다.'))
+                  ? const Center(child: Text('이 조건에 맞는 후보가 없어요.'))
                   : ListView.separated(
                       padding: const EdgeInsets.fromLTRB(12, 4, 12, 110),
                       itemCount: visible.length,

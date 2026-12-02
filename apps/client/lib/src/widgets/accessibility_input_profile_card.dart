@@ -34,7 +34,7 @@ class _AccessibilityInputProfileCardState
     final displaced = result.displacedAction;
     setState(() {
       _shortcutNotice = displaced != null
-          ? '${_shortcutActionLabel(displaced)} 단축키가 중복되어 “사용 안 함”으로 바뀌었습니다.'
+          ? '${_shortcutActionLabel(displaced)} 단축키가 겹쳐 “사용 안 함”으로 바뀌었어요.'
           : null;
     });
     widget.onChanged(result.profile);
@@ -45,7 +45,7 @@ class _AccessibilityInputProfileCardState
     final displaced = result.displacedAction;
     setState(() {
       _shortcutNotice = displaced != null
-          ? '${_globalShortcutActionLabel(displaced)} 단축키가 중복되어 “사용 안 함”으로 바뀌었습니다.'
+          ? '${_globalShortcutActionLabel(displaced)} 단축키가 겹쳐 “사용 안 함”으로 바뀌었어요.'
           : null;
     });
     widget.onChanged(result.profile);
@@ -76,7 +76,7 @@ class _AccessibilityInputProfileCardState
                       ),
                       const SizedBox(height: 3),
                       Text(
-                        '이 설정은 이 기기에만 저장됩니다. 제스처를 끄더라도 화면 버튼과 키보드로 모든 기능을 이용할 수 있어요.',
+                        '이 설정은 이 기기에만 저장해요. 제스처를 꺼도 화면 버튼과 키보드로 모든 기능을 이용할 수 있어요.',
                         style: Theme.of(context).textTheme.bodySmall,
                       ),
                     ],
@@ -105,7 +105,7 @@ class _AccessibilityInputProfileCardState
             _ProfileSwitch(
               controlKey: const Key('accessibility-reduce-motion'),
               title: '움직임 줄이기',
-              subtitle: '화면 전환과 학습 피드백 애니메이션을 최소화합니다.',
+              subtitle: '화면 전환과 학습 피드백의 움직임을 줄여요.',
               value: profile.reduceMotion,
               onChanged: (value) =>
                   widget.onChanged(profile.copyWith(reduceMotion: value)),
@@ -145,7 +145,7 @@ class _AccessibilityInputProfileCardState
               const SizedBox(height: 10),
               _ProfileOptionGroup<AndroidSelectionGesture>(
                 label: '화면에서 선택하는 방식',
-                description: '탭이나 스와이프를 켜도 선택 버튼은 항상 표시됩니다.',
+                description: '탭이나 스와이프를 켜도 선택 버튼은 항상 보여요.',
                 keyPrefix: 'accessibility-android-gesture',
                 value: profile.androidSelectionGesture,
                 options: [
@@ -164,7 +164,7 @@ class _AccessibilityInputProfileCardState
               Text('앱 전역 단축키', style: Theme.of(context).textTheme.titleSmall),
               const SizedBox(height: 3),
               Text(
-                '검색, 빠른 추가, 도움말, 창 동작에 쓸 키를 정합니다.',
+                '검색, 빠른 추가, 도움말, 창 동작에 쓸 키를 정해요.',
                 style: Theme.of(context).textTheme.bodySmall,
               ),
               const SizedBox(height: 8),

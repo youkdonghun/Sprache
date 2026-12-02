@@ -1733,7 +1733,7 @@ class _QuickContentSheetState extends ConsumerState<_QuickContentSheet> {
         ),
       );
       if (saved) {
-        _showMessage('“${template.name}” 템플릿을 이 기기에 저장했습니다.');
+        _showMessage('“${template.name}” 템플릿을 이 기기에 저장했어요.');
       }
     } on FormatException catch (error) {
       _showMessage(error.message);
@@ -1786,11 +1786,11 @@ class _QuickContentSheetState extends ConsumerState<_QuickContentSheet> {
       ),
     );
     if (!groupAvailable) {
-      _showMessage('템플릿의 삭제된 그룹은 제외하고 적용했습니다. 원문과 뜻은 유지했습니다.');
+      _showMessage('템플릿에서 삭제된 그룹은 빼고 적용했어요. 원문과 뜻은 그대로예요.');
     } else if (!remembered) {
-      _showMessage('설정은 적용했지만 최근 사용 순서는 다음에 다시 기억합니다.');
+      _showMessage('설정은 적용했어요. 최근 사용 순서는 다음에 다시 저장해요.');
     } else {
-      _showMessage('“${template.name}” 설정을 적용했습니다. 원문과 뜻은 유지했습니다.');
+      _showMessage('“${template.name}” 설정을 적용했어요. 원문과 뜻은 그대로예요.');
     }
   }
 
@@ -1840,7 +1840,7 @@ class _QuickContentSheetState extends ConsumerState<_QuickContentSheet> {
           builder: (dialogContext) => AlertDialog(
             key: const Key('quick-content-template-delete-dialog'),
             title: const Text('템플릿을 삭제할까요?'),
-            content: Text('“${template.name}” 템플릿만 이 기기에서 삭제합니다.'),
+            content: Text('“${template.name}” 템플릿만 이 기기에서 삭제해요.'),
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(dialogContext, false),
@@ -1873,7 +1873,7 @@ class _QuickContentSheetState extends ConsumerState<_QuickContentSheet> {
       if (mounted) setState(() => _quickPreferences = next);
       return true;
     } on Object {
-      _showMessage('기기 설정을 저장하지 못했습니다. 입력한 학습 자료는 그대로 유지됩니다.');
+      _showMessage('기기 설정을 저장하지 못했어요. 입력한 학습 자료는 그대로예요.');
       return false;
     }
   }
@@ -2021,7 +2021,7 @@ class _QuickContentSheetState extends ConsumerState<_QuickContentSheet> {
         SnackBar(
           content: Text(
             preferenceSaveFailed
-                ? '${saved.length}개를 저장했습니다. 최근 옵션은 다음에 다시 기억합니다.'
+                ? '${saved.length}개를 저장했어요. 최근 옵션은 다음에 다시 저장해요.'
                 : '${saved.length}개를 한꺼번에 저장했어요.',
           ),
           action: SnackBarAction(
@@ -2078,7 +2078,7 @@ class _QuickContentSheetState extends ConsumerState<_QuickContentSheet> {
       });
     }
     _showMessage(switch (status) {
-      QuickContentUndoStatus.restored => '“${result.item.text}” 저장을 되돌렸습니다.',
+      QuickContentUndoStatus.restored => '“${result.item.text}” 저장을 되돌렸어요.',
       QuickContentUndoStatus.conflict => '저장한 뒤 수정된 자료라 자동으로 되돌리지 않았어요.',
       QuickContentUndoStatus.alreadyUndone => '이미 되돌린 저장입니다.',
     });
@@ -2091,9 +2091,9 @@ class _QuickContentSheetState extends ConsumerState<_QuickContentSheet> {
     if (!mounted) return;
     if (clipboard.status != ClipboardReadStatus.accepted) {
       _showMessage(switch (clipboard.status) {
-        ClipboardReadStatus.empty => '클립보드에 텍스트가 없습니다.',
-        ClipboardReadStatus.alreadyRead => '이 창에서는 클립보드를 이미 한 번 읽었습니다.',
-        ClipboardReadStatus.failed => '클립보드를 읽지 못했습니다.',
+        ClipboardReadStatus.empty => '클립보드에 붙여넣을 글이 없어요.',
+        ClipboardReadStatus.alreadyRead => '이 창에서는 클립보드를 이미 한 번 읽었어요.',
+        ClipboardReadStatus.failed => '클립보드를 읽지 못했어요.',
         ClipboardReadStatus.accepted => throw StateError('unreachable'),
       });
       return;
@@ -2130,7 +2130,7 @@ class _QuickContentSheetState extends ConsumerState<_QuickContentSheet> {
       }
       setState(() {});
       if (parsed.issues.isNotEmpty) {
-        _showMessage('${parsed.issues.length}개 행은 확인이 필요해 제외했습니다.');
+        _showMessage('${parsed.issues.length}개 행은 확인이 필요해 제외했어요.');
       }
       return;
     }
@@ -2167,8 +2167,8 @@ class _QuickContentSheetState extends ConsumerState<_QuickContentSheet> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            '${saved.length}개를 저장했습니다. '
-            '${parsed.issues.length}개 행은 제외했습니다.',
+            '${saved.length}개를 저장했어요. '
+            '${parsed.issues.length}개 행은 제외했어요.',
           ),
           action: SnackBarAction(
             label: '모두 취소',
@@ -2181,7 +2181,7 @@ class _QuickContentSheetState extends ConsumerState<_QuickContentSheet> {
       if (mounted) {
         _showMessage(
           '저장이 중단돼 성공했던 $rolledBack개를 자동으로 '
-          '되돌렸습니다. 입력을 확인해 다시 시도해 주세요. $error',
+          '되돌렸어요. 입력을 확인해 다시 시도해 주세요. $error',
         );
       }
       _clipboardSession.discard();
@@ -2270,7 +2270,7 @@ class _QuickContentSheetState extends ConsumerState<_QuickContentSheet> {
     }
     setState(() {});
     _scheduleDraftSave();
-    _showMessage('표현과 뜻을 바꿨습니다. 읽기·추가 정답·문장 토큰은 비웠습니다.');
+    _showMessage('표현과 뜻을 바꿨어요. 읽기·추가 정답·문장 토큰은 비웠어요.');
   }
 
   void _applyNormalization() {
@@ -2360,7 +2360,7 @@ class _QuickContentSheetState extends ConsumerState<_QuickContentSheet> {
       ref.read(appControllerProvider.notifier).toggleFavorite(result.item.id);
     }
     _showMessage(switch (status) {
-      QuickContentUndoStatus.restored => '마지막 저장을 되돌렸습니다.',
+      QuickContentUndoStatus.restored => '마지막 저장을 되돌렸어요.',
       QuickContentUndoStatus.conflict => '저장한 뒤 수정된 자료라 자동으로 되돌리지 않았어요.',
       QuickContentUndoStatus.alreadyUndone => '이미 되돌린 저장입니다.',
     });
@@ -2399,7 +2399,7 @@ class _QuickContentSheetState extends ConsumerState<_QuickContentSheet> {
             .toList(growable: false);
       });
     }
-    if (mounted && announce) _showMessage('$restored개 저장을 되돌렸습니다.');
+    if (mounted && announce) _showMessage('$restored개 저장을 되돌렸어요.');
     return restored;
   }
 
@@ -2645,7 +2645,7 @@ class _QuickContentSheetState extends ConsumerState<_QuickContentSheet> {
         if (preferenceSaveFailed) {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
-              content: Text('자료는 저장했습니다. 최근 등록 기본값은 다음 저장 때 다시 기억합니다.'),
+              content: Text('자료는 저장했어요. 최근 등록 기본값은 다음 저장 때 다시 기록해요.'),
             ),
           );
         }
@@ -2662,7 +2662,7 @@ class _QuickContentSheetState extends ConsumerState<_QuickContentSheet> {
                 : '같은 표현과 뜻이 이미 있어 한 번만 저장했어요.'
           : '저장했어요. 같은 그룹에 계속 추가할 수 있어요.';
       final message = preferenceSaveFailed
-          ? '$savedMessage 최근 등록 기본값은 다음에 다시 기억합니다.'
+          ? '$savedMessage 최근 등록 기본값은 다음에 다시 기록해요.'
           : savedMessage;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(

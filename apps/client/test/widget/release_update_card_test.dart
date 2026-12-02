@@ -41,7 +41,7 @@ void main() {
 
     expect(sharing.calls, 1);
     expect(sharing.lastManifest, isNull);
-    expect(find.text('Android·iPhone 설치 링크를 공유했습니다.'), findsOneWidget);
+    expect(find.text('Android·iPhone 설치 링크를 공유했어요.'), findsOneWidget);
   });
 
   testWidgets('checks only on demand and applies an available update', (
@@ -67,7 +67,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(coordinator.checkCalls, 1);
-    expect(find.textContaining('업데이트를 사용할 수 있습니다'), findsOneWidget);
+    expect(find.textContaining('업데이트를 사용할 수 있어요'), findsOneWidget);
     expect(find.byKey(const Key('apply-release-update')), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('apply-release-update')));
@@ -105,7 +105,7 @@ void main() {
 
     expect(find.text('최신 APK 다시 받기'), findsOneWidget);
     expect(find.text('앱 설치 링크 공유'), findsOneWidget);
-    expect(find.textContaining('APK를 다시 받을 수 있습니다'), findsOneWidget);
+    expect(find.textContaining('APK를 다시 받을 수 있어요'), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('apply-release-update')));
     await tester.pumpAndSettle();
@@ -116,7 +116,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(sharing.calls, 1);
-    expect(find.text('Android·iPhone 설치 링크를 공유했습니다.'), findsOneWidget);
+    expect(find.text('Android·iPhone 설치 링크를 공유했어요.'), findsOneWidget);
   });
 
   testWidgets('checks once at startup and only prompts for a newer release', (

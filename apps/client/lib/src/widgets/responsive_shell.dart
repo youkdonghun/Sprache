@@ -77,7 +77,7 @@ class _ResponsiveShellState extends ConsumerState<ResponsiveShell> {
     _contentFocusNode.requestFocus();
     SemanticsService.sendAnnouncement(
       View.of(context),
-      '본문으로 이동했습니다.',
+      '본문으로 이동했어요.',
       Directionality.of(context),
     );
   }
@@ -210,7 +210,7 @@ class _ResponsiveShellState extends ConsumerState<ResponsiveShell> {
     } on Object {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('놓은 파일을 읽지 못했습니다. 파일 권한을 확인해 주세요.')),
+          const SnackBar(content: Text('놓은 파일을 읽지 못했어요. 파일 권한을 확인해 주세요.')),
         );
       }
     }
@@ -1115,7 +1115,7 @@ class _GlobalAppErrorStrip extends StatelessWidget {
       key: const Key('global-app-error-strip'),
       container: true,
       liveRegion: true,
-      label: '문제가 발생했습니다. ${notice.message}',
+      label: '문제가 생겼어요. ${notice.message}',
       child: Material(
         color: colors.errorContainer,
         child: ConstrainedBox(

@@ -356,10 +356,10 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
         SnackBar(
           content: Text(
             historyFilter == StudyHistoryFilter.wrongOnly
-                ? '이 세션에는 아직 다시 풀 오답이 없습니다.'
+                ? '이번 학습에는 다시 풀 오답이 없어요.'
                 : historyFilter == StudyHistoryFilter.excludeCorrect
-                ? '이 세션에는 맞히지 못한 항목이 없습니다.'
-                : '이전 세션의 항목 정보가 없거나 현재 코스에서 사용할 수 없습니다.',
+                ? '이번 학습에는 틀린 문제가 없어요.'
+                : '이전 학습의 자료가 없거나 현재 코스에서 사용할 수 없어요.',
           ),
         ),
       );
@@ -442,7 +442,7 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('요약 CSV를 저장하지 못했습니다. 학습 데이터는 그대로 유지됩니다.')),
+        const SnackBar(content: Text('요약 CSV를 저장하지 못했어요. 학습 데이터는 그대로예요.')),
       );
     }
   }
@@ -1017,7 +1017,7 @@ class _ReviewForecastCard extends StatelessWidget {
 }
 
 String _nextReviewLabel(DateTime? reviewAt, DateTime now) {
-  if (reviewAt == null) return '카드를 학습하면 다음 복습 시점이 여기에 표시됩니다.';
+  if (reviewAt == null) return '카드를 학습하면 다음 복습 시점이 여기에 표시돼요.';
   if (!reviewAt.isAfter(now)) return '지금 복습할 카드가 있어요.';
   final local = reviewAt.toLocal();
   final difference = reviewAt.difference(now);
@@ -1087,7 +1087,7 @@ class _RecentSessionsCard extends StatelessWidget {
                   children: [
                     Icon(Icons.query_stats_rounded, size: 34),
                     SizedBox(height: 8),
-                    Text('학습을 한 번 마치면 세션 기록이 표시됩니다.'),
+                    Text('학습을 한 번 마치면 기록이 여기에 표시돼요.'),
                   ],
                 ),
               )
@@ -1619,7 +1619,7 @@ class _BadgeCard extends StatelessWidget {
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        '아직 획득한 배지가 없습니다.',
+                        '아직 받은 배지가 없어요.',
                         style: Theme.of(context).textTheme.bodyMedium,
                       ),
                     ],

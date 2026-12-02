@@ -349,7 +349,7 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
             title: const Text('가져오기를 그만할까요?'),
             content: const Text(
               '지금까지 고른 열과 저장 위치는 이 기기에 임시로 남겨 둬요. '
-              '기존 학습 자료는 바뀌지 않습니다.',
+              '기존 학습 자료는 그대로예요.',
             ),
             actions: [
               TextButton(
@@ -445,7 +445,7 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
     final file = result.files.single;
     final bytes = file.bytes;
     if (bytes == null) {
-      _showMessage('파일을 읽을 수 없습니다.');
+      _showMessage('파일을 읽을 수 없어요. 파일 형식을 확인해 주세요.');
       return;
     }
     await _loadFileBytes(
@@ -545,7 +545,7 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
         if (!mounted) return;
         if (extension == 'xlsx') {
           if (inspection.sheets.isEmpty) {
-            throw const FormatException('문제와 정답이 있는 Excel 시트를 찾지 못했습니다.');
+            throw const FormatException('문제와 정답이 있는 Excel 시트를 찾지 못했어요.');
           }
           sheetName = await showDialog<String>(
             context: context,
@@ -585,7 +585,7 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
         }
         final headers = inspection.headers;
         if (headers.length < 2) {
-          throw const FormatException('문제와 정답이 있는 헤더 행을 찾지 못했습니다.');
+          throw const FormatException('문제와 정답이 있는 제목 행을 찾지 못했어요.');
         }
         if (!mounted) return;
         final savedMapping = matchingDraft?.columnMapping ?? const {};
@@ -662,7 +662,7 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
               .toSet();
           if (subjectIds.length != 1) {
             throw FormatException(
-              '분배 키 "$embeddedKey"가 여러 학습 대상에 연결되어 있습니다. '
+              '분배 키 "$embeddedKey"가 여러 학습 대상에 연결돼 있어요. '
               '같은 키의 subject_id를 하나로 맞춰 주세요.',
             );
           }
@@ -829,7 +829,7 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
       }
       token.throwIfCancelled();
       if (extraction.candidates.isEmpty) {
-        throw const FormatException('등록할 만한 단어 후보를 찾지 못했습니다.');
+        throw const FormatException('등록할 단어를 찾지 못했어요.');
       }
       if (!mounted) return;
       setState(() {
@@ -929,13 +929,13 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
       });
       _saveReviewDraft();
     } on PdfExtractionCancelled {
-      _showMessage('PDF 분석을 취소했습니다.');
+      _showMessage('PDF 분석을 취소했어요.');
     } on PdfExtractionException catch (error) {
       _showMessage(error.message);
     } on FormatException catch (error) {
       _showMessage(error.message.toString());
     } catch (_) {
-      _showMessage('PDF를 가져오지 못했습니다. 파일을 다시 확인해 주세요.');
+      _showMessage('PDF를 가져오지 못했어요. 파일을 다시 확인해 주세요.');
     } finally {
       _pdfCancellationToken = null;
       if (mounted) {
@@ -964,7 +964,7 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
             },
             decoration: const InputDecoration(
               labelText: '암호',
-              helperText: '암호는 저장하거나 전송하지 않습니다.',
+              helperText: '암호는 저장하거나 전송하지 않아요.',
             ),
           ),
           actions: [
@@ -1003,7 +1003,7 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
     }
     if (!quick.canImport) {
       _showMessage(
-        quick.issues.isEmpty ? '가져올 문제와 정답이 없습니다.' : quick.issues.first.message,
+        quick.issues.isEmpty ? '가져올 문제와 정답이 없어요.' : quick.issues.first.message,
       );
       return;
     }
@@ -1125,9 +1125,9 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
         allowedExtensions: const ['xlsx'],
         bytes: bytes,
       );
-      if (path != null) _showMessage('$templateLabel을 저장했습니다.');
+      if (path != null) _showMessage('$templateLabel을 저장했어요.');
     } catch (_) {
-      _showMessage('$templateLabel을 저장하지 못했습니다. 저장 위치 권한을 확인해 주세요.');
+      _showMessage('$templateLabel을 저장하지 못했어요. 저장 위치 권한을 확인해 주세요.');
     }
   }
 
@@ -1359,7 +1359,7 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
       } else if (parsed.issues.isNotEmpty) {
         _showMessage(parsed.issues.first.message);
       } else {
-        _showMessage('${issue.row}행은 다른 행과 중복되어 제외했습니다.');
+        _showMessage('${issue.row}행은 다른 행과 중복돼 제외했어요.');
       }
     } on FormatException catch (error) {
       _showMessage(error.message.toString());
@@ -1441,7 +1441,7 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
     if (_busy) return;
     setState(() {
       _busy = true;
-      _busyMessage = '$subjectName 학습 팩을 준비하고 있습니다…';
+      _busyMessage = '$subjectName 학습 팩을 준비하고 있어요…';
     });
     try {
       final controller = ref.read(appControllerProvider.notifier);
@@ -1502,7 +1502,7 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
     } on FormatException catch (error) {
       _showMessage(error.message.toString());
     } catch (_) {
-      _showMessage('샘플 팩을 열지 못했습니다. 앱 파일을 다시 설치해 주세요.');
+      _showMessage('샘플 팩을 열지 못했어요. 앱을 다시 설치해 주세요.');
     } finally {
       if (mounted) {
         setState(() {
@@ -1657,7 +1657,7 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
     final driveConnected = ref.read(appControllerProvider).driveConnected;
     final mockMode = ref.read(appConfigProvider).mockMode;
     if (!driveConnected && !mockMode) {
-      _showMessage('Google Drive 연결이 필요합니다. 연결한 뒤 다시 저장해 주세요.');
+      _showMessage('Google Drive 연결이 필요해요. 연결한 뒤 다시 저장해 주세요.');
       return;
     }
 
@@ -1744,7 +1744,7 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
       _showMessage(
         committedResult == null
             ? '되돌리기용 사본을 만들거나 이 기기에 저장하지 못했어요. 기존 학습 자료는 그대로예요. 저장 공간을 확인한 뒤 다시 시도해 주세요.'
-            : '앱 DB 저장은 완료했지만 외부 저장본을 갱신하지 못했습니다. 가져온 자료는 이 기기에 유지되며 설정에서 동기화·로컬 저장을 다시 시도할 수 있습니다.',
+            : '가져온 자료는 이 기기에 저장했지만 외부 저장본을 갱신하지 못했어요. 설정에서 동기화나 로컬 저장을 다시 시도해 주세요.',
       );
     } finally {
       if (mounted) {
@@ -1846,7 +1846,7 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
                 const SizedBox(height: 10),
                 Text(
                   '가져온 뒤 수정되었거나 삭제된 ${preview.conflicts.length}개는 '
-                  '덮어쓰지 않습니다. 아래 비교를 확인한 뒤 계속하세요.',
+                  '덮어쓰지 않아요. 아래 비교를 확인한 뒤 계속하세요.',
                   style: TextStyle(
                     color: Theme.of(context).colorScheme.error,
                     fontWeight: FontWeight.w700,
@@ -1909,7 +1909,7 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
     await ref
         .read(appControllerProvider.notifier)
         .deleteImportMappingPreset(preset.id);
-    if (mounted) _showMessage('“${preset.name}” 열 연결을 삭제했습니다.');
+    if (mounted) _showMessage('“${preset.name}” 열 연결을 삭제했어요.');
   }
 
   List<ImportReviewEntry> _filteredEntries(ImportReview review) {
@@ -2056,14 +2056,14 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
                             : () => _loadBundledWebPack(
                                 fileName:
                                     'tatoeba-korean-sentence-pack-2026-07-28.json',
-                                busyMessage: '기초 예문 팩을 준비하고 있습니다…',
+                                busyMessage: '기초 예문 팩을 준비하고 있어요…',
                               ),
                         onPractical: _busy
                             ? null
                             : () => _loadBundledWebPack(
                                 fileName:
                                     'tatoeba-practical-sentence-pack-2026-07-29.json',
-                                busyMessage: '출퇴근·학습 예문 팩을 준비하고 있습니다…',
+                                busyMessage: '출퇴근·학습 예문 팩을 준비하고 있어요…',
                               ),
                       ),
                       const SizedBox(height: 12),
@@ -2385,7 +2385,7 @@ class _CompactTabularPreview extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final visibleHeaders = headers.take(6).toList(growable: false);
-    if (visibleHeaders.isEmpty) return const Text('표시할 행이 없습니다.');
+    if (visibleHeaders.isEmpty) return const Text('표시할 행이 없어요.');
     return Container(
       constraints: const BoxConstraints(maxHeight: 210),
       decoration: BoxDecoration(
@@ -2913,19 +2913,19 @@ class _BulkPasteDialogState extends State<_BulkPasteDialog> {
           selection: TextSelection.collapsed(offset: text.length),
         );
         setState(() {
-          _clipboardMessage = '클립보드를 한 번만 읽어 미리보기에 넣었습니다.';
+          _clipboardMessage = '클립보드를 한 번 읽어 미리보기에 넣었어요.';
         });
       case ClipboardReadStatus.empty:
         setState(() {
-          _clipboardMessage = '클립보드에 붙여넣을 텍스트가 없습니다.';
+          _clipboardMessage = '클립보드에 붙여넣을 글이 없어요.';
         });
       case ClipboardReadStatus.alreadyRead:
         setState(() {
-          _clipboardMessage = '이 창에서는 클립보드를 이미 한 번 읽었습니다.';
+          _clipboardMessage = '이 창에서는 클립보드를 이미 한 번 읽었어요.';
         });
       case ClipboardReadStatus.failed:
         setState(() {
-          _clipboardMessage = '클립보드를 읽지 못했습니다. 직접 붙여넣어 주세요.';
+          _clipboardMessage = '클립보드를 읽지 못했어요. 직접 붙여넣어 주세요.';
         });
     }
   }
@@ -2933,7 +2933,7 @@ class _BulkPasteDialogState extends State<_BulkPasteDialog> {
   void _clear() {
     _controller.clear();
     setState(() {
-      _clipboardMessage = '입력한 내용을 모두 지웠습니다.';
+      _clipboardMessage = '입력한 내용을 모두 지웠어요.';
     });
   }
 
@@ -2972,7 +2972,7 @@ class _BulkPasteDialogState extends State<_BulkPasteDialog> {
               children: [
                 const Text(
                   'Excel의 두 열을 그대로 붙여넣어도 돼요. 탭이나 쉼표 등으로 '
-                  '표현과 뜻을 나누고, 구분자가 없으면 두 줄씩 한 쌍으로 읽습니다.',
+                  '표현과 뜻을 나눠요. 구분자가 없으면 두 줄을 한 쌍으로 읽어요.',
                 ),
                 const SizedBox(height: 10),
                 Wrap(
@@ -3446,7 +3446,7 @@ class _ImportRoutingCard extends StatelessWidget {
     final colors = Theme.of(context).colorScheme;
     final statusText = driveConnected
         ? '가져온 학습 자료만 Drive에 합쳐 저장 · PDF 원본은 저장하지 않음'
-        : 'Google Drive를 연결한 뒤 학습 자료를 저장할 수 있습니다.';
+        : 'Google Drive를 연결한 뒤 학습 자료를 저장할 수 있어요.';
     final fields = <Widget>[
       TextField(
         key: const Key('import-distribution-key'),
@@ -3925,7 +3925,9 @@ class _FormatGuide extends StatelessWidget {
           ),
           const SizedBox(height: 5),
           Text(
-            'type=word는 개념·용어, type=sentence는 사실·문장입니다. meaning은 | 로 여러 뜻을 넣고, group으로 함께 묶습니다. example·example_translation 한 쌍은 독립 학습 문장도 자동 생성합니다.',
+            'type=word는 개념·용어, type=sentence는 사실·문장이에요.\n'
+            '뜻이 여럿이면 meaning에 |로 구분해 적어요. group은 자료를 묶는 이름이에요.\n'
+            'example과 example_translation을 함께 적으면 예문을 별도 학습 문장으로 만들어요.',
             style: Theme.of(context).textTheme.bodyMedium,
           ),
           const SizedBox(height: 12),

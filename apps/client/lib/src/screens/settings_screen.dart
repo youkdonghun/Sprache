@@ -224,7 +224,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     _jumpTo(target.$1);
     SemanticsService.sendAnnouncement(
       View.of(context),
-      '${target.$3} 설정으로 이동했습니다.',
+      '${target.$3} 설정으로 이동했어요.',
       Directionality.of(context),
     );
   }
@@ -323,7 +323,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         _revealConnectionDiagnostic();
         SemanticsService.sendAnnouncement(
           View.of(context),
-          next.errorMessage ?? 'Google 연결에 실패했습니다.',
+          next.errorMessage ?? 'Google에 연결하지 못했어요. 다시 시도해 주세요.',
           Directionality.of(context),
         );
       }
@@ -777,7 +777,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   ),
                 const SizedBox(height: 6),
                 Text(
-                  '학습 자료, 진도, 저장 위치, Google 연결은 변경하지 않습니다.',
+                  '학습 자료, 진도, 저장 위치, Google 연결은 그대로예요.',
                   style: Theme.of(dialogContext).textTheme.bodySmall,
                 ),
               ],
@@ -846,7 +846,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     _applyDisplayReset(ref);
     ScaffoldMessenger.of(
       context,
-    ).showSnackBar(const SnackBar(content: Text('화면·학습 편의를 기본값으로 되돌렸습니다.')));
+    ).showSnackBar(const SnackBar(content: Text('화면과 학습 편의 설정을 기본값으로 되돌렸어요.')));
   }
 
   Future<void> _confirmAndResetLearning(
@@ -866,7 +866,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     _applyLearningReset(ref);
     ScaffoldMessenger.of(
       context,
-    ).showSnackBar(const SnackBar(content: Text('학습 분량을 기본값으로 되돌렸습니다.')));
+    ).showSnackBar(const SnackBar(content: Text('학습 분량을 기본값으로 되돌렸어요.')));
   }
 
   Future<void> _configureStudyNotifications(
@@ -879,16 +879,15 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     if (!context.mounted) return;
     final message = switch (result.permission) {
       StudyNotificationPermission.denied =>
-        '알림 권한이 꺼져 있습니다. 기기 설정에서 Sprache 알림을 허용해 주세요.',
-      StudyNotificationPermission.unavailable =>
-        '이 기기에서는 학습 일정 알림을 연결하지 못했습니다.',
+        '알림 권한이 꺼져 있어요. 기기 설정에서 Sprache 알림을 허용해 주세요.',
+      StudyNotificationPermission.unavailable => '이 기기에서는 학습 일정 알림을 연결하지 못했어요.',
       StudyNotificationPermission.granted
           when !result.reconcileResult.available =>
-        '알림 권한은 있지만 예약을 갱신하지 못했습니다. 잠시 후 다시 시도해 주세요.',
+        '알림 권한은 있지만 예약을 갱신하지 못했어요. 잠시 후 다시 시도해 주세요.',
       StudyNotificationPermission.granted =>
         result.reconcileResult.scheduledCount == 0
-            ? '알림을 연결했습니다. 미래 학습 일정을 저장하면 이 기기에서 알려드려요.'
-            : '미래 일정 ${result.reconcileResult.scheduledCount}개의 알림을 이 기기와 맞췄습니다.',
+            ? '알림을 연결했어요. 앞으로 학습 일정을 저장하면 이 기기에서 알려 드려요.'
+            : '예정된 일정 ${result.reconcileResult.scheduledCount}개의 알림을 이 기기에 등록했어요.',
     };
     final messenger = ScaffoldMessenger.of(context);
     messenger.removeCurrentSnackBar();
@@ -915,7 +914,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
-          shown ? '테스트 알림을 보냈습니다.' : '테스트 알림을 보내지 못했습니다. 기기 권한을 확인해 주세요.',
+          shown ? '테스트 알림을 보냈어요.' : '테스트 알림을 보내지 못했어요. 기기 권한을 확인해 주세요.',
         ),
       ),
     );
@@ -935,7 +934,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              '${reason.label} 복구 사본을 만들었습니다 · 항목 ${receipt.itemCount}개',
+              '${reason.label} 복구 사본을 만들었어요 · 항목 ${receipt.itemCount}개',
             ),
           ),
         );
@@ -944,7 +943,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     } catch (_) {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('복구 사본을 만들지 못해 작업을 시작하지 않았습니다.')),
+          const SnackBar(content: Text('복구 사본을 만들지 못해 작업을 시작하지 않았어요.')),
         );
       }
       return false;
@@ -986,16 +985,16 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            '복구 사본을 적용했습니다 · 콘텐츠 ${result.customItemCount}개 · '
+            '복구 사본을 적용했어요 · 콘텐츠 ${result.customItemCount}개 · '
             '진도 ${result.progressCount}개 · 세션 ${result.restoredSessionCount}개',
           ),
         ),
       );
     } catch (_) {
       if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('복구 사본이 손상되었거나 열 수 없습니다.')),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(const SnackBar(content: Text('복구 사본이 손상됐거나 열 수 없어요.')));
       }
     }
   }
@@ -1015,12 +1014,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       if (!context.mounted || path == null) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text('백업을 저장했습니다: $path')));
+      ).showSnackBar(SnackBar(content: Text('백업을 저장했어요: $path')));
     } catch (_) {
       if (!context.mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('백업 저장에 실패했습니다.')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('백업을 저장하지 못했어요. 다시 시도해 주세요.')),
+      );
     }
   }
 
@@ -1043,14 +1042,14 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         lockParentWindow: true,
       );
       if (!context.mounted || path == null) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('학습 콘텐츠가 없는 설정 파일을 저장했습니다: $path')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('학습 콘텐츠를 뺀 설정 파일을 저장했어요: $path')));
     } catch (_) {
       if (!context.mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('설정 파일을 저장하지 못했습니다.')));
+      ).showSnackBar(const SnackBar(content: Text('설정 파일을 저장하지 못했어요.')));
     }
   }
 
@@ -1079,7 +1078,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           content: Text(
             '${bundle.exportedAt.toLocal()}에 만든 설정 파일입니다. '
             '테마·학습 방식·접근성·이 기기 알림과 개인정보 설정만 바꾸며, '
-            '단어·진도·XP·세션은 변경하지 않습니다.',
+            '단어·진도·XP·학습 기록은 그대로예요.',
           ),
           actions: [
             TextButton(
@@ -1104,7 +1103,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           .replace(bundle.devicePreferences);
       if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('설정만 검증해 적용했습니다. 학습 데이터는 유지했습니다.')),
+        const SnackBar(content: Text('설정을 확인해 적용했어요. 학습 데이터는 그대로예요.')),
       );
     } on SettingsTransferException catch (error) {
       if (!context.mounted) return;
@@ -1114,13 +1113,13 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     } on FormatException {
       if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('설정 파일의 문자 인코딩이 올바르지 않습니다.')),
+        const SnackBar(content: Text('설정 파일을 읽을 수 없어요. 파일의 문자 인코딩을 확인해 주세요.')),
       );
     } catch (_) {
       if (!context.mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('설정 파일을 적용하지 못했습니다.')));
+      ).showSnackBar(const SnackBar(content: Text('설정 파일을 적용하지 못했어요.')));
     }
   }
 
@@ -1136,12 +1135,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         title: const Text('Drive 연결 정보를 삭제할까요?'),
         content: Text(
           connected
-              ? '이 기기의 Google 로그인과 Drive에 보관된 폴더 연결 정보를 삭제합니다. '
+              ? '이 기기의 Google 로그인과 Drive에 보관된 폴더 연결 정보를 삭제해요. '
                     '학습 파일과 로컬 데이터는 지우지 않아요. 다른 기기에서는 다음에 '
-                    '앱을 열 때 Google을 다시 연결해야 할 수 있습니다.'
+                    '앱을 열 때 Google을 다시 연결해야 할 수 있어요.'
               : 'Google 계정을 확인한 뒤 Drive에 보관된 Sprache 폴더 연결 정보만 '
-                    '삭제합니다. 학습 파일과 로컬 데이터는 그대로 두고, 현재 저장 방식도 '
-                    '바꾸지 않습니다.',
+                    '삭제해요. 학습 파일과 이 기기의 데이터는 그대로 두고, 현재 저장 방식도 '
+                    '바꾸지 않아요.',
         ),
         actions: [
           TextButton(
@@ -1165,15 +1164,15 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         SnackBar(
           content: Text(
             connected
-                ? 'Drive 연결 정보를 삭제했습니다. 다시 사용하려면 Google Drive를 연결해 주세요.'
-                : 'Drive 연결 정보를 삭제했습니다.',
+                ? 'Drive 연결 정보를 삭제했어요. 다시 사용하려면 Google Drive를 연결해 주세요.'
+                : 'Drive 연결 정보를 삭제했어요.',
           ),
         ),
       );
     } catch (_) {
       if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Drive 연결 정보를 삭제하지 못했습니다. 다시 시도해 주세요.')),
+        const SnackBar(content: Text('Drive 연결 정보를 삭제하지 못했어요. 다시 시도해 주세요.')),
       );
     }
   }
@@ -1187,7 +1186,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         content: const Text(
           '현재 Sprache 폴더와 파일은 그대로 둡니다. '
           '이 기기의 데이터도 유지한 채 Google Drive 폴더 선택 창을 다시 엽니다. '
-          '다른 기기는 다음 실행 때 새 연결을 확인해야 할 수 있습니다.',
+          '다른 기기에서는 다음 실행 때 새 연결을 확인해야 할 수 있어요.',
         ),
         actions: [
           TextButton(
@@ -1208,11 +1207,11 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       if (!context.mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('새 Drive 폴더에 연결했습니다.')));
+      ).showSnackBar(const SnackBar(content: Text('새 Drive 폴더에 연결했어요.')));
     } catch (_) {
       if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Drive 폴더를 변경하지 못했습니다. 다시 시도해 주세요.')),
+        const SnackBar(content: Text('Drive 폴더를 변경하지 못했어요. 다시 시도해 주세요.')),
       );
     }
   }
@@ -1233,7 +1232,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       }
       final bytes = file.bytes;
       if (bytes == null) {
-        throw const BackupArchiveException('선택한 파일을 읽을 수 없습니다.');
+        throw const BackupArchiveException('선택한 파일을 읽을 수 없어요.');
       }
       final archive = const BackupArchiveCodec().decode(
         utf8.decode(bytes, allowMalformed: false),
@@ -1281,12 +1280,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     } on FormatException {
       if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('백업 파일의 문자 인코딩이 올바르지 않습니다.')),
+        const SnackBar(content: Text('백업 파일을 읽을 수 없어요. 파일의 문자 인코딩을 확인해 주세요.')),
       );
     } catch (_) {
       if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('백업 복원 중 오류가 발생했습니다. 로컬 데이터는 유지됩니다.')),
+        const SnackBar(content: Text('백업을 복원하지 못했어요. 이 기기의 데이터는 그대로예요.')),
       );
     }
   }
@@ -1305,13 +1304,13 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       );
       if (!context.mounted || path == null) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('개인 콘텐츠 ${items.length}개를 저장했습니다: $path')),
+        SnackBar(content: Text('개인 콘텐츠 ${items.length}개를 저장했어요: $path')),
       );
     } catch (_) {
       if (!context.mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('CSV 저장에 실패했습니다.')));
+      ).showSnackBar(const SnackBar(content: Text('CSV 파일을 저장하지 못했어요.')));
     }
   }
 
@@ -1330,13 +1329,15 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       if (!context.mounted || path == null) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('편집 가능한 Excel에 개인 콘텐츠 ${items.length}개를 저장했습니다: $path'),
+          content: Text(
+            '개인 콘텐츠 ${items.length}개를 편집 가능한 Excel 파일로 저장했어요: $path',
+          ),
         ),
       );
     } catch (_) {
       if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Excel 저장에 실패했습니다. 로컬 데이터는 유지됩니다.')),
+        const SnackBar(content: Text('Excel 파일을 저장하지 못했어요. 이 기기의 데이터는 그대로예요.')),
       );
     }
   }
@@ -1390,8 +1391,8 @@ class _StudyNotificationsCard extends StatelessWidget {
                       const SizedBox(height: 3),
                       Text(
                         plannedCount == 0
-                            ? '미래 일정이 없습니다. 일정을 저장하면 $platformName에서 알려드려요.'
-                            : '미래 일정 $plannedCount개를 $platformName 알림으로 관리합니다.',
+                            ? '예정된 일정이 없어요. 일정을 저장하면 $platformName에서 알려 드려요.'
+                            : '예정된 일정 $plannedCount개를 $platformName 알림으로 관리해요.',
                         style: Theme.of(context).textTheme.bodyMedium,
                       ),
                     ],
@@ -1462,7 +1463,7 @@ class _DeviceNotificationPreferencesCard extends StatelessWidget {
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
               title: const Text('이 기기에서 알림 사용'),
-              subtitle: const Text('알림 설정은 Drive로 동기화하지 않습니다.'),
+              subtitle: const Text('알림 설정은 Drive로 동기화하지 않아요.'),
               value: preferences.enabled,
               onChanged: hydrated
                   ? (value) => onChanged(preferences.copyWith(enabled: value))
@@ -1541,7 +1542,7 @@ class _DeviceNotificationPreferencesCard extends StatelessWidget {
                   color: colors.surfaceContainerHighest,
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: const Text('다가오는 일정이 없습니다.'),
+                child: const Text('다가오는 일정이 없어요.'),
               )
             else
               for (final spec in previews)
@@ -1636,10 +1637,10 @@ class _DeviceFeedbackPreferencesCardState
         preferredVoiceId: preferences.voiceIdByLanguage[widget.language.code],
         pitch: preferences.pitch,
       );
-      if (mounted) setState(() => _voiceStatus = '미리 듣기를 재생했습니다.');
+      if (mounted) setState(() => _voiceStatus = '미리 듣기를 재생했어요.');
     } catch (_) {
       if (mounted) {
-        setState(() => _voiceStatus = '이 기기에서 음성을 재생하지 못했습니다.');
+        setState(() => _voiceStatus = '이 기기에서 음성을 재생하지 못했어요.');
       }
     } finally {
       if (mounted) setState(() => _previewing = false);
@@ -1681,7 +1682,7 @@ class _DeviceFeedbackPreferencesCardState
           children: [
             Text('소리와 진동', style: Theme.of(context).textTheme.titleMedium),
             const SizedBox(height: 3),
-            Text('${widget.language.koreanName} 음성과 효과음, 진동 세기는 이 기기에만 저장됩니다.'),
+            Text('${widget.language.koreanName} 음성과 효과음, 진동 세기는 이 기기에만 저장해요.'),
             const SizedBox(height: 12),
             FutureBuilder<List<TtsVoice>>(
               future: _voices,
@@ -1709,7 +1710,7 @@ class _DeviceFeedbackPreferencesCardState
                                       widgets.ConnectionState.waiting
                                   ? '설치된 음성을 확인하는 중입니다.'
                                   : voices.isEmpty
-                                  ? '일치하는 설치 음성이 없어 시스템 기본값을 사용합니다.'
+                                  ? '일치하는 설치 음성이 없어 시스템 기본값을 사용해요.'
                                   : '${voices.length}개 설치 음성',
                             ),
                             items: [
@@ -1951,7 +1952,7 @@ class _WindowsWorkspaceCard extends StatelessWidget {
                       ),
                       const SizedBox(height: 3),
                       Text(
-                        '집중 창은 420×640으로 전환됩니다. 크기는 전환 후에도 자유롭게 조절할 수 있습니다.',
+                        '집중 창은 420×640 크기로 열려요. 열린 뒤에도 크기를 조절할 수 있어요.',
                         style: Theme.of(context).textTheme.bodySmall,
                       ),
                     ],
@@ -2751,7 +2752,7 @@ class _ConnectionCard extends ConsumerWidget {
                                   '${connection.lastSyncedAt == null ? '첫 동기화 대기' : '${_formatTime(connection.lastSyncedAt!)} 동기화'}'
                             : '${connection.folderName ?? 'Sprache'} 폴더 · '
                                   '${connection.lastSyncedAt == null ? '첫 동기화 대기' : '마지막 ${_formatTime(connection.lastSyncedAt!)}'}'
-                      : 'Google Drive를 연결하면 학습 자료와 진도를 저장할 수 있습니다.',
+                      : 'Google Drive를 연결하면 학습 자료와 진도를 저장할 수 있어요.',
                   maxLines: mobile
                       ? veryNarrow
                             ? 2
@@ -2831,7 +2832,7 @@ class _ConnectionCard extends ConsumerWidget {
                         Expanded(
                           child: Text(
                             pending.attempts == 0
-                                ? '변경 내용을 앱 내부 캐시에 보관했습니다. 연결되면 Drive에 반영합니다.'
+                                ? '변경 내용을 이 기기에 보관했어요. 연결되면 Drive에 반영해요.'
                                 : '동기화 재시도 ${pending.attempts}회 · '
                                       '${_formatTime(pending.nextAttemptAt.toLocal())} 이후 자동 재시도',
                             style: const TextStyle(
@@ -3065,17 +3066,17 @@ class _SyncPolicyPanel extends StatelessWidget {
               subtitle: Text(
                 policy.offlineLock
                     ? '다시 켤 때까지 Drive 연결과 동기화를 모두 멈춥니다.'
-                    : '잠시 인터넷을 쓰고 싶지 않을 때 Drive 동기화를 멈출 수 있습니다.',
+                    : '잠시 인터넷을 쓰고 싶지 않을 때 Drive 동기화를 멈출 수 있어요.',
               ),
             ),
           ),
           const SizedBox(height: 6),
           Text(
             policy.mode == SyncMode.manual
-                ? '변경 내용은 이 기기에 보관됩니다. 원할 때 “지금 동기화”를 누르세요.'
+                ? '변경 내용은 이 기기에 보관해요. 원할 때 “지금 동기화”를 누르세요.'
                 : policy.mode == SyncMode.wifiOnly
-                ? 'Wi-Fi가 아닐 때 자동 전송만 미룹니다. 수동 동기화는 항상 가능합니다.'
-                : 'Drive 연결 중 변경 사항을 자동으로 반영합니다.',
+                ? 'Wi-Fi가 아닐 때 자동 전송만 미뤄요. 직접 동기화할 수는 있어요.'
+                : 'Drive가 연결되면 변경 내용을 자동으로 반영해요.',
             style: Theme.of(context).textTheme.bodySmall,
           ),
         ],
@@ -3242,7 +3243,7 @@ class _SyncCenterDialog extends ConsumerWidget {
                             ),
                             const SizedBox(height: 3),
                             Text(
-                              '되돌리기 전 현재 상태는 따로 보관하지 않습니다. Drive가 연결되어 있으면 되돌린 내용도 바로 동기화됩니다.',
+                              '되돌리기 전 현재 상태는 따로 보관하지 않아요. Drive가 연결돼 있으면 되돌린 내용도 바로 동기화돼요.',
                               style: Theme.of(context).textTheme.bodySmall,
                             ),
                           ],
@@ -3283,7 +3284,7 @@ class _SyncCenterDialog extends ConsumerWidget {
               if (connection.history.isEmpty)
                 const Padding(
                   padding: EdgeInsets.symmetric(vertical: 16),
-                  child: Text('아직 이 기기의 동기화 기록이 없습니다.'),
+                  child: Text('아직 이 기기의 동기화 기록이 없어요.'),
                 )
               else
                 for (final entry in connection.history)
@@ -3322,7 +3323,7 @@ class _SyncCenterDialog extends ConsumerWidget {
             );
             if (!context.mounted) return;
             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('동기화 진단 JSON을 복사했습니다.')),
+              const SnackBar(content: Text('동기화 진단 JSON을 복사했어요.')),
             );
           },
           icon: const Icon(Icons.copy_all_rounded),
@@ -3394,7 +3395,7 @@ class _DriveFolderStatusPanel extends StatelessWidget {
       if (!context.mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('Drive 폴더 ID를 복사했습니다.')));
+      ).showSnackBar(const SnackBar(content: Text('Drive 폴더 ID를 복사했어요.')));
     }
 
     Future<void> openFolder() async {
@@ -3406,7 +3407,7 @@ class _DriveFolderStatusPanel extends StatelessWidget {
       if (!opened && context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('Drive 폴더를 열지 못했습니다. 폴더 ID를 복사해 확인해 주세요.'),
+            content: Text('Drive 폴더를 열지 못했어요. 폴더 ID를 복사해 확인해 주세요.'),
           ),
         );
       }
@@ -3502,7 +3503,7 @@ class _DriveRequiredSettingsCard extends StatelessWidget {
             const Icon(Icons.add_to_drive_rounded, size: 38),
             const SizedBox(height: 12),
             Text(
-              'Google Drive 연결이 필요합니다',
+              'Google Drive 연결이 필요해요',
               textAlign: TextAlign.center,
               style: Theme.of(
                 context,
@@ -3510,7 +3511,7 @@ class _DriveRequiredSettingsCard extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             const Text(
-              'Sprache는 Drive를 기본 저장 공간으로 사용합니다. 연결을 마치면 학습을 시작할 수 있어요.',
+              '샘플 학습은 지금도 할 수 있어요. Drive를 연결하면 학습 자료와 진도를 오래 보관하고 다른 기기에서도 이어갈 수 있어요.',
               textAlign: TextAlign.center,
             ),
             if (connection.diagnostic case final diagnostic?) ...[
@@ -3569,7 +3570,7 @@ class _DriveOnlyStoragePanel extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text(
-                  'Google Drive가 Sprache의 영구 저장 공간입니다. 앱 내부 저장소는 오프라인 작업과 안전한 동기화에만 사용합니다.',
+                  'Google Drive에 학습 데이터를 오래 보관해요. 앱 내부 저장소는 오프라인 학습과 동기화에 사용해요.',
                 ),
                 const SizedBox(height: 4),
                 Text(
@@ -3600,8 +3601,7 @@ class _ConnectionProgressPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final description = switch (stage) {
-      GoogleConnectionStage.checkingConnection =>
-        'Google Drive에 연결할 준비가 되었는지 확인하고 있습니다.',
+      GoogleConnectionStage.checkingConnection => 'Google Drive 연결을 확인하고 있어요.',
       GoogleConnectionStage.signIn =>
         isWindows
             ? '기본 브라우저에서 Google 계정을 선택하고 동의를 완료하세요. '
@@ -3609,13 +3609,12 @@ class _ConnectionProgressPanel extends StatelessWidget {
             : 'Google 계정을 선택하고 로그인 동의를 완료하세요.',
       GoogleConnectionStage.folderSelection =>
         '이어서 열리는 Google Drive 창에서 학습 자료를 보관할 폴더를 골라 주세요.',
-      GoogleConnectionStage.preparingDrive =>
-        '선택한 폴더에 Sprache 저장 공간을 준비하고 있습니다.',
+      GoogleConnectionStage.preparingDrive => '선택한 폴더에 저장 공간을 준비하고 있어요.',
       GoogleConnectionStage.linkingAccount =>
-        '다른 기기에서도 같은 폴더를 찾을 수 있도록 연결 정보를 저장하고 있습니다.',
-      GoogleConnectionStage.pulling => 'Drive 저장본에 문제가 없는지 확인하고 있습니다.',
-      GoogleConnectionStage.merging => '이 기기와 Drive의 변경 내용을 안전하게 합치고 있습니다.',
-      GoogleConnectionStage.pushing => '정리된 변경 내용을 Drive에 저장하고 있습니다.',
+        '다른 기기에서도 같은 폴더를 찾도록 연결 정보를 저장하고 있어요.',
+      GoogleConnectionStage.pulling => 'Drive 저장본을 확인하고 있어요.',
+      GoogleConnectionStage.merging => '이 기기와 Drive의 변경 내용을 합치고 있어요.',
+      GoogleConnectionStage.pushing => '변경 내용을 Drive에 저장하고 있어요.',
     };
     return Container(
       key: const Key('google-connection-progress'),
@@ -3771,7 +3770,7 @@ class _ConnectionErrorPanel extends StatelessWidget {
                   final messenger = ScaffoldMessenger.of(context);
                   messenger.removeCurrentSnackBar();
                   messenger.showSnackBar(
-                    const SnackBar(content: Text('오류 진단 내용을 복사했습니다.')),
+                    const SnackBar(content: Text('오류 진단 내용을 복사했어요.')),
                   );
                 },
                 icon: const Icon(Icons.copy_all_rounded, size: 18),
@@ -3855,7 +3854,7 @@ class _ConnectionErrorPanel extends StatelessWidget {
                   ),
                   const SizedBox(height: 3),
                   const Text(
-                    '개인 학습 내용은 이 화면이나 진단 정보에 표시하지 않습니다.',
+                    '개인 학습 내용은 이 화면이나 진단 정보에 표시하지 않아요.',
                     style: TextStyle(fontWeight: FontWeight.w700),
                   ),
                 ],
@@ -3922,7 +3921,7 @@ class _SyncMergeReportPanel extends StatelessWidget {
         ),
         subtitle: Text(
           report.isEmpty
-              ? '이 기기와 Drive 데이터가 같습니다.'
+              ? '이 기기와 Drive 데이터가 같아요.'
               : compact
               ? '↑ ${report.uploadCount} · ↓ ${report.downloadCount} · 검토 ${report.conflictCount}'
               : 'Drive로 ${report.uploadCount} · 이 기기로 ${report.downloadCount} · '
@@ -3940,7 +3939,7 @@ class _SyncMergeReportPanel extends StatelessWidget {
           if (report.changes.isEmpty)
             const Padding(
               padding: EdgeInsets.symmetric(vertical: 8),
-              child: Text('추가로 확인할 변경이 없습니다.'),
+              child: Text('추가로 확인할 변경이 없어요.'),
             )
           else
             for (final change in report.changes.take(20))
@@ -3989,7 +3988,7 @@ class _SyncMergeReportPanel extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(top: 9),
               child: Text(
-                '나머지 ${report.changes.length - 20}개 변경도 같은 기준으로 합쳤습니다.',
+                '나머지 ${report.changes.length - 20}개 변경도 같은 기준으로 합쳤어요.',
                 style: Theme.of(context).textTheme.bodySmall,
               ),
             ),
@@ -4228,7 +4227,7 @@ class _SettingsEmptySearch extends StatelessWidget {
             const Icon(Icons.search_off_rounded, size: 32),
             const SizedBox(height: 8),
             Text(
-              '“${query.trim()}”에 맞는 설정이 없습니다.',
+              '“${query.trim()}”에 맞는 설정이 없어요.',
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.titleSmall,
             ),
@@ -4430,9 +4429,9 @@ Future<void> _openPrivacyPolicy(BuildContext context, String rawUrl) async {
   if (!isSafeUrl ||
       !await launchUrl(uri, mode: LaunchMode.externalApplication)) {
     if (!context.mounted) return;
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(const SnackBar(content: Text('개인정보처리방침 페이지를 열 수 없습니다.')));
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('개인정보처리방침을 열 수 없어요. 잠시 후 다시 시도해 주세요.')),
+    );
   }
 }
 
@@ -4456,28 +4455,28 @@ Future<void> _showPrivacyDetails(
               const _PrivacyDetailSection(
                 title: '학습 자료를 저장하는 곳',
                 body:
-                    '학습 자료는 Google Drive에 영구 보관합니다. 앱 내부에는 '
-                    '오프라인 작업과 안전한 동기화에 필요한 캐시만 유지합니다.',
+                    '학습 자료는 Google Drive에 보관해요. 앱 내부에는 '
+                    '오프라인 학습과 동기화에 필요한 데이터만 보관해요.',
               ),
               const _PrivacyDetailSection(
                 title: 'Google 계정과 Drive 사용',
                 body:
                     'Sprache는 사용자가 고른 앱 파일을 다루는 권한(drive.file)과 '
-                    '기기 간 폴더 연결 정보를 보관하는 권한(drive.appdata)을 요청합니다. '
-                    '다른 Drive 문서는 읽지 않습니다.',
+                    '기기 간 폴더 연결 정보를 보관하는 권한(drive.appdata)을 요청해요. '
+                    '다른 Drive 문서는 읽지 않아요.',
               ),
               const _PrivacyDetailSection(
                 title: '발음 연습',
                 body:
-                    '마이크 입력은 기기의 음성 인식 기능이 처리합니다. 오디오와 인식된 '
+                    '마이크 입력은 기기의 음성 인식 기능이 처리해요. 오디오와 인식된 '
                     '문장은 저장하지 않고, 연습 결과만 학습 진도에 남깁니다.',
               ),
               const _PrivacyDetailSection(
                 title: '공유·판매',
                 body:
-                    '광고를 넣거나 데이터를 판매하지 않습니다. Google 로그인, Drive '
+                    '광고를 넣거나 데이터를 판매하지 않아요. Google 로그인, Drive '
                     '동기화와 기기 음성 인식에 필요한 경우를 빼고는 사용자 데이터를 '
-                    '다른 곳에 전달하지 않습니다.',
+                    '다른 곳에 전달하지 않아요.',
               ),
               const _PrivacyDetailSection(
                 title: '삭제와 연결 해제',
@@ -4485,7 +4484,7 @@ Future<void> _showPrivacyDetails(
                     '“이 기기에서 연결 해제”를 누르면 이 기기의 Google 로그인 정보만 '
                     '지우고 Drive의 숨김 연결 정보는 남겨 둡니다. “Drive 연결 정보 삭제”를 '
                     '누르면 Google 계정 확인 후 숨김 연결 정보도 지웁니다. 어느 경우에도 '
-                    '학습 자료와 Drive 파일은 자동으로 삭제하지 않습니다.',
+                    '학습 자료와 Drive 파일은 자동으로 삭제하지 않아요.',
               ),
               const _PrivacyDetailSection(
                 title: '문의',
@@ -4777,7 +4776,7 @@ class _BackupRestoreDialogState extends State<_BackupRestoreDialog> {
               const SizedBox(height: 12),
               const Text(
                 '현재 데이터를 지우지 않고 선택한 항목만 최신 내용으로 합칩니다. '
-                '손상됐거나 이 버전에서 읽을 수 없는 값은 가져오지 않습니다.',
+                '손상됐거나 이 버전에서 읽을 수 없는 값은 가져오지 않아요.',
               ),
             ],
           ),

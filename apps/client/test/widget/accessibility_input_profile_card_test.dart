@@ -185,7 +185,7 @@ void main() {
         find.byKey(const Key('accessibility-shortcut-conflict')),
         findsOneWidget,
       );
-      expect(find.textContaining('힌트 단축키가 중복'), findsOneWidget);
+      expect(find.textContaining('힌트 단축키가 겹쳐'), findsOneWidget);
     } finally {
       tester.view.reset();
     }

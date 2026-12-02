@@ -265,7 +265,7 @@ class _ExamSessionScreenState extends ConsumerState<ExamSessionScreen> {
     } on Object {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('영어 음성을 재생하지 못했습니다. 기기 음성을 확인해 주세요.')),
+          const SnackBar(content: Text('영어 음성을 재생하지 못했어요. 기기 음성을 확인해 주세요.')),
         );
       }
     } finally {
@@ -283,7 +283,7 @@ class _ExamSessionScreenState extends ConsumerState<ExamSessionScreen> {
           title: const Text('지금 채점할까요?'),
           content: Text(
             '아직 ${active.remainingCount}문제가 비어 있어요. '
-            '미응답은 오답으로 처리됩니다.',
+            '답하지 않은 문제는 오답으로 처리해요.',
           ),
           actions: [
             TextButton(
@@ -600,7 +600,7 @@ class _ExamResultViewState extends State<_ExamResultView> {
                           Text(
                             '미응답 '
                             '${widget.result.totalCount - widget.result.answers.length}개는 '
-                            '오답으로 처리됐습니다.',
+                            '오답으로 처리했어요.',
                           ),
                       ],
                     ),
@@ -635,7 +635,7 @@ class _ExamResultViewState extends State<_ExamResultView> {
                   const Card(
                     child: ListTile(
                       leading: Icon(Icons.emoji_events_rounded),
-                      title: Text('모두 맞혔습니다! 전체 풀이도 다시 볼 수 있어요.'),
+                      title: Text('모두 맞혔어요! 전체 풀이도 다시 볼 수 있어요.'),
                     ),
                   )
                 else

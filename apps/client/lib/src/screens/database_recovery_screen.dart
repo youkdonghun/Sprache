@@ -31,7 +31,7 @@ class _DatabaseRecoveryScreenState extends State<DatabaseRecoveryScreen> {
       if (mounted) _showMessage(message);
     } catch (_) {
       if (mounted) {
-        _showMessage('복구 파일을 저장하지 못했습니다. 저장 위치 권한을 확인해 주세요.');
+        _showMessage('복구 파일을 저장하지 못했어요. 저장 위치 권한을 확인해 주세요.');
       }
     } finally {
       if (mounted) setState(() => _exporting = false);
@@ -44,7 +44,7 @@ class _DatabaseRecoveryScreenState extends State<DatabaseRecoveryScreen> {
     try {
       await widget.onRetry();
     } catch (_) {
-      if (mounted) _showMessage('다시 열지 못했습니다. 안전 사본을 먼저 저장해 주세요.');
+      if (mounted) _showMessage('다시 열지 못했어요. 복구 사본을 먼저 저장해 주세요.');
     } finally {
       if (mounted) setState(() => _retrying = false);
     }
@@ -54,7 +54,7 @@ class _DatabaseRecoveryScreenState extends State<DatabaseRecoveryScreen> {
     await Clipboard.setData(
       ClipboardData(text: widget.diagnostic.clipboardText),
     );
-    if (mounted) _showMessage('민감한 원문 없이 진단 정보를 복사했습니다.');
+    if (mounted) _showMessage('개인 학습 내용을 제외한 진단 정보를 복사했어요.');
   }
 
   void _showMessage(String message) {
@@ -129,7 +129,7 @@ class _DatabaseRecoveryScreenState extends State<DatabaseRecoveryScreen> {
                             ),
                             const SizedBox(height: 10),
                             const Text(
-                              '복구가 끝날 때까지 학습 데이터에 새 내용을 쓰거나 초기화하지 않습니다. '
+                              '복구가 끝날 때까지 학습 데이터에 새 내용을 쓰거나 초기화하지 않아요. '
                               '먼저 안전 사본을 저장한 다음 앱을 다시 열어 보세요.',
                             ),
                             if (diagnostic.hasPreservedDatabase) ...[
@@ -151,7 +151,7 @@ class _DatabaseRecoveryScreenState extends State<DatabaseRecoveryScreen> {
                                     Expanded(
                                       child: Text(
                                         '원본 데이터 파일 ${diagnostic.preservedFiles.length}개를 '
-                                        '앱 안의 복구 폴더에 안전하게 보관했습니다.',
+                                        '앱 안의 복구 폴더에 보관했어요.',
                                         style: TextStyle(
                                           color: colors.onPrimaryContainer,
                                           fontWeight: FontWeight.w800,

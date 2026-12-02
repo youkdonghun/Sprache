@@ -106,7 +106,7 @@ class _DriveConnectionGateState extends ConsumerState<DriveConnectionGate> {
                             SizedBox(width: 9),
                             Expanded(
                               child: Text(
-                                'PDF 원본은 업로드하지 않습니다. Sprache가 만든 학습 데이터만 선택한 Drive 폴더에 저장합니다.',
+                                'PDF 원본은 올리지 않아요. 가져온 학습 데이터만 선택한 Drive 폴더에 저장해요.',
                               ),
                             ),
                           ],

@@ -65,7 +65,7 @@ class _DataHealthScreenState extends ConsumerState<DataHealthScreen> {
       _refresh();
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('상태를 다시 확인했습니다.')));
+      ).showSnackBar(const SnackBar(content: Text('상태를 다시 확인했어요.')));
     } finally {
       if (mounted) setState(() => _busySection = null);
     }
@@ -158,8 +158,8 @@ class _DataHealthScreenState extends ConsumerState<DataHealthScreen> {
                 const Card(
                   child: ListTile(
                     leading: Icon(Icons.warning_amber_rounded),
-                    title: Text('복구 사본 목록을 읽지 못했습니다.'),
-                    subtitle: Text('앱 데이터와 현재 저장 연결은 그대로 유지됩니다.'),
+                    title: Text('복구 사본 목록을 읽지 못했어요.'),
+                    subtitle: Text('앱 데이터와 현재 저장 연결은 그대로예요.'),
                   ),
                 ),
               ],
@@ -231,7 +231,7 @@ class _OfflineReadinessCard extends StatelessWidget {
               ),
             const Divider(),
             const Text(
-              '뜻 고르기, 직접 쓰기, 카드 복습은 인터넷 없이 이용할 수 있습니다. '
+              '뜻 고르기, 직접 쓰기, 카드 복습은 인터넷 없이 이용할 수 있어요. '
               '오프라인 음성이나 언어팩이 없으면 읽기 표기와 자기 평가로 이어집니다.',
             ),
           ],
@@ -377,7 +377,7 @@ class _BackupReceiptCard extends StatelessWidget {
           ? const ListTile(
               leading: Icon(Icons.receipt_long_outlined),
               title: Text('백업 확인 기록'),
-              subtitle: Text('아직 확인된 앱 내부 복구 사본이 없습니다.'),
+              subtitle: Text('아직 이 앱에서 만든 복구 사본이 없어요.'),
             )
           : ListTile(
               leading: Icon(
@@ -406,7 +406,7 @@ class _BackupReceiptCard extends StatelessWidget {
                   );
                   if (!context.mounted) return;
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('백업 정보를 복사했습니다.')),
+                    const SnackBar(content: Text('백업 정보를 복사했어요.')),
                   );
                 },
                 icon: const Icon(Icons.copy_rounded),
@@ -447,8 +447,8 @@ class _PendingSectionsCard extends StatelessWidget {
             const SizedBox(height: 3),
             Text(
               offlineLocked
-                  ? 'Drive 동기화 일시 중지를 해제하면 다시 시도할 수 있습니다.'
-                  : '빠뜨리는 항목이 없도록 최신 전체 저장본도 함께 확인합니다.',
+                  ? 'Drive 동기화 일시 중지를 해제하면 다시 시도할 수 있어요.'
+                  : '빠진 항목이 없도록 최신 전체 저장본도 함께 확인해요.',
               style: Theme.of(context).textTheme.bodySmall,
             ),
             for (final section in sections)

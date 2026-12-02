@@ -99,8 +99,8 @@ class _StartupReleaseUpdatePromptState
       _applying = true;
       _progress = null;
       _status = _coordinator.platformKey == 'pwa'
-          ? '새 웹 버전을 적용하고 있습니다.'
-          : '업데이트 파일을 준비하고 있습니다.';
+          ? '새 웹 버전을 적용하고 있어요.'
+          : '업데이트 파일을 준비하고 있어요.';
     });
     try {
       final result = await _coordinator.apply(
@@ -136,13 +136,13 @@ class _StartupReleaseUpdatePromptState
         manifest: check.manifest,
         origin: origin,
       );
-      if (mounted) setState(() => _status = 'Android·iPhone 설치 링크를 공유했습니다.');
+      if (mounted) setState(() => _status = 'Android·iPhone 설치 링크를 공유했어요.');
     } catch (error) {
       await Clipboard.setData(
         ClipboardData(text: appInstallShareText(check.manifest)),
       );
       if (mounted) {
-        setState(() => _status = '공유창을 열 수 없어 설치 링크를 복사했습니다.');
+        setState(() => _status = '공유 창을 열 수 없어 설치 링크를 복사했어요.');
       }
     } finally {
       if (mounted) setState(() => _sharing = false);
@@ -195,7 +195,7 @@ class _StartupReleaseUpdatePromptState
                                 const SizedBox(height: 2),
                                 Text(
                                   check.manifest.notes.firstOrNull ??
-                                      '업데이트하면 최신 기능과 수정 사항을 사용할 수 있습니다.',
+                                      '업데이트하면 최신 기능과 수정 사항을 사용할 수 있어요.',
                                   maxLines: 2,
                                   overflow: TextOverflow.ellipsis,
                                 ),
@@ -262,5 +262,5 @@ class _StartupReleaseUpdatePromptState
 
 String _updateMessageOf(Object error) {
   if (error is ReleaseUpdateException) return error.message;
-  return '업데이트 작업을 완료하지 못했습니다.';
+  return '업데이트를 마치지 못했어요. 다시 시도해 주세요.';
 }

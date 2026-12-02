@@ -352,7 +352,7 @@ class _BulkItemEditorDialogState extends State<BulkItemEditorDialog> {
       setState(() => _saving = false);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('표 편집 내용을 저장하지 못했습니다. $error'),
+          content: Text('표 편집 내용을 저장하지 못했어요. $error'),
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -389,7 +389,7 @@ class _BulkItemEditorDialogState extends State<BulkItemEditorDialog> {
                 children: [
                   Text('모든 자료 표로 수정'),
                   Text(
-                    '기본 데이터는 바꾼 행만 내 편집본으로 저장됩니다.',
+                    '기본 데이터에서 바꾼 행만 내 편집본으로 저장해요.',
                     style: TextStyle(fontSize: 12, fontWeight: FontWeight.w400),
                   ),
                 ],
@@ -499,7 +499,7 @@ class _BulkItemEditorDialogState extends State<BulkItemEditorDialog> {
                   if (_errorsById.isNotEmpty)
                     MaterialBanner(
                       content: Text(
-                        '빈 표현·뜻, 너무 긴 값 또는 문장 토큰 불일치가 있습니다. '
+                        '표현이나 뜻이 비었거나, 값이 너무 길거나, 문장 토큰이 맞지 않아요. '
                         '빨간 표시가 있는 행을 고치면 전체를 안전하게 저장할 수 있어요.',
                       ),
                       leading: Icon(
@@ -628,7 +628,7 @@ class _BulkGridPasteDialogState extends State<_BulkGridPasteDialog> {
             Text(
               'Excel·Sheets에서 수정한 표를 그대로 붙여넣으세요. '
               '“Excel용 표 복사”로 가져간 표는 자료 ID를 기준으로 정확히 찾아 '
-              '순서가 바뀌어도 안전하게 적용합니다. ID가 없으면 표현이나 현재 행 순서로 찾아요.',
+              '행 순서가 바뀌어도 적용해요. ID가 없으면 표현이나 현재 행 순서로 찾아요.',
             ),
             const SizedBox(height: 8),
             const Text(
@@ -726,7 +726,7 @@ class _BulkEditorEmpty extends StatelessWidget {
         children: [
           const Icon(Icons.search_off_rounded, size: 44),
           const SizedBox(height: 10),
-          Text(changedOnly ? '변경한 행이 없습니다.' : '검색 결과가 없습니다.'),
+          Text(changedOnly ? '변경한 행이 없어요.' : '검색 결과가 없어요.'),
           const SizedBox(height: 8),
           TextButton(onPressed: onShowAll, child: const Text('전체 행 보기')),
         ],

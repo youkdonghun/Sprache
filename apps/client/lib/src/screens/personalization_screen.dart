@@ -1206,11 +1206,11 @@ class _ThemeProfileManagerState extends State<_ThemeProfileManager> {
       return;
     }
     if (name.runes.length > 40) {
-      setState(() => _error = '프로필 이름은 40자까지 사용할 수 있습니다.');
+      setState(() => _error = '프로필 이름은 40자까지 쓸 수 있어요.');
       return;
     }
     if (widget.preferences.themeProfiles.length >= 5) {
-      setState(() => _error = '테마 프로필은 최대 5개까지 저장할 수 있습니다.');
+      setState(() => _error = '테마 프로필은 최대 5개까지 저장할 수 있어요.');
       return;
     }
     final id = 'theme_${DateTime.now().microsecondsSinceEpoch}';
@@ -1272,7 +1272,7 @@ class _ThemeProfileManagerState extends State<_ThemeProfileManager> {
 
   void _duplicate(AppThemeProfile profile) {
     if (widget.preferences.themeProfiles.length >= 5) {
-      setState(() => _error = '테마 프로필은 최대 5개까지 저장할 수 있습니다.');
+      setState(() => _error = '테마 프로필은 최대 5개까지 저장할 수 있어요.');
       return;
     }
     const suffix = ' 복사본';

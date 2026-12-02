@@ -73,7 +73,7 @@ class _LanguagePackScreenState extends ConsumerState<LanguagePackScreen> {
       if (!mounted) return;
       setState(() {
         _loading = false;
-        _errorMessage = '언어팩 목록을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.';
+        _errorMessage = '언어팩 목록을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.';
       });
     }
   }
@@ -93,7 +93,7 @@ class _LanguagePackScreenState extends ConsumerState<LanguagePackScreen> {
       if (mounted) _showMessage(error.message.toString());
     } on Object {
       if (mounted) {
-        _showMessage('언어팩을 받지 못했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.');
+        _showMessage('언어팩을 받지 못했어요. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.');
       }
     } finally {
       if (mounted) setState(() => _downloadingPackId = null);

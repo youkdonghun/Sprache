@@ -124,14 +124,14 @@ class _SessionBuilderScreenState extends ConsumerState<SessionBuilderScreen> {
     final messenger = ScaffoldMessenger.of(context);
     messenger.removeCurrentSnackBar();
     final message = !hasFutureSchedule
-        ? '“${saved.title}”을 내 학습 설정에 저장했습니다.'
+        ? '“${saved.title}”을 내 학습 설정에 저장했어요.'
         : switch (permission) {
             StudyNotificationPermission.granted =>
-              '“${saved.title}” 일정과 기기 알림을 저장했습니다.',
+              '“${saved.title}” 일정과 기기 알림을 저장했어요.',
             StudyNotificationPermission.denied =>
-              '“${saved.title}” 일정은 저장했습니다. 알림 권한을 켜면 시간에 맞춰 알려드려요.',
+              '“${saved.title}” 일정은 저장했어요. 알림 권한을 켜면 시간에 맞춰 알려 드려요.',
             StudyNotificationPermission.unavailable =>
-              '“${saved.title}” 일정은 저장했습니다. 이 기기에서는 알림을 예약하지 못했습니다.',
+              '“${saved.title}” 일정은 저장했어요. 이 기기에서는 알림을 예약하지 못했어요.',
           };
     messenger.showSnackBar(
       SnackBar(
@@ -722,7 +722,7 @@ class _SessionBuilderScreenState extends ConsumerState<SessionBuilderScreen> {
                     children: [
                       _FilterChoices(
                         label: '자료 레벨',
-                        emptyLabel: '현재 코스에 레벨 정보가 없습니다.',
+                        emptyLabel: '현재 코스에 레벨 정보가 없어요.',
                         values: levels,
                         selected: _plan.levels,
                         keyPrefix: 'session-level',
@@ -732,7 +732,7 @@ class _SessionBuilderScreenState extends ConsumerState<SessionBuilderScreen> {
                       const SizedBox(height: 18),
                       _FilterChoices(
                         label: '태그 · 여러 개 선택 시 하나라도 일치',
-                        emptyLabel: '현재 코스에 선택할 태그가 없습니다.',
+                        emptyLabel: '현재 코스에 선택할 태그가 없어요.',
                         values: tags,
                         selected: _plan.tags,
                         keyPrefix: 'session-tag',
@@ -810,7 +810,7 @@ class _SessionBuilderScreenState extends ConsumerState<SessionBuilderScreen> {
                             _setPlan(_plan.copyWith(recordProgress: value)),
                         title: const Text('진도 기록'),
                         subtitle: const Text(
-                          '끄면 XP·연속 학습일·SRS·정오답 통계를 바꾸지 않습니다.',
+                          '끄면 XP·연속 학습일·복습 일정·정오답 통계가 바뀌지 않아요.',
                         ),
                       ),
                       const Divider(height: 28),
@@ -1324,7 +1324,7 @@ class _MobileSessionEditor extends StatelessWidget {
               ),
               _FilterChoices(
                 label: '자료 레벨',
-                emptyLabel: '현재 주제에 레벨 정보가 없습니다.',
+                emptyLabel: '현재 주제에 레벨 정보가 없어요.',
                 values: levels,
                 selected: plan.levels,
                 keyPrefix: 'session-level',
@@ -1334,7 +1334,7 @@ class _MobileSessionEditor extends StatelessWidget {
               const SizedBox(height: 14),
               _FilterChoices(
                 label: '태그 · 하나라도 일치',
-                emptyLabel: '현재 주제에 태그 정보가 없습니다.',
+                emptyLabel: '현재 주제에 태그 정보가 없어요.',
                 values: tags,
                 selected: plan.tags,
                 keyPrefix: 'session-tag',
@@ -1392,7 +1392,7 @@ class _MobileSessionEditor extends StatelessWidget {
                 onChanged: (value) =>
                     onChanged(plan.copyWith(recordProgress: value)),
                 title: const Text('진도 기록'),
-                subtitle: const Text('끄면 XP·연속일·복습 기록이 바뀌지 않습니다.'),
+                subtitle: const Text('끄면 XP·연속 학습일·복습 기록이 바뀌지 않아요.'),
               ),
               const Divider(height: 28),
               _ExamScheduleEditor(
@@ -1606,9 +1606,9 @@ class _ContentKindField extends StatelessWidget {
       label: '자료 유형',
       value: value,
       helperText: switch (value) {
-        _SessionContentKind.mixed => '단어와 문장을 현재 비율에 맞춰 섞습니다.',
-        _SessionContentKind.words => '단어 자료만 문제에 사용합니다.',
-        _SessionContentKind.sentences => '문장 자료만 문제에 사용합니다.',
+        _SessionContentKind.mixed => '단어와 문장을 현재 비율에 맞춰 섞어요.',
+        _SessionContentKind.words => '단어 자료만 문제에 사용해요.',
+        _SessionContentKind.sentences => '문장 자료만 문제에 사용해요.',
       },
       prefixIcon: Icons.text_snippet_outlined,
       options: const [
@@ -2082,7 +2082,7 @@ class _LearningGroupSelector extends StatelessWidget {
         ),
         Text(
           selectedIds.isEmpty
-              ? '선택하지 않으면 현재 범위의 모든 자료를 사용합니다.'
+              ? '선택하지 않으면 현재 범위의 모든 자료를 사용해요.'
               : '${selectedIds.length}개 그룹을 복제 없이 이번 세션에 합칩니다.',
           style: Theme.of(context).textTheme.bodySmall,
         ),
@@ -2318,7 +2318,7 @@ class _ExamScheduleEditor extends StatelessWidget {
         Text('목표일까지 학습 계획', style: Theme.of(context).textTheme.titleSmall),
         const SizedBox(height: 4),
         Text(
-          '현재 필터와 그룹의 남은 자료가 바뀌면 하루 권장량도 자동으로 다시 계산됩니다.',
+          '현재 필터와 그룹의 남은 자료가 바뀌면 하루 권장량도 다시 계산해요.',
           style: Theme.of(context).textTheme.bodySmall,
         ),
         const SizedBox(height: 10),
@@ -2497,7 +2497,7 @@ class _ManualItemPickerState extends State<_ManualItemPicker> {
             SizedBox(
               height: 300,
               child: visible.isEmpty
-                  ? const Center(child: Text('조건에 맞는 표현이 없습니다.'))
+                  ? const Center(child: Text('조건에 맞는 표현이 없어요.'))
                   : ListView.builder(
                       itemCount: visible.length,
                       itemBuilder: (context, index) {
@@ -2581,8 +2581,8 @@ class _Header extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     generalTopic
-                        ? '지금 고른 내용은 $languageName 주제에만 저장됩니다.'
-                        : '지금 고른 내용은 $languageName 학습에만 저장됩니다.',
+                        ? '지금 고른 내용은 $languageName 주제에만 저장해요.'
+                        : '지금 고른 내용은 $languageName 학습에만 저장해요.',
                     style: Theme.of(context).textTheme.bodyMedium,
                   ),
                   const SizedBox(height: 5),

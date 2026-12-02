@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sprache/src/app.dart';
 import 'package:sprache/src/data/study_store.dart';
+import 'package:sprache/src/domain/app_experience_preferences.dart';
 import 'package:sprache/src/domain/study_preferences.dart';
 import 'package:sprache/src/services/study_notification_service.dart';
 import 'package:sprache/src/state/app_state.dart';
@@ -20,6 +21,7 @@ void main() {
     final store = MemoryStudyStore(
       preferences: StudyPreferences(
         onboardingCompleted: true,
+        experience: const AppExperiencePreferences(reduceMotion: true),
         savedSessionPlans: [
           StudySessionPlan(
             planId: 'settings-alert',
@@ -49,7 +51,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('학습 일정 알림'), findsOneWidget);
-      expect(find.text('미래 일정 1개를 Android 알림으로 관리합니다.'), findsOneWidget);
+      expect(find.text('예정된 일정 1개를 Android 알림으로 관리해요.'), findsOneWidget);
 
       final button = find.byKey(
         const Key('study-notification-configure-button'),
@@ -64,7 +66,7 @@ void main() {
         notifications.reconciledPlans.last.single.planId,
         'settings-alert',
       );
-      expect(find.textContaining('미래 일정 1개의 알림'), findsOneWidget);
+      expect(find.textContaining('예정된 일정 1개의 알림'), findsOneWidget);
       expect(tester.takeException(), isNull);
     } finally {
       debugDefaultTargetPlatformOverride = null;

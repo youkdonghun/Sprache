@@ -767,7 +767,7 @@ class _FlashcardScreenState extends ConsumerState<FlashcardScreen> {
                           enabled: true,
                           onTap: _reveal,
                           label:
-                              '뜻 보기. 카드를 뒤집은 뒤 평가 버튼으로 이동합니다. 단축키 $revealShortcut.',
+                              '뜻 보기. 카드를 뒤집은 뒤 평가 버튼으로 이동하세요. 단축키 $revealShortcut.',
                           child: ExcludeSemantics(
                             child: FilledButton.icon(
                               key: const Key('reveal-flashcard'),

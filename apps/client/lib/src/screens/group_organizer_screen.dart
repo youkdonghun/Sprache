@@ -385,7 +385,7 @@ class _GroupOrganizerScreenState extends ConsumerState<GroupOrganizerScreen> {
       }
       _showUndoMessage(
         '${itemIds.length}개 자료를 “$group” 그룹에 '
-        '${moving ? '이동' : '추가'}했습니다.',
+        '${moving ? '이동' : '추가'}했어요.',
         snapshot,
       );
     } finally {
@@ -526,7 +526,7 @@ class _GroupOrganizerScreenState extends ConsumerState<GroupOrganizerScreen> {
         _selectedIds.clear();
       });
       _showUndoMessage(
-        '$moved개 자료를 “${targetSubject.name}” 주제로 이동했습니다. 현재 주제는 유지합니다.',
+        '$moved개 자료를 “${targetSubject.name}” 주제로 옮겼어요. 현재 주제는 그대로예요.',
         snapshot,
         openSubjectId: target,
         openSubjectName: targetSubject.name,
@@ -550,7 +550,7 @@ class _GroupOrganizerScreenState extends ConsumerState<GroupOrganizerScreen> {
         title: Text('“$group” 그룹을 삭제할까요?'),
         content: Text(
           '$count개 자료에서 이 그룹만 빼요. '
-          '자료와 학습 기록은 그대로 남습니다.',
+          '자료와 학습 기록은 그대로예요.',
         ),
         actions: [
           TextButton(
@@ -609,7 +609,7 @@ class _GroupOrganizerScreenState extends ConsumerState<GroupOrganizerScreen> {
             Text(
               destructive
                   ? '기존 그룹은 바뀌지만 자료와 학습 기록은 그대로 남아요.'
-                  : '기존 그룹은 그대로 두고 새 그룹만 추가해요. 나중에 되돌릴 수 있습니다.',
+                  : '기존 그룹은 그대로 두고 새 그룹만 추가해요. 나중에 되돌릴 수 있어요.',
               style: Theme.of(context).textTheme.bodySmall,
             ),
           ],
@@ -695,7 +695,7 @@ class _GroupOrganizerScreenState extends ConsumerState<GroupOrganizerScreen> {
     await controller.setLearningGroupPinned(group, pinned);
     if (!mounted) return;
     _showUndoMessage(
-      pinned ? '“$group” 그룹을 위에 고정했습니다.' : '“$group” 그룹 고정을 해제했습니다.',
+      pinned ? '“$group” 그룹을 위에 고정했어요.' : '“$group” 그룹 고정을 해제했어요.',
       snapshot,
     );
     _syncAfterLocalChange();
@@ -716,7 +716,7 @@ class _GroupOrganizerScreenState extends ConsumerState<GroupOrganizerScreen> {
       for (final group in reordered) group.name,
     ]);
     if (!mounted) return;
-    _showUndoMessage('학습 그룹 순서를 변경했습니다.', snapshot);
+    _showUndoMessage('학습 그룹 순서를 바꿨어요.', snapshot);
     _syncAfterLocalChange();
   }
 
@@ -727,7 +727,7 @@ class _GroupOrganizerScreenState extends ConsumerState<GroupOrganizerScreen> {
         .map((item) => item.id)
         .toSet();
     if (ids.isEmpty) {
-      _showMessage('“$group” 그룹에 학습할 자료가 없습니다.');
+      _showMessage('“$group” 그룹에 학습할 자료가 없어요.');
       return;
     }
     final current = ref.read(appControllerProvider).preferences.sessionPlan;
@@ -1068,8 +1068,8 @@ class _GroupOrganizerScreenState extends ConsumerState<GroupOrganizerScreen> {
                       const SizedBox(height: 4),
                       Text(
                         mobileMode == _GroupTransferMode.add
-                            ? '기존 그룹을 유지하고 선택한 그룹을 추가합니다.'
-                            : '기존 그룹을 해제하고 선택한 그룹으로 이동합니다.',
+                            ? '기존 그룹은 그대로 두고 선택한 그룹을 추가해요.'
+                            : '기존 그룹을 빼고 선택한 그룹으로 옮겨요.',
                       ),
                       const SizedBox(height: 10),
                       SegmentedButton<_GroupTransferMode>(
@@ -1379,7 +1379,7 @@ class _SourcePanel extends StatelessWidget {
             child: items.isEmpty
                 ? const _OrganizerEmpty(
                     icon: Icons.search_off_rounded,
-                    title: '조건에 맞는 자료가 없습니다',
+                    title: '조건에 맞는 자료가 없어요',
                     detail: '검색어나 왼쪽 필터를 바꿔 보세요.',
                   )
                 : ListView.separated(
@@ -1637,7 +1637,7 @@ class _TargetPanel extends StatelessWidget {
               icon: groups.isEmpty
                   ? Icons.create_new_folder_outlined
                   : Icons.search_off_rounded,
-              title: groups.isEmpty ? '아직 만든 그룹이 없습니다' : '검색 결과가 없습니다',
+              title: groups.isEmpty ? '아직 만든 그룹이 없어요' : '검색 결과가 없어요',
               detail: groups.isEmpty
                   ? '새 그룹을 만들거나 자료를 골라 바로 넣어 보세요.'
                   : '다른 그룹 이름이나 설명을 검색해 보세요.',
@@ -1711,13 +1711,13 @@ class _TargetPanel extends StatelessWidget {
                               value: _GroupTransferMode.add,
                               icon: Icon(Icons.add_rounded),
                               label: Text('추가'),
-                              tooltip: '기존 그룹을 유지합니다.',
+                              tooltip: '기존 그룹을 그대로 둬요.',
                             ),
                             ButtonSegment(
                               value: _GroupTransferMode.move,
                               icon: Icon(Icons.drive_file_move_outline),
                               label: Text('이동'),
-                              tooltip: '기존 그룹을 해제합니다.',
+                              tooltip: '기존 그룹을 해제해요.',
                             ),
                           ],
                           selected: {mode},

@@ -69,7 +69,7 @@ class _ReleaseUpdateCardState extends State<ReleaseUpdateCard> {
     if (_checking || _applying) return;
     setState(() {
       _checking = true;
-      _status = '최신 버전을 확인하고 있습니다.';
+      _status = '최신 버전을 확인하고 있어요.';
       _check = null;
     });
     try {
@@ -81,10 +81,10 @@ class _ReleaseUpdateCardState extends State<ReleaseUpdateCard> {
       setState(() {
         _check = result;
         _status = result.updateAvailable
-            ? '${result.manifest.version} 업데이트를 사용할 수 있습니다.'
+            ? '${result.manifest.version} 업데이트를 사용할 수 있어요.'
             : result.canRedownloadCurrentAndroidApk
-            ? '현재 최신 버전입니다. 필요하면 APK를 다시 받을 수 있습니다.'
-            : '현재 최신 버전을 사용하고 있습니다.';
+            ? '현재 최신 버전이에요. 필요하면 APK를 다시 받을 수 있어요.'
+            : '현재 최신 버전을 사용하고 있어요.';
       });
     } catch (error) {
       if (!mounted) return;
@@ -105,8 +105,8 @@ class _ReleaseUpdateCardState extends State<ReleaseUpdateCard> {
       _applying = true;
       _progress = null;
       _status = _coordinator.platformKey == 'pwa'
-          ? '새 웹 버전을 적용하고 있습니다.'
-          : '업데이트 파일을 준비하고 있습니다.';
+          ? '새 웹 버전을 적용하고 있어요.'
+          : '업데이트 파일을 준비하고 있어요.';
     });
     try {
       final result = await _coordinator.apply(
@@ -116,7 +116,7 @@ class _ReleaseUpdateCardState extends State<ReleaseUpdateCard> {
           setState(() {
             _progress = total <= 0 ? null : received / total;
             _status = _progress == null
-                ? '업데이트 파일을 다운로드하고 있습니다.'
+                ? '업데이트 파일을 받고 있어요.'
                 : '다운로드 ${(_progress! * 100).clamp(0, 100).round()}%';
           });
         },
@@ -141,13 +141,13 @@ class _ReleaseUpdateCardState extends State<ReleaseUpdateCard> {
         manifest: _check?.manifest,
         origin: origin,
       );
-      if (mounted) setState(() => _status = 'Android·iPhone 설치 링크를 공유했습니다.');
+      if (mounted) setState(() => _status = 'Android·iPhone 설치 링크를 공유했어요.');
     } catch (error) {
       await Clipboard.setData(
         ClipboardData(text: appInstallShareText(_check?.manifest)),
       );
       if (mounted) {
-        setState(() => _status = '공유창을 열 수 없어 설치 링크를 복사했습니다.');
+        setState(() => _status = '공유 창을 열 수 없어 설치 링크를 복사했어요.');
       }
     } finally {
       if (mounted) setState(() => _sharing = false);
@@ -267,5 +267,5 @@ class _ReleaseUpdateCardState extends State<ReleaseUpdateCard> {
 
 String _messageOf(Object error) {
   if (error is ReleaseUpdateException) return error.message;
-  return '업데이트 작업을 완료하지 못했습니다.';
+  return '업데이트를 마치지 못했어요. 다시 시도해 주세요.';
 }

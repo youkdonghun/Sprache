@@ -33,7 +33,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('읽기 전용 복구 모드'), findsOneWidget);
-    expect(find.textContaining('쓰거나 초기화하지 않습니다'), findsOneWidget);
+    expect(find.textContaining('쓰거나 초기화하지 않아요'), findsOneWidget);
     expect(find.byKey(const Key('database-preserved-status')), findsOneWidget);
     expect(tester.takeException(), isNull);
 

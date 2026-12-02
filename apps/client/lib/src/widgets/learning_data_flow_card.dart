@@ -326,7 +326,7 @@ class LearningDataFlowCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  '그룹을 바꾸거나 옮겨도 원본 자료와 학습 기록은 그대로 남습니다. '
+                  '그룹을 바꾸거나 옮겨도 원본 자료와 학습 기록은 그대로예요. '
                   '그룹은 같은 자료를 원하는 방식으로 묶어 보는 정리 도구예요.',
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
@@ -334,12 +334,12 @@ class LearningDataFlowCard extends StatelessWidget {
                 const _StorageRow(
                   icon: Icons.inventory_2_outlined,
                   title: '앱 기본 자료',
-                  detail: '앱에 처음부터 들어 있으며, 직접 고치기 전까지 원본 그대로 유지됩니다.',
+                  detail: '앱에 처음부터 들어 있어요. 직접 고치기 전에는 원본 그대로예요.',
                 ),
                 const _StorageRow(
                   icon: Icons.phone_android_rounded,
                   title: '앱 내부 오프라인 캐시',
-                  detail: '인터넷이 잠시 끊겨도 학습할 수 있도록 운영체제의 앱 전용 공간에만 작업 내용을 보관합니다.',
+                  detail: '인터넷이 끊겨도 학습할 수 있도록 이 기기의 앱 전용 공간에 작업 내용을 보관해요.',
                 ),
                 _StorageRow(
                   icon: driveConnected
@@ -348,12 +348,12 @@ class LearningDataFlowCard extends StatelessWidget {
                   title: 'Google Drive',
                   detail: driveConnected
                       ? '사용자가 고른 Sprache 폴더와 이 기기의 변경 내용을 맞춥니다.'
-                      : '학습 자료를 영구 저장하려면 Google Drive 연결이 필요합니다.',
+                      : '학습 자료를 오래 보관하려면 Google Drive 연결이 필요해요.',
                 ),
                 const _StorageRow(
                   icon: Icons.settings_suggest_outlined,
                   title: 'Drive의 숨김 연결 정보',
-                  detail: '다른 기기에서도 같은 Sprache 폴더를 찾을 수 있게 연결 정보만 보관합니다.',
+                  detail: '다른 기기에서도 같은 Sprache 폴더를 찾도록 연결 정보만 보관해요.',
                   last: true,
                 ),
                 if (!driveConnected && onConnectDrive != null) ...[

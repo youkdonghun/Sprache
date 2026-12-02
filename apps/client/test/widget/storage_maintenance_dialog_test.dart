@@ -27,7 +27,7 @@ void main() {
     await tester.pump();
 
     expect(
-      find.text('자동 삭제하지 않습니다. 30일 보존 기간이 지난 항목만 직접 선택할 수 있습니다.'),
+      find.text('자동으로 삭제하지 않아요. 30일 보존 기간이 지난 항목만 직접 선택할 수 있어요.'),
       findsOneWidget,
     );
     expect(find.textContaining('Drive 연결 후'), findsOneWidget);

@@ -997,10 +997,10 @@ class _ShadowingLadder extends StatelessWidget {
           '발음 사다리 ${_selectedIndex + 1}단계, ${selectedStage.label}. '
           '${selectedStage.instruction}',
       hint: tapAdvances
-          ? '빈 공간을 두 번 눌러 다음 단계로 이동할 수 있습니다. 화면의 단계 버튼도 항상 사용할 수 있습니다.'
+          ? '빈 공간을 두 번 누르면 다음 단계로 가요. 화면의 단계 버튼도 사용할 수 있어요.'
           : swipeChanges
-          ? '좌우로 밀어 단계를 이동할 수 있습니다. 화면의 단계 버튼도 항상 사용할 수 있습니다.'
-          : '화면의 단계 버튼으로 이동합니다.',
+          ? '좌우로 밀어 단계를 옮겨요. 화면의 단계 버튼도 사용할 수 있어요.'
+          : '화면의 단계 버튼으로 이동해요.',
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onDoubleTap: tapAdvances ? () => _selectRelative(1) : null,
@@ -1422,7 +1422,7 @@ class _PronunciationScoreDisclosure extends StatelessWidget {
             Align(
               alignment: Alignment.centerLeft,
               child: Text(
-                '기기 음성 인식 결과와 목표 문장의 글자 일치도를 비교합니다. '
+                '기기 음성 인식 결과와 목표 문장의 글자가 얼마나 같은지 비교해요. '
                 '억양이나 개별 음소를 정밀 분석하는 점수는 아닙니다.',
                 style: Theme.of(context).textTheme.bodySmall,
               ),
@@ -1571,7 +1571,7 @@ class _RecognitionPanel extends StatelessWidget {
         ? transcript.trim().isEmpty
               ? '발음 인식 중. 말을 시작해 주세요.'
               : '발음 인식 중. 현재 인식 내용 ${transcript.trim()}.'
-        : '발음 인식 대기. 마이크 버튼을 누르면 인식된 문장이 표시됩니다.';
+        : '발음을 기다리고 있어요. 마이크 버튼을 누르면 인식한 문장이 보여요.';
     return Semantics(
       key: const Key('pronunciation-status-live-region'),
       container: true,
@@ -1644,7 +1644,7 @@ class _RecognitionPanel extends StatelessWidget {
                 transcript.isEmpty
                     ? listening
                           ? '말을 시작해 주세요…'
-                          : '마이크 버튼을 누르면 인식된 문장이 여기에 표시됩니다.'
+                          : '마이크 버튼을 누르면 인식한 문장이 여기에 보여요.'
                     : transcript,
                 textAlign: transcript.isEmpty
                     ? TextAlign.center

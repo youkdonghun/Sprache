@@ -321,7 +321,7 @@ void main() {
       expect(find.textContaining('선택 3개'), findsWidgets);
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
-      expect(find.textContaining('선택을 해제했습니다'), findsOneWidget);
+      expect(find.textContaining('선택을 해제했어요'), findsOneWidget);
       expect(find.textContaining('선택 3개'), findsNothing);
       expect(tester.takeException(), isNull);
       debugDefaultTargetPlatformOverride = null;

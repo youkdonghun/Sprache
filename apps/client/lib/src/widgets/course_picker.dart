@@ -167,7 +167,7 @@ Future<void> showSubjectPicker(BuildContext context) async {
                               style: Theme.of(context).textTheme.titleLarge,
                             ),
                             Text(
-                              '선택한 주제의 자료와 진도가 모든 화면에 적용됩니다.',
+                              '선택한 주제의 자료와 진도가 모든 화면에 적용돼요.',
                               style: Theme.of(context).textTheme.bodySmall,
                             ),
                           ],
@@ -677,7 +677,7 @@ Future<void> _showSubjectActions(
               key: Key('edit-study-subject-action-${subject.id}'),
               leading: const Icon(Icons.edit_rounded),
               title: const Text('이름·기호·설명 수정'),
-              subtitle: const Text('학습 자료와 진도는 그대로 유지됩니다.'),
+              subtitle: const Text('학습 자료와 진도는 그대로예요.'),
               onTap: () {
                 Navigator.pop(sheetContext);
                 _showSubjectEditor(context, ref, existing: subject);
@@ -729,8 +729,8 @@ Future<void> _confirmHideSubject(
     builder: (dialogContext) => AlertDialog(
       title: Text('“${subject.name}” 주제를 숨길까요?'),
       content: const Text(
-        '등록한 단어·문장·학습 진도는 삭제하지 않습니다. '
-        '주제 목록의 “숨긴 주제”에서 언제든 다시 복원할 수 있습니다.',
+        '등록한 단어·문장·학습 진도는 삭제하지 않아요. '
+        '주제 목록의 “숨긴 주제”에서 언제든 복원할 수 있어요.',
       ),
       actions: [
         TextButton(
@@ -750,7 +750,7 @@ Future<void> _confirmHideSubject(
     await ref.read(appControllerProvider.notifier).hideStudySubject(subject.id);
     if (!context.mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('“${subject.name}” 주제를 숨겼습니다. 자료는 유지됩니다.')),
+      SnackBar(content: Text('“${subject.name}” 주제를 숨겼어요. 자료는 그대로예요.')),
     );
   } on FormatException catch (error) {
     if (!context.mounted) return;
@@ -777,7 +777,7 @@ Future<void> _showHiddenSubjects(BuildContext context, WidgetRef ref) async {
           children: [
             Text('숨긴 주제', style: Theme.of(context).textTheme.titleLarge),
             const SizedBox(height: 6),
-            const Text('복원하면 자료와 이전 학습 진도를 그대로 다시 사용할 수 있습니다.'),
+            const Text('복원하면 자료와 이전 학습 진도를 다시 사용할 수 있어요.'),
             const SizedBox(height: 10),
             for (final subject in hidden)
               ListTile(
@@ -829,8 +829,8 @@ Future<void> _showSubjectEditor(
                 children: [
                   Text(
                     existing?.isLanguage == true
-                        ? '표시 이름과 기호를 바꿔도 기본 언어 자료와 학습 진도는 그대로 유지됩니다.'
-                        : '언어뿐 아니라 자격증, 스포츠, 업무, 취미처럼 외우고 싶은 내용을 한 주제로 묶습니다.',
+                        ? '표시 이름과 기호를 바꿔도 기본 언어 자료와 학습 진도는 그대로예요.'
+                        : '언어, 자격증, 스포츠, 업무, 취미 등 외우고 싶은 내용을 한 주제로 묶어요.',
                     style: Theme.of(context).textTheme.bodyMedium,
                   ),
                   const SizedBox(height: 16),
@@ -974,8 +974,8 @@ Future<void> _showSubjectEditor(
       SnackBar(
         content: Text(
           existing == null
-              ? '“${result.name}” 주제를 만들었습니다.'
-              : '“${result.name}” 주제를 수정했습니다.',
+              ? '“${result.name}” 주제를 만들었어요.'
+              : '“${result.name}” 주제를 수정했어요.',
         ),
       ),
     );

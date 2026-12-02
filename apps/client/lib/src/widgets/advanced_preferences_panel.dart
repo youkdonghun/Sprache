@@ -160,7 +160,7 @@ class AdvancedPreferencesPanel extends StatelessWidget {
               controlKey: const Key('appearance-reduce-motion'),
               semanticLabel: '움직임 줄이기 설정',
               title: '움직임 줄이기',
-              subtitle: '화면 전환과 강조 애니메이션을 최소화합니다.',
+              subtitle: '화면 전환과 강조 효과의 움직임을 줄여요.',
               value: experiencePreferences.motionLevel != AppMotionLevel.full,
               onChanged: (value) => onExperiencePreferencesChanged(
                 experiencePreferences.copyWith(
@@ -226,7 +226,7 @@ class AdvancedPreferencesPanel extends StatelessWidget {
               controlKey: const Key('audio-offline-voice'),
               semanticLabel: '오프라인 음성 우선 설정',
               title: '오프라인 음성 우선',
-              subtitle: '인터넷 없이 쓸 수 있는 기기 음성을 먼저 재생합니다.',
+              subtitle: '인터넷 없이 쓸 수 있는 기기 음성을 먼저 재생해요.',
               value: interactionPreferences.preferOfflineVoice,
               onChanged: (value) => onInteractionPreferencesChanged(
                 interactionPreferences.copyWith(preferOfflineVoice: value),
