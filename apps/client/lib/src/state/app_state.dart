@@ -2442,7 +2442,17 @@ class AppController extends StateNotifier<AppState> {
     final isSameDay = previousDay == studiedDay;
     final isOlderDay = previousDay != null && studiedDay.isBefore(previousDay);
     final isConsecutive =
-        previousDay != null && studiedDay.difference(previousDay).inDays == 1;
+        previousDay != null &&
+        DateTime.utc(studiedDay.year, studiedDay.month, studiedDay.day)
+                .difference(
+                  DateTime.utc(
+                    previousDay.year,
+                    previousDay.month,
+                    previousDay.day,
+                  ),
+                )
+                .inDays ==
+            1;
     final nextDailyXpLedger = <String, Map<String, int>>{
       if (isSameDay || isOlderDay)
         for (final entry in state.dailyXpByCourseAndReplica.entries)
@@ -4871,9 +4881,13 @@ class AppController extends StateNotifier<AppState> {
       progress: mergedProgress,
       totalXp: _sumXpLedger(mergedXpByReplica),
       xpByReplica: mergedXpByReplica,
-      streakDays: _maxInt(
-        state.streakDays,
-        (remoteProfile['streakDays'] as num?)?.toInt() ?? 0,
+      // Legacy snapshots only have a scalar streak and its anchor date.
+      // Never attach an older scalar to the newer device's study date.
+      streakDays: _mergeAnchoredStreakDays(
+        localDays: state.streakDays,
+        localDate: state.lastStudyDate,
+        remoteDays: (remoteProfile['streakDays'] as num?)?.toInt() ?? 0,
+        remoteDate: remoteLastStudyDate,
       ),
       dailyXp: _sumDailyXpByCourse(mergedDailyXpByCourse),
       dailyXpByCourse: mergedDailyXpByCourse,
@@ -5769,6 +5783,25 @@ bool _progressCandidateWins(ProgressRecord candidate, ProgressRecord current) {
 }
 
 int _maxInt(int left, int right) => left >= right ? left : right;
+
+int _mergeAnchoredStreakDays({
+  required int localDays,
+  required DateTime? localDate,
+  required int remoteDays,
+  required DateTime? remoteDate,
+}) {
+  if (localDate == null) return remoteDate == null ? 0 : remoteDays;
+  if (remoteDate == null) return localDays;
+  final localDay = DateTime.utc(localDate.year, localDate.month, localDate.day);
+  final remoteDay = DateTime.utc(
+    remoteDate.year,
+    remoteDate.month,
+    remoteDate.day,
+  );
+  if (localDay.isAfter(remoteDay)) return localDays;
+  if (remoteDay.isAfter(localDay)) return remoteDays;
+  return _maxInt(localDays, remoteDays);
+}
 
 const _maximumXp = 1000000000;
 const _maximumXpReplicaCount = 500;

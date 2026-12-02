@@ -139,6 +139,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen>
   Timer? _breakReminderTimer;
   Timer? _examTimer;
   var _questionGeneration = 0;
+  List<String>? _currentChoiceOrder;
   var _autoPlayedQuestionGeneration = -1;
   var _speechGeneration = 0;
   var _subjectChangeHandled = false;
@@ -980,6 +981,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen>
   void _prepareExercise() {
     _autoAdvanceTimer?.cancel();
     _questionGeneration++;
+    _currentChoiceOrder = null;
     _speechGeneration++;
     unawaited(_baseTtsService.stop());
     _selectedChoice = null;
@@ -990,7 +992,9 @@ class _StudyScreenState extends ConsumerState<StudyScreen>
     _answerController.clear();
     _orderedTokens = [];
     _remainingTokens = [..._item.sentenceTokens];
-    _remainingTokens.shuffle(Random(_stableSeed(_item.id)));
+    _remainingTokens.shuffle(
+      Random(_stableSeed('$_sessionId|$_index|${_item.id}|tokens')),
+    );
     _questionPresentedAt = _now;
     _scheduleQuestionAudio();
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -1213,7 +1217,9 @@ class _StudyScreenState extends ConsumerState<StudyScreen>
         _answerController.clear();
         _orderedTokens = [];
         _remainingTokens = [..._item.sentenceTokens]
-          ..shuffle(Random(_stableSeed(_item.id)));
+          ..shuffle(
+            Random(_stableSeed('$_sessionId|$_index|${_item.id}|tokens')),
+          );
         _questionPresentedAt = _now;
       });
       _persistActiveSession(_index, clearInputCheckpoint: true);
@@ -1359,35 +1365,41 @@ class _StudyScreenState extends ConsumerState<StudyScreen>
   }
 
   List<String> _choices() {
+    final cached = _currentChoiceOrder;
+    if (cached != null) return cached;
     final controller = ref.read(appControllerProvider.notifier);
     final candidates = controller.selectedItems;
     final effectiveChoiceCount = _liveDifficulty.choiceCountFor(_choiceCount);
     if (_mode == _ExerciseMode.listeningDiscrimination) {
-      return _listeningDiscriminationQuestion(
+      return _currentChoiceOrder = _listeningDiscriminationQuestion(
         choiceCount: effectiveChoiceCount,
       ).choices;
     }
     if (_mode == _ExerciseMode.cloze) {
-      return _applyChoiceOrder(
+      return _currentChoiceOrder = _applyChoiceOrder(
         _choiceBuilder.clozeChoices(
           target: _item,
           answer: _clozeAnswer,
           candidates: candidates,
           count: effectiveChoiceCount,
+          instanceSeed:
+              '$_sessionId|$_index|${_item.id}|${_activeSession.wrongCount}',
         ),
       );
     }
     if (_recognitionIsReversed) {
-      return _reverseRecognitionChoices(
+      return _currentChoiceOrder = _reverseRecognitionChoices(
         candidates,
         choiceCount: effectiveChoiceCount,
       );
     }
-    return _applyChoiceOrder(
+    return _currentChoiceOrder = _applyChoiceOrder(
       _choiceBuilder.recognitionChoices(
         target: _item,
         candidates: candidates,
         count: effectiveChoiceCount,
+        instanceSeed:
+            '$_sessionId|$_index|${_item.id}|${_activeSession.wrongCount}',
       ),
     );
   }
@@ -1398,6 +1410,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen>
     target: _item,
     candidates: ref.read(appControllerProvider.notifier).selectedItems,
     choiceCount: choiceCount ?? _liveDifficulty.choiceCountFor(_choiceCount),
+    instanceSeed: '$_sessionId|$_index|${_item.id}|listening',
   );
 
   List<String> _reverseRecognitionChoices(
@@ -1426,25 +1439,17 @@ class _StudyScreenState extends ConsumerState<StudyScreen>
       );
     }
     final choices = byNormalized.values.toList(growable: false);
-    if (_interaction.shuffleChoices) {
-      return [...choices]..sort(
-        (left, right) => _stableSeed(
-          '${_item.id}|choice|$left',
-        ).compareTo(_stableSeed('${_item.id}|choice|$right')),
-      );
-    }
-    return choices;
+    return [...choices]..sort(
+      (left, right) => _stableSeed(
+        '$_sessionId|$_index|${_item.id}|choice|$left',
+      ).compareTo(_stableSeed('$_sessionId|$_index|${_item.id}|choice|$right')),
+    );
   }
 
   List<String> _applyChoiceOrder(List<String> choices) {
-    if (_interaction.shuffleChoices) return choices;
-    final answer = _expectedAnswer;
-    final normalizedAnswer = _normalizedChoice(answer);
-    return [
-      answer,
-      for (final choice in choices)
-        if (_normalizedChoice(choice) != normalizedAnswer) choice,
-    ];
+    // Turning shuffle off retains the question's initial order. It must not
+    // expose the answer as the first option.
+    return choices;
   }
 
   QuizHintMode get _quizHintMode => switch (_mode) {
@@ -1502,8 +1507,9 @@ class _StudyScreenState extends ConsumerState<StudyScreen>
     if (_correct != null || _mode != _ExerciseMode.sentenceOrder) return;
     setState(() {
       _orderedTokens = [];
-      _remainingTokens = [..._item.sentenceTokens]
-        ..shuffle(Random(_stableSeed(_item.id)));
+      _remainingTokens = [
+        ..._item.sentenceTokens,
+      ]..shuffle(Random(_stableSeed('$_sessionId|$_index|${_item.id}|tokens')));
     });
     _scheduleDraftCheckpoint();
   }

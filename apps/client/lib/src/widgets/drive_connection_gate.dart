@@ -5,26 +5,39 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../state/app_state.dart';
 import '../state/connection_state.dart';
 
-class DriveConnectionGate extends ConsumerWidget {
+class DriveConnectionGate extends ConsumerStatefulWidget {
   const DriveConnectionGate({super.key, required this.child});
 
   final Widget child;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<DriveConnectionGate> createState() =>
+      _DriveConnectionGateState();
+}
+
+class _DriveConnectionGateState extends ConsumerState<DriveConnectionGate> {
+  bool _guestPreview = false;
+
+  @override
+  Widget build(BuildContext context) {
     final config = ref.watch(appConfigProvider);
     // Widget tests and the explicit mock/demo build keep their deterministic
-    // in-memory workflow. Every production artifact is built with mock mode
-    // disabled and therefore always enters through this Drive gate.
-    if (config.mockMode) return child;
+    // in-memory workflow.
+    if (config.mockMode) return widget.child;
     final app = ref.watch(appControllerProvider);
     final connection = ref.watch(connectionControllerProvider);
-    // Drive authorization is required for the first permanent save, but it
-    // must not lock an already-linked user out of locally cached learning.
+    // A local preview can be opened before Drive authorization. A linked user
+    // also retains access to cached learning while offline.
     // Web access tokens intentionally live only in memory, so a PWA restart
     // can temporarily leave the runtime disconnected until the next explicit
     // sync/reconnect. The persisted binding is enough to open the app offline.
-    if (app.isHydrated && app.driveConnected) return child;
+    if (app.isHydrated &&
+        (app.driveConnected ||
+            _guestPreview ||
+            app.progress.isNotEmpty ||
+            app.preferences.onboardingCompleted)) {
+      return widget.child;
+    }
 
     final busy = connection.busy || !app.isHydrated;
     final stage = connection.stage;
@@ -66,14 +79,14 @@ class DriveConnectionGate extends ConsumerWidget {
                       ),
                       const SizedBox(height: 20),
                       Text(
-                        'Google Drive로 시작하기',
+                        '먼저 3문제 배워 볼까요?',
                         textAlign: TextAlign.center,
                         style: Theme.of(context).textTheme.headlineSmall
                             ?.copyWith(fontWeight: FontWeight.w900),
                       ),
                       const SizedBox(height: 10),
                       Text(
-                        'Sprache는 학습 자료와 진도를 내 Google Drive에 보관합니다. 연결을 마치면 어느 기기에서든 같은 자료로 이어서 학습할 수 있어요.',
+                        '로그인 없이 샘플을 풀어 볼 수 있어요. Google Drive를 연결하면 다른 기기에서도 진도를 이어서 학습할 수 있어요.',
                         textAlign: TextAlign.center,
                         style: Theme.of(context).textTheme.bodyMedium,
                       ),
@@ -151,6 +164,14 @@ class DriveConnectionGate extends ConsumerWidget {
                                   .connect(),
                         icon: const Icon(Icons.login_rounded),
                         label: Text(error == null ? 'Google로 계속' : '다시 연결'),
+                      ),
+                      const SizedBox(height: 10),
+                      OutlinedButton(
+                        key: const Key('start-guest-preview'),
+                        onPressed: busy
+                            ? null
+                            : () => setState(() => _guestPreview = true),
+                        child: const Text('로그인 없이 3문제 체험'),
                       ),
                     ],
                   ),

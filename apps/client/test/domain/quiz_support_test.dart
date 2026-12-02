@@ -69,6 +69,34 @@ void main() {
     expect(second, first);
   });
 
+  test('a new exercise instance can change the answer position', () {
+    final target = _item(id: 'target', text: 'cat', translation: '고양이');
+    final candidates = [
+      _item(id: 'a', text: 'dog', translation: '개'),
+      _item(id: 'b', text: 'bird', translation: '새'),
+      _item(id: 'c', text: 'fish', translation: '물고기'),
+    ];
+    final positions = <int>{};
+    for (var turn = 0; turn < 20; turn++) {
+      final seed = 'session-$turn|question-0';
+      final choices = choiceBuilder.recognitionChoices(
+        target: target,
+        candidates: candidates,
+        instanceSeed: seed,
+      );
+      expect(
+        choiceBuilder.recognitionChoices(
+          target: target,
+          candidates: candidates,
+          instanceSeed: seed,
+        ),
+        choices,
+      );
+      positions.add(choices.indexOf('고양이'));
+    }
+    expect(positions.length, greaterThan(1));
+  });
+
   test('cloze choices exclude punctuation and duplicate tokens', () {
     final target = _item(
       id: 'sentence-target',

@@ -22,6 +22,41 @@ class ReviewScheduler {
       );
     }
 
+    // A successful answer during the same learning step is useful practice,
+    // but it is not evidence of delayed recall. Keep an earned interval intact.
+    final previous = current.lastStudiedAt;
+    final due = current.nextReviewAt;
+    final delayedRecall =
+        previous != null &&
+        studiedAt.toUtc().difference(previous.toUtc()) >=
+            const Duration(hours: 20) &&
+        (due == null || !studiedAt.isBefore(due));
+    if (current.currentIntervalDays > 0 && !delayedRecall) {
+      return current.copyWith(
+        correctCount: current.correctCount + 1,
+        lastStudiedAt: studiedAt,
+        lastResult: rating,
+      );
+    }
+    // A right answer immediately after a lapse completes relearning. It does
+    // not restore the old long interval or count as a scheduled review.
+    final relearning =
+        current.status == LearningStatus.learning &&
+        current.wrongCount > 0 &&
+        previous != null &&
+        studiedAt.toUtc().difference(previous.toUtc()) <
+            const Duration(hours: 20);
+    if (relearning) {
+      return current.copyWith(
+        status: LearningStatus.review,
+        correctCount: current.correctCount + 1,
+        currentIntervalDays: 1,
+        nextReviewAt: studiedAt.add(const Duration(days: 1)),
+        lastStudiedAt: studiedAt,
+        lastResult: rating,
+      );
+    }
+
     final multiplier = switch (rating) {
       ReviewRating.hard => 1.2,
       ReviewRating.good => 2.2,

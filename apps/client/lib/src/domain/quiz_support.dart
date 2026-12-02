@@ -9,6 +9,7 @@ class QuizChoiceBuilder {
     required LearningItem target,
     required Iterable<LearningItem> candidates,
     int count = 4,
+    String? instanceSeed,
   }) {
     final ranked = candidates
         .where((candidate) => candidate.id != target.id)
@@ -31,7 +32,7 @@ class QuizChoiceBuilder {
       return score != 0 ? score : left.tie.compareTo(right.tie);
     });
     return _stableChoiceOrder(
-      target.id,
+      instanceSeed ?? target.id,
       target.primaryTranslation,
       ranked.map((candidate) => candidate.value),
       count,
@@ -43,6 +44,7 @@ class QuizChoiceBuilder {
     required String answer,
     required Iterable<LearningItem> candidates,
     int count = 4,
+    String? instanceSeed,
   }) {
     final bestByToken = <String, ({String value, int score, String tie})>{};
     for (final candidate in candidates) {
@@ -81,7 +83,7 @@ class QuizChoiceBuilder {
         return score != 0 ? score : left.tie.compareTo(right.tie);
       });
     return _stableChoiceOrder(
-      target.id,
+      instanceSeed ?? target.id,
       answer,
       ranked.map((candidate) => candidate.value),
       count,

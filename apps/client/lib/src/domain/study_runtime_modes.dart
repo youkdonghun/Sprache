@@ -282,6 +282,7 @@ class ListeningDiscriminationBuilder {
     required LearningItem target,
     required Iterable<LearningItem> candidates,
     int choiceCount = 4,
+    String? instanceSeed,
   }) {
     final readingScheme = _preferredReadingScheme(target);
     final alternatives = _eligibleAlternatives(target, candidates);
@@ -293,8 +294,8 @@ class ListeningDiscriminationBuilder {
       }
     }
     values.sort((left, right) {
-      final leftKey = _stableKey('${target.id}|$left');
-      final rightKey = _stableKey('${target.id}|$right');
+      final leftKey = _stableKey('${instanceSeed ?? target.id}|$left');
+      final rightKey = _stableKey('${instanceSeed ?? target.id}|$right');
       final order = leftKey.compareTo(rightKey);
       return order != 0 ? order : left.compareTo(right);
     });

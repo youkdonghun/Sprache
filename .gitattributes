@@ -1,0 +1,4 @@
+language-packs/packs/*.json text eol=lf
+language-packs/catalog.json text eol=lf
+exam-packs/packs/*.json text eol=lf
+exam-packs/catalog.json text eol=lf

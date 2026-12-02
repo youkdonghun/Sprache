@@ -20,9 +20,6 @@ const normalize = (value) => value
   .normalize('NFKC')
   .replace(/\s+/gu, ' ')
   .trim();
-const reviewedKoreanPronunciations = new Map([
-  ['en:51299', '비프'],
-]);
 
 function chineseTermAndReading(value) {
   const normalized = normalize(value);
@@ -54,9 +51,6 @@ function buildItems(definition, alignment) {
       continue;
     }
     seenConcepts.add(conceptId);
-    const koreanPronunciation = reviewedKoreanPronunciations.get(
-      `${definition.language}:${row.conceptId}`,
-    );
     const termKey = parsed.term.toLocaleLowerCase(definition.language);
     const existing = itemsByTerm.get(termKey);
     if (existing) {
@@ -83,7 +77,6 @@ function buildItems(definition, alignment) {
       priority: 3,
       ...(row.kana ? { kana: normalize(row.kana) } : {}),
       ...(parsed.pinyin ? { pinyin: parsed.pinyin } : {}),
-      ...(koreanPronunciation ? { korean_pronunciation: koreanPronunciation } : {}),
     });
   }
   return [...itemsByTerm.values()];
@@ -97,9 +90,11 @@ function buildPack(definition, items) {
     title: `${definition.name} 생활 핵심 어휘 ${items.length}`,
     description: 'TUFS의 한국어 대응 생활 핵심 어휘 전체본입니다. 앱 기본 자료와 겹치면 중복 없이 합쳐집니다.',
     language: definition.language,
-    version: '2026.09.2',
-    revision: 2,
-    publishedAt,
+    version: definition.language === 'en' ? '2026.09.3' : '2026.09.2',
+    revision: definition.language === 'en' ? 3 : 2,
+    publishedAt: definition.language === 'en'
+      ? '2026-09-03T05:10:00Z'
+      : publishedAt,
     license: 'CC-BY-4.0',
     attribution: 'TUFS Open Language Resources, adapted by Sprache',
     items,

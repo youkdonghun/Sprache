@@ -657,7 +657,7 @@ class HomeScreen extends ConsumerWidget {
                               subtitle: activeSubject.isLanguage
                                   ? activeSubject.contentLanguage.nativeName
                                   : '나만의 학습 주제',
-                              streakDays: state.streakDays,
+                              streakDays: state.currentStreakDaysAt(now),
                               connected: state.driveConnected,
                               showStreak: experience.showStreak,
                               showSyncStatus: false,
@@ -2063,7 +2063,7 @@ class _HomeHeader extends StatelessWidget {
                 label: '$streakDays일',
                 color: AppTheme.warning,
                 tooltip: '연속 학습 $streakDays일',
-                showLabel: !narrow,
+                showLabel: true,
               ),
             const SizedBox(width: 8),
             _HeaderBadge(

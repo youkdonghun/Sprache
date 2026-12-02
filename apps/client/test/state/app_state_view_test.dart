@@ -24,4 +24,16 @@ void main() {
 
     expect(state.activeCourseDailyXpAt(DateTime(2026, 7, 31)), 10);
   });
+
+  test(
+    'a missed day clears the visible current streak before another answer',
+    () {
+      final state = AppState.initial().copyWith(
+        streakDays: 30,
+        lastStudyDate: DateTime(2026, 11, 20),
+      );
+      expect(state.currentStreakDaysAt(DateTime(2026, 11, 21)), 30);
+      expect(state.currentStreakDaysAt(DateTime(2026, 12, 2)), 0);
+    },
+  );
 }

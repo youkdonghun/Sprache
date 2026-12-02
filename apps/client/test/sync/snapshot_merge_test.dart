@@ -16,6 +16,36 @@ import 'package:sprache/src/state/app_state.dart';
 import 'package:sprache/src/sync/snapshot_validator.dart';
 
 void main() {
+  test(
+    'an older scalar streak cannot be attached to a newer study date',
+    () async {
+      final localProfile = StoredProfile(
+        selectedLanguage: LanguageTag.english,
+        totalXp: 100,
+        streakDays: 30,
+        dailyXp: 10,
+        badges: const {},
+        driveConnected: true,
+        progress: const {},
+        lastStudyDate: DateTime.utc(2026, 11, 20),
+      );
+      final controller = AppController(MemoryStudyStore(profile: localProfile));
+      await Future<void>.delayed(Duration.zero);
+      final remote = {
+        'schemaVersion': 1,
+        'profile': {
+          'streakDays': 1,
+          'lastStudyDate': '2026-12-02T00:00:00.000Z',
+        },
+      };
+      await controller.mergeRemoteSnapshot(remote);
+      await controller.mergeRemoteSnapshot(remote);
+      expect(controller.state.lastStudyDate, DateTime.utc(2026, 12, 2));
+      expect(controller.state.streakDays, 1);
+      controller.dispose();
+    },
+  );
+
   test('newer local advanced settings beat a stale remote snapshot', () async {
     final localUpdatedAt = DateTime.utc(2026, 7, 31, 10);
     final remoteUpdatedAt = DateTime.utc(2026, 7, 31, 9);

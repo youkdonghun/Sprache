@@ -105,7 +105,7 @@ test('repository publishes one curated download pack for every learning language
   }
 });
 
-test('English pack keeps the reviewed beef pronunciation', async () => {
+test('English pack omits Hangul pronunciation under the 1.40.2 policy', async () => {
   const pack = JSON.parse(await readFile(
     join(repositoryRoot, 'language-packs', 'packs', 'sprache-en-tufs-core-2026-09.json'),
     'utf8',
@@ -113,7 +113,7 @@ test('English pack keeps the reviewed beef pronunciation', async () => {
   const beef = pack.items.find((item) => item.term === 'beef');
   assert.ok(beef);
   assert.equal(beef.meaning, '쇠고기');
-  assert.equal(beef.korean_pronunciation, '비프');
+  assert.ok(pack.items.every((item) => !Object.hasOwn(item, 'korean_pronunciation')));
 });
 
 test('publishes complete and separate TOSS and TOEIC vocabulary packs', async () => {

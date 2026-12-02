@@ -14,6 +14,34 @@ import 'package:sprache/src/state/app_state.dart';
 import 'package:sprache/src/state/connection_state.dart';
 
 void main() {
+  testWidgets('production startup can enter the local sample without Drive', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          studyStoreProvider.overrideWithValue(MemoryStudyStore()),
+          appConfigProvider.overrideWithValue(
+            const AppConfig(
+              googleAndroidClientId: '',
+              googleDesktopClientId: '',
+              googleAppleClientId: '',
+              googleServerClientId: '',
+              appEnvironment: 'test',
+              mockMode: false,
+            ),
+          ),
+        ],
+        child: const SpracheApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('start-guest-preview')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('start-guest-preview')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('home-header')), findsOneWidget);
+  });
+
   testWidgets(
     'Windows explains loopback and shows the current Google connection step',
     (tester) async {
