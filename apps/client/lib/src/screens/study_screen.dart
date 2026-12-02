@@ -200,6 +200,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen>
   var _saveAnnouncement = '';
   DateTime? _sessionSavedAt;
   bool _attendanceAwardedThisSession = false;
+  bool _completionPosePreloaded = false;
   var _examSetupComplete = false;
   var _examTimedOut = false;
   var _examRemainingSeconds = 0;
@@ -805,6 +806,21 @@ class _StudyScreenState extends ConsumerState<StudyScreen>
       case null:
         context.go(_returnRoute);
         return;
+    }
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_completionPosePreloaded) return;
+    _completionPosePreloaded = true;
+    for (final pose in [ShuraPose.lessonComplete, ShuraPose.milestone]) {
+      unawaited(
+        precacheImage(
+          AssetImage('assets/shura/${pose.asset}'),
+          context,
+        ).catchError((Object _) {}),
+      );
     }
   }
 
