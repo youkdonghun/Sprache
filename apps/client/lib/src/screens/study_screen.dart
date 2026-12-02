@@ -17,6 +17,7 @@ import '../domain/app_experience_preferences.dart';
 import '../domain/content_management.dart';
 import '../domain/course_path.dart';
 import '../domain/language.dart';
+import '../domain/learning_day_policy.dart';
 import '../domain/learning_item.dart';
 import '../domain/progress.dart';
 import '../domain/quiz_support.dart';
@@ -197,6 +198,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen>
   var _adaptiveSkillByItemId = <String, StudySkill>{};
   var _saveAnnouncement = '';
   DateTime? _sessionSavedAt;
+  bool _attendanceAwardedThisSession = false;
   var _examSetupComplete = false;
   var _examTimedOut = false;
   var _examRemainingSeconds = 0;
@@ -1963,40 +1965,46 @@ class _StudyScreenState extends ConsumerState<StudyScreen>
     if (_sessionSaved || _sessionCorrect + _sessionWrong == 0) return;
     _sessionSaved = true;
     _saveAnnouncement = '학습 결과를 저장하고 있어요.';
-    await ref
-        .read(appControllerProvider.notifier)
-        .finishSession(
-          StudySessionSummary(
-            sessionId: _sessionId,
-            courseId: _activeSession.courseId,
-            startedAt: _sessionStartedAt,
-            endedAt: _now,
-            correctCount: _sessionCorrect,
-            wrongCount: _sessionWrong,
-            earnedXp: _sessionXp,
-            origin: _activeSession.origin,
-            rootSessionId: _activeSession.lineageRootId,
-            parentSessionId: _activeSession.parentSessionId,
-            generation: _activeSession.generation,
-            pauseCount: _activeSession.pauseCount,
-            resumeCount: _activeSession.resumeCount,
-            journey: _activeSession.journey,
-            itemIds: _orderedUnique(
-              _activeSession.originalItemIds.isEmpty
-                  ? _queue.map((item) => item.id)
-                  : _activeSession.originalItemIds,
-            ),
-            wrongItemIds: Set.unmodifiable(_wrongItemIds),
-            finalCorrectItemIds: Set.unmodifiable(_finalCorrectItemIds),
-            mode: widget.mode,
-            historyFilter: widget.historyFilter,
-            recordProgress: _recordProgress,
-            backlogRecovery: _backlogRecovery,
-            attemptMetrics: List.unmodifiable(_attemptMetrics),
-          ),
-        );
+    final controller = ref.read(appControllerProvider.notifier);
+    final previousLearningDays = controller.state.learningDayEvents
+        .map((event) => event.learningDate)
+        .toSet();
+    await controller.finishSession(
+      StudySessionSummary(
+        sessionId: _sessionId,
+        courseId: _activeSession.courseId,
+        startedAt: _sessionStartedAt,
+        endedAt: _now,
+        correctCount: _sessionCorrect,
+        wrongCount: _sessionWrong,
+        earnedXp: _sessionXp,
+        origin: _activeSession.origin,
+        rootSessionId: _activeSession.lineageRootId,
+        parentSessionId: _activeSession.parentSessionId,
+        generation: _activeSession.generation,
+        pauseCount: _activeSession.pauseCount,
+        resumeCount: _activeSession.resumeCount,
+        journey: _activeSession.journey,
+        itemIds: _orderedUnique(
+          _activeSession.originalItemIds.isEmpty
+              ? _queue.map((item) => item.id)
+              : _activeSession.originalItemIds,
+        ),
+        wrongItemIds: Set.unmodifiable(_wrongItemIds),
+        finalCorrectItemIds: Set.unmodifiable(_finalCorrectItemIds),
+        mode: widget.mode,
+        historyFilter: widget.historyFilter,
+        recordProgress: _recordProgress,
+        backlogRecovery: _backlogRecovery,
+        attemptMetrics: List.unmodifiable(_attemptMetrics),
+      ),
+    );
     if (!mounted) return;
+    final awardedAttendance = controller.state.learningDayEvents.any(
+      (event) => !previousLearningDays.contains(event.learningDate),
+    );
     setState(() {
+      _attendanceAwardedThisSession = awardedAttendance;
       _sessionSavedAt = _now.toUtc();
       _saveAnnouncement = '학습 결과를 저장했어요.';
     });
@@ -2227,6 +2235,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen>
       _sessionId = newSessionId;
       _sessionSaved = false;
       _sessionSavedAt = null;
+      _attendanceAwardedThisSession = false;
       _saveAnnouncement = '';
       _practiceResultSaved = false;
       _challengeScore = null;
@@ -2877,6 +2886,9 @@ class _StudyScreenState extends ConsumerState<StudyScreen>
               ? '학습 결과를 저장하고 있어요.'
               : _saveAnnouncement,
           receipt: receipt,
+          milestoneAwarded:
+              _attendanceAwardedThisSession &&
+              isLearningStreakMilestone(receipt.streakDays),
           recordProgress: _recordProgress,
           onRetryMistakes: widget.examMode ? null : _retryMistakes,
           onScheduleNext: () async {
@@ -4943,6 +4955,7 @@ class _CompletionScreen extends StatelessWidget {
     required this.examReport,
     required this.saveStatus,
     required this.receipt,
+    required this.milestoneAwarded,
     required this.recordProgress,
     required this.onRetryMistakes,
     required this.onScheduleNext,
@@ -4976,6 +4989,7 @@ class _CompletionScreen extends StatelessWidget {
   final ExamReport? examReport;
   final String saveStatus;
   final StudyCompletionReceipt receipt;
+  final bool milestoneAwarded;
   final bool recordProgress;
   final VoidCallback? onRetryMistakes;
   final VoidCallback onScheduleNext;
@@ -5015,7 +5029,11 @@ class _CompletionScreen extends StatelessWidget {
       AppEncouragementTone.minimal => '학습 완료',
     };
     final title = examReport == null
-        ? standardTitle
+        ? milestoneAwarded
+              ? encouragementTone == AppEncouragementTone.minimal
+                    ? '연속 ${receipt.streakDays}일'
+                    : '${receipt.streakDays}일 연속 학습, 해냈어요!'
+              : standardTitle
         : examReport!.passed
         ? '시험 통과 · ${examReport!.score}점'
         : '시험 완료 · ${examReport!.score}점';
@@ -5057,9 +5075,7 @@ class _CompletionScreen extends StatelessWidget {
                       if (defaultTargetPlatform != TargetPlatform.windows &&
                           constraints.maxWidth < 600) ...[
                         ShuraCharacter(
-                          pose:
-                              receipt.streakDays >= 7 &&
-                                  receipt.streakDays % 7 == 0
+                          pose: milestoneAwarded
                               ? ShuraPose.milestone
                               : ShuraPose.lessonComplete,
                           width: 140,

@@ -471,8 +471,7 @@ class HomeScreen extends ConsumerWidget {
               : absentDays >= 3
               ? ShuraPose.returning
               : completedToday &&
-                    state.currentStreakDaysAt(now) >= 7 &&
-                    state.currentStreakDaysAt(now) % 7 == 0
+                    isLearningStreakMilestone(state.currentStreakDaysAt(now))
               ? ShuraPose.milestone
               : completedToday
               ? ShuraPose.dailyComplete

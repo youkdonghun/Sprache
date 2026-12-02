@@ -1,6 +1,9 @@
 import 'study_history.dart';
 import 'study_preferences.dart';
 
+bool isLearningStreakMilestone(int days) =>
+    days == 30 || (days >= 7 && days % 7 == 0);
+
 class LearningDayEvent {
   const LearningDayEvent({
     required this.eventId,

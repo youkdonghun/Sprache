@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sprache/src/app.dart';
 import 'package:sprache/src/data/study_store.dart';
+import 'package:sprache/src/domain/language.dart';
+import 'package:sprache/src/domain/learning_day_policy.dart';
 import 'package:sprache/src/domain/study_preferences.dart';
 import 'package:sprache/src/routing/app_router.dart';
 import 'package:sprache/src/services/app_clock.dart';
@@ -191,6 +193,7 @@ void main() {
       }
       expect(find.text('연속 $day일'), findsOneWidget);
       if (day == 7) {
+        expect(find.text('7일 연속 학습, 해냈어요!'), findsOneWidget);
         expect(
           tester.widget<ShuraCharacter>(find.byType(ShuraCharacter)).pose,
           ShuraPose.milestone,
@@ -198,9 +201,129 @@ void main() {
       }
       await controller.flushPendingWrites();
       expect(controller.state.learningDayEvents, hasLength(day));
+      if (day == 7) {
+        final moreItems = controller.queue(
+          now,
+          mode: StudyMode.meaning,
+          itemLimit: 5,
+        );
+        final router = container.read(appRouterProvider);
+        router.go('/');
+        await tester.pumpAndSettle();
+        router.go('/study?mode=meaning&limit=5');
+        await tester.pumpAndSettle();
+        for (var attempt = 0; attempt < moreItems.length; attempt++) {
+          final active = controller.state.activeStudySession!;
+          final item = moreItems.singleWhere(
+            (candidate) => candidate.id == active.itemIds[active.currentIndex],
+          );
+          await tester.tap(find.text(item.primaryTranslation));
+          await tester.tap(find.text('정답 확인'));
+          await tester.pumpAndSettle();
+          await tester.tap(find.text('다음 문제'));
+          await tester.pumpAndSettle();
+        }
+        await controller.flushPendingWrites();
+        expect(controller.state.learningDayEvents, hasLength(8));
+        expect(
+          controller.state.learningDayEvents
+              .map((event) => event.learningDate)
+              .toSet(),
+          hasLength(7),
+        );
+        expect(find.text('7일 연속 학습, 해냈어요!'), findsNothing);
+        expect(
+          tester.widget<ShuraCharacter>(find.byType(ShuraCharacter)).pose,
+          ShuraPose.lessonComplete,
+        );
+      }
       await tester.pumpWidget(const SizedBox.shrink());
       now = now.add(const Duration(days: 1));
     }
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('thirtieth attendance shows the milestone pose and message', (
+    tester,
+  ) async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.android;
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(390, 844);
+    addTearDown(() {
+      debugDefaultTargetPlatformOverride = null;
+      tester.view.reset();
+    });
+    final now = DateTime(2026, 7, 30, 10);
+    final previousDays = List.generate(29, (index) {
+      final date = DateTime(2026, 7, index + 1, 10);
+      return LearningDayEvent(
+        eventId: 'lesson:prior-$index',
+        learningDate: LearningDayPolicy.dayKey(date),
+        occurredAtUtc: date.toUtc(),
+        timeZoneId: date.timeZoneName,
+        policyVersion: 1,
+      );
+    });
+    final store = MemoryStudyStore(
+      preferences: const StudyPreferences(
+        onboardingCompleted: true,
+        activeSubjectId: 'language:en',
+      ),
+      profile: StoredProfile(
+        selectedLanguage: LanguageTag.english,
+        totalXp: 0,
+        streakDays: 29,
+        dailyXp: 0,
+        badges: const {},
+        driveConnected: false,
+        progress: const {},
+        lastStudyDate: DateTime(2026, 7, 29),
+        learningDayEvents: previousDays,
+        longestStreakDays: 29,
+      ),
+    );
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          studyStoreProvider.overrideWithValue(store),
+          appClockProvider.overrideWithValue(() => now),
+        ],
+        child: const SpracheApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final container = ProviderScope.containerOf(
+      tester.element(find.byType(SpracheApp)),
+    );
+    final controller = container.read(appControllerProvider.notifier);
+    final items = controller.queue(now, mode: StudyMode.meaning, itemLimit: 5);
+    container.read(appRouterProvider).go('/study?mode=meaning&limit=5');
+    await tester.pumpAndSettle();
+    for (var attempt = 0; attempt < items.length; attempt++) {
+      final active = controller.state.activeStudySession!;
+      final item = items.singleWhere(
+        (candidate) => candidate.id == active.itemIds[active.currentIndex],
+      );
+      await tester.tap(find.text(item.primaryTranslation));
+      await tester.tap(find.text('정답 확인'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('다음 문제'));
+      await tester.pumpAndSettle();
+    }
+    await controller.flushPendingWrites();
+    expect(controller.state.learningDayEvents, hasLength(30));
+    expect(find.text('연속 30일'), findsOneWidget);
+    expect(find.text('30일 연속 학습, 해냈어요!'), findsOneWidget);
+    expect(
+      tester.widget<ShuraCharacter>(find.byType(ShuraCharacter)).pose,
+      ShuraPose.milestone,
+    );
+    container.read(appRouterProvider).go('/home');
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<ShuraCharacter>(find.byType(ShuraCharacter)).pose,
+      ShuraPose.milestone,
+    );
     expect(tester.takeException(), isNull);
   });
 }
