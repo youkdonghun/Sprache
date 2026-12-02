@@ -61,7 +61,11 @@ class StudyCompletionReceipt {
 
   String get localSaveLabel => saved ? '기기에 저장 완료' : '기기에 저장 중';
 
+  String get streakLabel => streakDays > 0 ? '연속 $streakDays일' : '오늘 출석 전';
+
   String get semanticsLabel =>
       '로컬 저장 영수증. ${saved ? '$savedTimeLabel 저장 완료' : '저장 중'}. '
-      '획득 $earnedXp XP. 연속 학습 $streakDays일. $localSaveLabel.';
+      '획득 $earnedXp XP. '
+      '${streakDays > 0 ? '연속 학습 $streakDays일' : streakLabel}. '
+      '$localSaveLabel.';
 }

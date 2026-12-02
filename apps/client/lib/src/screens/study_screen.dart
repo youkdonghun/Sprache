@@ -35,6 +35,7 @@ import '../services/app_clock.dart';
 import '../services/media_lifecycle_coordinator.dart';
 import '../services/tts_service.dart';
 import '../state/app_state.dart';
+import '../state/app_state_view.dart';
 import '../state/connection_state.dart';
 import '../state/device_preferences_state.dart';
 import '../state/local_storage_state.dart';
@@ -2847,7 +2848,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen>
       final receipt = StudyCompletionReceipt.fromState(
         savedAt: _sessionSavedAt,
         earnedXp: _sessionXp,
-        streakDays: completionState.streakDays,
+        streakDays: completionState.currentStreakDaysAt(_now),
         driveConnected: completionState.driveConnected,
         pendingSyncCount:
             completionState.pendingSync != null ||
@@ -5524,7 +5525,7 @@ class _CompletionReceiptCard extends StatelessWidget {
                         Icons.local_fire_department_rounded,
                         size: 18,
                       ),
-                      label: Text('연속 ${receipt.streakDays}일'),
+                      label: Text(receipt.streakLabel),
                     ),
                     Chip(
                       avatar: const Icon(Icons.save_outlined, size: 18),

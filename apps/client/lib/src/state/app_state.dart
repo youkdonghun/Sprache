@@ -2508,13 +2508,15 @@ class AppController extends StateNotifier<AppState> {
       nextDailyXpLedger[item.courseId] = courseLedger;
     }
     final nextDailyXpByCourse = _dailyXpByCourseFromLedger(nextDailyXpLedger);
-    final nextStreak = state.learningDayEvents.isNotEmpty
+    // Only a completed qualifying lesson can add an attendance day. Answers
+    // still earn XP immediately, but finishSession records the learning day.
+    final nextStreak =
+        state.learningDayEvents.isNotEmpty ||
+            isSameDay ||
+            isOlderDay ||
+            isConsecutive
         ? state.streakDays
-        : isSameDay || isOlderDay
-        ? state.streakDays
-        : isConsecutive
-        ? state.streakDays + 1
-        : 1;
+        : 0;
     final nextBadges = {...state.badges};
     if (state.progress.isEmpty) {
       nextBadges.add('첫걸음');
