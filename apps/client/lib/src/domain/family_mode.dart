@@ -24,6 +24,8 @@ class FamilySettings {
     this.lessonDay,
     this.lessonsToday = 0,
     this.installedPackIds = const {},
+    this.soundEnabled = true,
+    this.buddy = defaultBuddy,
   });
 
   factory FamilySettings.fromJson(Map<String, Object?> json) {
@@ -70,6 +72,16 @@ class FamilySettings {
           for (final id in rawPacks)
             if (id is String && id.length <= 120) id,
       },
+      soundEnabled: json['soundEnabled'] is bool
+          ? json['soundEnabled']! as bool
+          : true,
+      buddy: switch (json['buddy']) {
+        final String value
+            when value.isNotEmpty &&
+                (value == defaultBuddy || stickerPool.contains(value)) =>
+          value,
+        _ => defaultBuddy,
+      },
     );
   }
 
@@ -91,6 +103,12 @@ class FamilySettings {
   final DateTime? lessonDay;
   final int lessonsToday;
   final Set<String> installedPackIds;
+
+  /// Parent-controlled lesson sound effects (haptics stay on).
+  final bool soundEnabled;
+
+  /// The child's chosen companion: [defaultBuddy] or a collected sticker.
+  final String buddy;
 
   bool get isFamilyMode => mode != LearnerMode.classic;
 
@@ -123,6 +141,8 @@ class FamilySettings {
     DateTime? lessonDay,
     int? lessonsToday,
     Set<String>? installedPackIds,
+    bool? soundEnabled,
+    String? buddy,
   }) {
     return FamilySettings(
       mode: mode ?? this.mode,
@@ -136,6 +156,8 @@ class FamilySettings {
       lessonDay: lessonDay ?? this.lessonDay,
       lessonsToday: lessonsToday ?? this.lessonsToday,
       installedPackIds: installedPackIds ?? this.installedPackIds,
+      soundEnabled: soundEnabled ?? this.soundEnabled,
+      buddy: buddy ?? this.buddy,
     );
   }
 
@@ -149,10 +171,31 @@ class FamilySettings {
     if (lessonDay != null) 'lessonDay': lessonDay!.toIso8601String(),
     'lessonsToday': lessonsToday,
     'installedPackIds': installedPackIds.toList()..sort(),
+    'soundEnabled': soundEnabled,
+    'buddy': buddy,
   };
 }
 
 const Object _keep = Object();
+
+const defaultBuddy = '🐰';
+
+/// What a finished lesson gave the learner.
+class LessonReward {
+  const LessonReward({
+    required this.stickers,
+    required this.newStickers,
+    required this.firstLessonToday,
+  });
+
+  final List<String> stickers;
+
+  /// Stickers the child did not own before this lesson.
+  final Set<String> newStickers;
+
+  /// True for the day's first lesson, used for the streak banner.
+  final bool firstLessonToday;
+}
 
 String _safeName(Object? value) {
   if (value is! String) return '';

@@ -120,9 +120,20 @@ class FamilyController extends StateNotifier<FamilyState> {
     ),
   );
 
-  /// Counts a finished lesson and returns the stickers it earned.
-  List<String> finishLesson({required bool perfect, required DateTime now}) {
+  void setSoundEnabled(bool enabled) =>
+      _save(state.settings.copyWith(soundEnabled: enabled));
+
+  void setBuddy(String buddy) {
+    if (buddy != defaultBuddy && !state.settings.stickers.containsKey(buddy)) {
+      return;
+    }
+    _save(state.settings.copyWith(buddy: buddy));
+  }
+
+  /// Counts a finished lesson and returns what it earned.
+  LessonReward finishLesson({required bool perfect, required DateTime now}) {
     final settings = state.settings;
+    final firstToday = settings.lessonsDoneOn(now) == 0;
     final earned = settings.mode == LearnerMode.kid
         ? awardStickers(
             owned: settings.stickers,
@@ -131,6 +142,10 @@ class FamilyController extends StateNotifier<FamilyState> {
           )
         : const <String>[];
     final stickers = {...settings.stickers};
+    final newStickers = <String>{
+      for (final sticker in earned)
+        if (!stickers.containsKey(sticker)) sticker,
+    };
     for (final sticker in earned) {
       stickers[sticker] = (stickers[sticker] ?? 0) + 1;
     }
@@ -142,7 +157,11 @@ class FamilyController extends StateNotifier<FamilyState> {
         lessonsToday: settings.lessonsDoneOn(now) + 1,
       ),
     );
-    return earned;
+    return LessonReward(
+      stickers: earned,
+      newStickers: newStickers,
+      firstLessonToday: firstToday,
+    );
   }
 
   /// Imports the bundled pack for [mode] once. Safe to call repeatedly.

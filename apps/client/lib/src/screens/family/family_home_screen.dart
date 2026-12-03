@@ -11,7 +11,9 @@ import '../../domain/learning_item.dart';
 import '../../domain/picture_word.dart';
 import '../../domain/progress.dart';
 import '../../state/app_state.dart';
+import '../../services/lesson_sound_service.dart';
 import '../../state/family_state.dart';
+import '../../widgets/family_motion.dart';
 import 'family_theme.dart';
 
 /// Shows the compact family home on a child's device, or the full app for
@@ -289,12 +291,24 @@ class _LearnTab extends ConsumerWidget {
           ],
         ),
         const SizedBox(height: 18),
-        Text(
-          kid ? '$name오늘도 같이 공부해요!' : '$name오늘의 단어 학습',
-          style: theme.textTheme.headlineSmall?.copyWith(
-            fontWeight: FontWeight.w800,
+        if (kid)
+          _BuddyGreeting(
+            buddy: settings.buddy,
+            title: '$name오늘도 같이 공부해요!',
+            bubble: doneToday >= goal
+                ? '오늘 목표 달성! 최고야!'
+                : summary.due > 0
+                ? '다시 볼 단어 ${summary.due}개!'
+                : '새 단어 만나러 가자!',
+            palette: palette,
+          )
+        else
+          Text(
+            '$name오늘의 단어 학습',
+            style: theme.textTheme.headlineSmall?.copyWith(
+              fontWeight: FontWeight.w800,
+            ),
           ),
-        ),
         const SizedBox(height: 14),
         _GoalCard(
           done: doneToday,
@@ -307,23 +321,31 @@ class _LearnTab extends ConsumerWidget {
         if (family.installingPack)
           const _InstallingCard()
         else
-          FilledButton(
-            key: const Key('family-start-lesson'),
-            onPressed: summary.poolSize < 2
-                ? null
-                : () => context.push('/lesson'),
-            style: FilledButton.styleFrom(
-              backgroundColor: palette.success,
-              minimumSize: const Size.fromHeight(64),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(20),
+          Breathing(
+            enabled: kid && doneToday < goal && summary.poolSize >= 2,
+            child: PressableSurface(
+              key: const Key('family-start-lesson'),
+              color: palette.success,
+              shadowColor: Color.lerp(palette.success, Colors.black, 0.28)!,
+              radius: 20,
+              depth: 5,
+              onTap: summary.poolSize < 2
+                  ? null
+                  : () => context.push('/lesson'),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 19),
+                child: Text(
+                  doneToday >= goal
+                      ? (kid ? '한 번 더 하기! ⭐' : '추가 학습하기')
+                      : (kid ? '레슨 시작! 🚀' : '학습 시작'),
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 21,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
               ),
-            ),
-            child: Text(
-              doneToday >= goal
-                  ? (kid ? '한 번 더 하기! ⭐' : '추가 학습하기')
-                  : (kid ? '레슨 시작! 🚀' : '학습 시작'),
-              style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w800),
             ),
           ),
         const SizedBox(height: 24),
@@ -429,11 +451,18 @@ class _GoalCard extends StatelessWidget {
             child: Stack(
               fit: StackFit.expand,
               children: [
-                CircularProgressIndicator(
-                  value: goal == 0 ? 0 : min(1, done / goal),
-                  strokeWidth: 8,
-                  color: palette.success,
-                  backgroundColor: palette.track,
+                TweenAnimationBuilder<double>(
+                  tween: Tween(end: goal == 0 ? 0 : min(1, done / goal)),
+                  duration: motionAllowed(context)
+                      ? const Duration(milliseconds: 600)
+                      : Duration.zero,
+                  curve: Curves.easeOutCubic,
+                  builder: (context, value, _) => CircularProgressIndicator(
+                    value: value,
+                    strokeWidth: 8,
+                    color: palette.success,
+                    backgroundColor: palette.track,
+                  ),
                 ),
                 Center(
                   child: Text(
@@ -558,10 +587,38 @@ class _StickerBookTab extends ConsumerWidget {
     final stickers = ref.watch(
       familyControllerProvider.select((state) => state.settings.stickers),
     );
+    final buddy = ref.watch(
+      familyControllerProvider.select((state) => state.settings.buddy),
+    );
     final owned = stickerPool.where(stickers.containsKey).length;
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
+        Container(
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: palette.primary.withValues(alpha: 0.08),
+            borderRadius: BorderRadius.circular(18),
+          ),
+          child: Row(
+            children: [
+              Bobbing(child: Text(buddy, style: const TextStyle(fontSize: 44))),
+              const SizedBox(width: 12),
+              const Expanded(
+                child: Text(
+                  '나의 단짝',
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
+                ),
+              ),
+              TextButton(
+                key: const Key('change-buddy'),
+                onPressed: () => _pickBuddy(context, ref, stickers),
+                child: const Text('바꾸기'),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 16),
         Text(
           '나의 스티커북',
           style: Theme.of(
@@ -582,13 +639,13 @@ class _StickerBookTab extends ConsumerWidget {
           crossAxisSpacing: 10,
           children: [
             for (final sticker in stickerPool)
-              Container(
-                decoration: BoxDecoration(
-                  color: palette.surface,
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: palette.track, width: 2),
+              _StickerCell(
+                sticker: sticker,
+                count: stickers[sticker] ?? 0,
+                palette: palette,
+                onTap: () => unawaited(
+                  ref.read(lessonSoundServiceProvider).play(LessonSound.tap),
                 ),
-                alignment: Alignment.center,
                 child: stickers.containsKey(sticker)
                     ? Stack(
                         clipBehavior: Clip.none,
@@ -619,6 +676,176 @@ class _StickerBookTab extends ConsumerWidget {
                       ),
               ),
           ],
+        ),
+      ],
+    );
+  }
+
+  Future<void> _pickBuddy(
+    BuildContext context,
+    WidgetRef ref,
+    Map<String, int> stickers,
+  ) async {
+    final choices = [
+      defaultBuddy,
+      ...stickerPool.where(
+        (sticker) => stickers.containsKey(sticker) && sticker != defaultBuddy,
+      ),
+    ];
+    final picked = await showDialog<String>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('누구랑 같이 공부할까?'),
+        content: SizedBox(
+          width: 320,
+          child: Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final choice in choices)
+                InkWell(
+                  borderRadius: BorderRadius.circular(14),
+                  onTap: () => Navigator.of(context).pop(choice),
+                  child: Padding(
+                    padding: const EdgeInsets.all(6),
+                    child: Text(choice, style: const TextStyle(fontSize: 40)),
+                  ),
+                ),
+            ],
+          ),
+        ),
+        actions: [
+          if (choices.length == 1)
+            const Padding(
+              padding: EdgeInsets.only(left: 8, bottom: 8),
+              child: Text('레슨에서 스티커를 모으면 단짝이 늘어나요!'),
+            ),
+        ],
+      ),
+    );
+    if (picked != null) {
+      ref.read(familyControllerProvider.notifier).setBuddy(picked);
+    }
+  }
+}
+
+/// One sticker slot. Tapping an owned sticker bounces it with a tick sound;
+/// stickers earned three or more times get a gold frame.
+class _StickerCell extends StatefulWidget {
+  const _StickerCell({
+    required this.sticker,
+    required this.count,
+    required this.palette,
+    required this.onTap,
+    required this.child,
+  });
+
+  final String sticker;
+  final int count;
+  final FamilyPalette palette;
+  final VoidCallback onTap;
+  final Widget child;
+
+  @override
+  State<_StickerCell> createState() => _StickerCellState();
+}
+
+class _StickerCellState extends State<_StickerCell> {
+  int _taps = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final owned = widget.count > 0;
+    final gold = widget.count >= 3;
+    return GestureDetector(
+      onTap: owned
+          ? () {
+              widget.onTap();
+              setState(() => _taps++);
+            }
+          : null,
+      child: AnswerReaction(
+        key: ValueKey(_taps),
+        feedback: _taps == 0 ? AnswerFeedback.none : AnswerFeedback.bounce,
+        child: Container(
+          key: gold ? Key('gold-sticker-${widget.sticker}') : null,
+          decoration: BoxDecoration(
+            color: gold
+                ? const Color(0xFFFFC93C).withValues(alpha: 0.18)
+                : widget.palette.surface,
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(
+              color: gold ? const Color(0xFFE0A800) : widget.palette.track,
+              width: gold ? 3 : 2,
+            ),
+          ),
+          alignment: Alignment.center,
+          child: widget.child,
+        ),
+      ),
+    );
+  }
+}
+
+/// The kid's buddy floats next to the greeting with a one-line hint.
+class _BuddyGreeting extends StatelessWidget {
+  const _BuddyGreeting({
+    required this.buddy,
+    required this.title,
+    required this.bubble,
+    required this.palette,
+  });
+
+  final String buddy;
+  final String title;
+  final String bubble;
+  final FamilyPalette palette;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        Bobbing(
+          child: Text(
+            buddy,
+            key: const Key('home-buddy'),
+            style: const TextStyle(fontSize: 56),
+          ),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                title,
+                style: Theme.of(
+                  context,
+                ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800),
+              ),
+              const SizedBox(height: 6),
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 6,
+                ),
+                decoration: BoxDecoration(
+                  color: palette.surface,
+                  borderRadius: const BorderRadius.only(
+                    topRight: Radius.circular(14),
+                    bottomLeft: Radius.circular(14),
+                    bottomRight: Radius.circular(14),
+                  ),
+                  border: Border.all(color: palette.track, width: 2),
+                ),
+                child: Text(
+                  bubble,
+                  style: const TextStyle(fontWeight: FontWeight.w700),
+                ),
+              ),
+            ],
+          ),
         ),
       ],
     );
@@ -798,6 +1025,14 @@ class _FamilySettingsTab extends ConsumerWidget {
               if (picked != null) controller.setExamDate(picked);
             },
           ),
+        SwitchListTile(
+          key: const Key('family-sound-switch'),
+          secondary: const Icon(Icons.volume_up_outlined),
+          title: const Text('효과음'),
+          subtitle: const Text('정답·완료·스티커 소리 (진동은 그대로)'),
+          value: settings.soundEnabled,
+          onChanged: controller.setSoundEnabled,
+        ),
         const Divider(height: 32),
         ListTile(
           leading: const Icon(Icons.swap_horiz),
@@ -852,7 +1087,8 @@ class _FamilySettingsTab extends ConsumerWidget {
 /// family screens. It keeps curious taps out; it is not a security control.
 Future<bool> showParentGate(BuildContext context) async {
   final random = Random();
-  final left = 6 + random.nextInt(4);
+  // Two-digit × one-digit: beyond what a lower-grade child knows by heart.
+  final left = 12 + random.nextInt(18);
   final right = 3 + random.nextInt(7);
   final textController = TextEditingController();
   final result = await showDialog<bool>(
