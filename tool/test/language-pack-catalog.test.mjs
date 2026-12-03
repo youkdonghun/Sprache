@@ -105,6 +105,16 @@ test('repository publishes one curated download pack for every learning language
   }
 });
 
+test('elementary pack keeps its subject route in the generated catalog', async () => {
+  const catalog = await buildLanguagePackCatalog(repositoryRoot);
+  const elementary = catalog.packs.find(
+    (pack) => pack.id === 'sprache-en-elementary-1000-2026-12',
+  );
+  assert.ok(elementary);
+  assert.equal(elementary.subjectId, 'elementary:en');
+  assert.equal(elementary.itemCount, 1000);
+});
+
 test('English pack omits Hangul pronunciation under the 1.40.2 policy', async () => {
   const pack = JSON.parse(await readFile(
     join(repositoryRoot, 'language-packs', 'packs', 'sprache-en-tufs-core-2026-09.json'),

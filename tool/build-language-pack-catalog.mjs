@@ -40,6 +40,7 @@ export async function buildLanguagePackCatalog(repositoryRoot) {
       title: value.title,
       description: value.description,
       language: value.language,
+      ...(value.subjectId == null ? {} : { subjectId: value.subjectId }),
       version: value.version,
       revision: value.revision,
       publishedAt: new Date(value.publishedAt).toISOString(),
@@ -78,6 +79,12 @@ export function validatePack(value, fileName = 'language-pack.json') {
   requireString(value.language, 'language', fileName, 16);
   if (!supportedLanguages.has(value.language)) {
     throw new Error(`${fileName}: unsupported language ${value.language}.`);
+  }
+  if (value.subjectId != null) {
+    requireString(value.subjectId, 'subjectId', fileName, 80);
+    if (value.subjectId !== 'elementary:en' || value.language !== 'en') {
+      throw new Error(`${fileName}: unsupported subjectId ${value.subjectId}.`);
+    }
   }
   requireString(value.version, 'version', fileName, 40);
   requireInteger(value.revision, 'revision', fileName, 1);
