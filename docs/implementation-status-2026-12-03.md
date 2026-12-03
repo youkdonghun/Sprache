@@ -49,6 +49,7 @@
 - Google Drive 전달 파일: [Sprache 1.40.4 ARM64 APK](https://drive.google.com/file/d/1IOvXjpuDVamca4uw_8Ghrb2JPqomG6Ia/view?usp=drivesdk). GitHub Actions artifact 이름은 `Sprache-1.40.4-registered-signature-arm64`다. Drive 링크의 타 계정 접근 가능 여부는 확인하지 않았다. APK 파일은 저장소에 커밋하지 않았다.
 - 크기 **53,374,692바이트**, APK SHA-256 `0bb3fc26c5d38a9070541776076661c86553b5a7ae38849cb705f40c59ebaae`. `apksigner`로 v2 서명과 서명자 1명 확인. 인증서 SHA-1 `EF:1E:2A:C5:22:FC:BF:65:53:DC:35:35:0E:36:04:4F:F3:BC:F3:E2`, SHA-256 `0D:9C:FD:91:41:3F:00:14:5A:9E:5D:BF:F6:40:56:A6:47:A5:F0:F5:17:36:32:3A:EB:FE:44:A5:37:8B:4E:68`.
 - 이전에 전달한 1.40.3 APK의 서명 SHA-1은 `F2:2D:09:5B:04:24:DA:E0:7D:51:67:67:24:69:BB:E1:22:45:8B:EC`로 다르다. Android는 서로 다른 서명의 APK를 덮어 설치하지 못한다. 기존 앱 삭제는 로컬 학습 데이터 유실 위험이 있으므로 백업·복구 방법을 확인하기 전에는 설치 성공을 위해 삭제했다고 기록하거나 권하지 않는다.
+- 로컬 F2 서명키가 기존 APK 인증서와 일치하는 것을 확인해 [백업 전용 이전 빌드](https://github.com/youkdonghun/Sprache/blob/sprache-data-export-bridge-20261203/docs/android-data-export-bridge-2026-12-03.md)를 별도 브랜치 `sprache-data-export-bridge-20261203`의 `8403e89`에 구현했다. Android 36 에뮬레이터에서 JSON 파일 저장은 확인했지만, **사용자의 기존 설치본에 덮어 설치해 실제 진도를 보존·복원한 검증은 아직 없다.** 이 빌드는 Google 로그인 해결판이 아니며 실제 기기 서명·버전과 백업 파일을 확인하기 전에는 앱을 삭제하지 않는다.
 - 이메일로 APK 링크를 전달했지만, 받는 쪽에서 다운로드·설치·Google 로그인·Drive 권한 승인을 완료했다는 회신이나 기기 기록은 없다.
 
 ## 남은 작업 — 우선순위
