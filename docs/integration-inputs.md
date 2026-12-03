@@ -34,6 +34,7 @@ Cloud 등록 상태만 기록하며 토큰, 인증 코드, PKCE verifier, 서명
 | --- | --- | --- |
 | 현재 1.34.1 debug SHA-1 | Google Cloud 등록·재조회 확인됨 (2026-08-03) | `EF:1E:2A:C5:22:FC:BF:65:53:DC:35:35:0E:36:04:4F:F3:BC:F3:E2` |
 | 현재 1.34.1 debug SHA-256 | APK에서 확인됨 | `0D:9C:FD:91:41:3F:00:14:5A:9E:5D:BF:F6:40:56:A6:47:A5:F0:F5:17:36:32:3A:EB:FE:44:A5:37:8B:4E:68` |
+| 1.40.3 ARM64 APK debug SHA-1 | **Cloud 등록 미확인, 로그인 실패 제보** | `F2:2D:09:5B:04:24:DA:E0:7D:51:67:67:24:69:BB:E1:22:45:8B:EC` |
 | Play App Signing SHA-1·SHA-256 | Play 배포 전 등록 필요 | Play Console |
 
 ## 빌드 시 공개 입력

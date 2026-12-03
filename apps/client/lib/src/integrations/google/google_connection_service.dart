@@ -525,7 +525,7 @@ class AndroidGoogleConnectionService
   }) async {
     await _ensureInitialized();
     onStage?.call(GoogleConnectionStage.signIn);
-    final account = await _signIn.authenticate();
+    final account = await _authenticateForConnection();
 
     onStage?.call(GoogleConnectionStage.folderSelection);
     final existingAuthorization = await account.authorizationClient
@@ -578,6 +578,31 @@ class AndroidGoogleConnectionService
       onStage: onStage,
     );
   }
+
+  Future<GoogleSignInAccount> _authenticateForConnection() async {
+    final lightweight = _signIn.attemptLightweightAuthentication();
+    if (lightweight != null) {
+      try {
+        final account = await lightweight;
+        if (account != null) return account;
+      } on GoogleSignInException catch (error) {
+        if (!_isAccountReauthFailure(error)) rethrow;
+      }
+    }
+    try {
+      return await _signIn.authenticate();
+    } on GoogleSignInException catch (error) {
+      if (!_isAccountReauthFailure(error)) rethrow;
+      // Credential Manager can retain a stale account relationship after a
+      // previous incomplete connection. Clear only that failed session.
+      await _signIn.signOut();
+      return _signIn.authenticate();
+    }
+  }
+
+  bool _isAccountReauthFailure(GoogleSignInException error) =>
+      error.code == GoogleSignInExceptionCode.canceled &&
+      (error.description ?? '').contains('Account reauth failed');
 
   @override
   Future<GoogleConnectionResult> reselectDriveFolder({
