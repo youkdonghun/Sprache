@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
@@ -18,6 +19,9 @@ void main() {
     tester,
   ) async {
     expect(defaultTargetPlatform, TargetPlatform.android);
+    final frameTimes = <FrameTiming>[];
+    void collectFrames(List<FrameTiming> frames) => frameTimes.addAll(frames);
+    SchedulerBinding.instance.addTimingsCallback(collectFrames);
     final store = MemoryStudyStore();
     var now = DateTime(2026, 7, 23, 10);
 
@@ -144,6 +148,32 @@ void main() {
     expect(controller.state.learningDayEvents, hasLength(7));
     expect(controller.state.totalXp, earnedXp);
     await hold(3);
+    SchedulerBinding.instance.removeTimingsCallback(collectFrames);
+    final durations =
+        frameTimes
+            .map((frame) => frame.totalSpan.inMicroseconds / 1000)
+            .toList()
+          ..sort();
+    if (durations.isNotEmpty) {
+      final builds =
+          frameTimes
+              .map((frame) => frame.buildDuration.inMicroseconds / 1000)
+              .toList()
+            ..sort();
+      final rasters =
+          frameTimes
+              .map((frame) => frame.rasterDuration.inMicroseconds / 1000)
+              .toList()
+            ..sort();
+      final p95Index = ((durations.length - 1) * 0.95).round();
+      debugPrint(
+        'QA_JOURNEY_FRAMES_COUNT=${durations.length} '
+        'QA_JOURNEY_P95_MS=${durations[p95Index]} '
+        'QA_JOURNEY_BUILD_P95_MS=${builds[p95Index]} '
+        'QA_JOURNEY_RASTER_P95_MS=${rasters[p95Index]} '
+        'QA_JOURNEY_OVER_16_7_MS=${durations.where((ms) => ms > 16.7).length}',
+      );
+    }
     expect(tester.takeException(), isNull);
   }, timeout: const Timeout(Duration(minutes: 6)));
 }

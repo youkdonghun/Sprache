@@ -4,6 +4,36 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:sprache/src/widgets/shura_character.dart';
 
 void main() {
+  testWidgets('answer poses stay within a small decoded image budget', (
+    tester,
+  ) async {
+    final cache = PaintingBinding.instance.imageCache;
+    cache.clear();
+    await tester.pumpWidget(const MaterialApp(home: SizedBox.shrink()));
+    final context = tester.element(find.byType(MaterialApp));
+    await tester.runAsync(() async {
+      for (final pose in [
+        ShuraPose.correct,
+        ShuraPose.encourage,
+        ShuraPose.combo,
+        ShuraPose.praise,
+        ShuraPose.sticker,
+        ShuraPose.lessonComplete,
+        ShuraPose.milestone,
+      ]) {
+        await precacheImage(
+          ResizeImage(
+            AssetImage('assets/shura/${pose.asset}'),
+            width: ShuraCharacter.imageCacheWidth,
+          ),
+          context,
+        );
+      }
+    });
+    expect(cache.currentSizeBytes, lessThan(16 * 1024 * 1024));
+    cache.clear();
+  });
+
   testWidgets('every pose has a bundled image and fits a narrow screen', (
     tester,
   ) async {

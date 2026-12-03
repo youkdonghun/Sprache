@@ -92,6 +92,8 @@ void main() {
           acceptedAnswers: ['응원하는 사람'],
         ),
       );
+      final selectedBeforeMove = controller.selectedItems;
+      expect(identical(selectedBeforeMove, controller.selectedItems), isTrue);
 
       final moved = await controller.moveItemsToStudySubject({
         'fan-term',
@@ -99,8 +101,10 @@ void main() {
 
       expect(moved, 1);
       expect(controller.courseItems, isEmpty);
+      expect(controller.selectedItems, isEmpty);
       controller.selectSubject('general:idol');
       expect(controller.courseItems.single.id, 'fan-term');
+      expect(controller.selectedItems.single.id, 'fan-term');
       expect(controller.courseItems.single.effectiveSubjectId, 'general:idol');
     },
   );

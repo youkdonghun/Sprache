@@ -44,6 +44,7 @@ import '../theme/study_accessibility_theme.dart';
 import '../widgets/focus_restoration.dart';
 import '../widgets/keyboard_help_overlay.dart';
 import '../widgets/shura_character.dart';
+import '../widgets/study_celebration_effect.dart';
 import '../widgets/elementary_picture_cue.dart';
 import '../widgets/quick_content_sheet.dart';
 import '../widgets/privacy_mode_scope.dart';
@@ -825,7 +826,10 @@ class _StudyScreenState extends ConsumerState<StudyScreen>
     ]) {
       unawaited(
         precacheImage(
-          AssetImage('assets/shura/${pose.asset}'),
+          ResizeImage(
+            AssetImage('assets/shura/${pose.asset}'),
+            width: ShuraCharacter.imageCacheWidth,
+          ),
           context,
         ).catchError((Object _) {}),
       );
@@ -1738,17 +1742,24 @@ class _StudyScreenState extends ConsumerState<StudyScreen>
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted && _correct != null) _feedbackFocus.requestFocus();
     });
-    unawaited(
-      !correct
-          ? _feedbackService.error()
-          : _combo == 2
-          ? _feedbackService.stamp()
-          : _combo == 3 || _combo == 5
-          ? _feedbackService.combo()
-          : _feedbackService.success(),
-    );
+    final feedback = !correct
+        ? _feedbackService.error()
+        : _combo == 2
+        ? _feedbackService.stamp()
+        : _combo == 3 || _combo == 5
+        ? _feedbackService.combo()
+        : _feedbackService.success();
+    unawaited(feedback);
     if (_interaction.autoPlayAnswerAudio) {
-      unawaited(_speak());
+      final questionGeneration = _questionGeneration;
+      unawaited(() async {
+        await feedback;
+        if (mounted &&
+            _questionGeneration == questionGeneration &&
+            _correct != null) {
+          await _speak();
+        }
+      }());
     }
     if (correct &&
         _autoAdvanceEnabled &&
@@ -5141,15 +5152,45 @@ class _CompletionScreen extends StatelessWidget {
                       const SizedBox(height: 12),
                       if (defaultTargetPlatform != TargetPlatform.windows &&
                           constraints.maxWidth < 600) ...[
-                        ShuraCharacter(
-                          pose: milestoneAwarded
-                              ? ShuraPose.milestone
-                              : ShuraPose.lessonComplete,
-                          width: 140,
-                          height: 140,
-                          reduceMotion:
-                              reduceMotion ||
-                              StudyAccessibilityTheme.of(context).reduceMotion,
+                        SizedBox.square(
+                          dimension: 184,
+                          child: Stack(
+                            alignment: Alignment.center,
+                            children: [
+                              Positioned.fill(
+                                child: StudyCelebrationEffect(
+                                  kind: milestoneAwarded
+                                      ? StudyCelebrationKind.milestone
+                                      : receipt.attendanceBonusXp > 0
+                                      ? StudyCelebrationKind.attendance
+                                      : StudyCelebrationKind.completion,
+                                  enabled:
+                                      celebrationLevel !=
+                                      AppCelebrationLevel.off,
+                                  reduceMotion:
+                                      reduceMotion ||
+                                      StudyAccessibilityTheme.of(
+                                        context,
+                                      ).reduceMotion,
+                                ),
+                              ),
+                              ShuraCharacter(
+                                pose: milestoneAwarded
+                                    ? ShuraPose.milestone
+                                    : receipt.attendanceBonusXp > 0
+                                    ? ShuraPose.dailyComplete
+                                    : ShuraPose.lessonComplete,
+                                width: 140,
+                                height: 140,
+                                cacheWidth: ShuraCharacter.imageCacheWidth,
+                                reduceMotion:
+                                    reduceMotion ||
+                                    StudyAccessibilityTheme.of(
+                                      context,
+                                    ).reduceMotion,
+                              ),
+                            ],
+                          ),
                         ),
                         const SizedBox(height: 12),
                       ] else if (celebrationLevel !=
@@ -5949,6 +5990,21 @@ class _FeedbackCard extends StatelessWidget {
                         child: Stack(
                           clipBehavior: Clip.none,
                           children: [
+                            Positioned.fill(
+                              child: StudyCelebrationEffect(
+                                kind: combo >= 2
+                                    ? StudyCelebrationKind.combo
+                                    : StudyCelebrationKind.answer,
+                                enabled:
+                                    correct &&
+                                    celebrationLevel != AppCelebrationLevel.off,
+                                reduceMotion:
+                                    reduceMotion ||
+                                    StudyAccessibilityTheme.of(
+                                      context,
+                                    ).reduceMotion,
+                              ),
+                            ),
                             ShuraCharacter(
                               pose: !correct
                                   ? ShuraPose.encourage
@@ -5961,6 +6017,7 @@ class _FeedbackCard extends StatelessWidget {
                                   : ShuraPose.correct,
                               width: 70,
                               height: 70,
+                              cacheWidth: ShuraCharacter.imageCacheWidth,
                               reduceMotion:
                                   reduceMotion ||
                                   StudyAccessibilityTheme.of(

@@ -97,6 +97,7 @@ class HomeScreen extends ConsumerWidget {
     final recommendedUnit = coursePath.recommendedUnit;
     final queue = controller.queue(now);
     final selectedItems = controller.selectedItems;
+    final selectedItemIds = selectedItems.map((item) => item.id).toSet();
     final experience = state.preferences.experience;
     final isWindows = defaultTargetPlatform == TargetPlatform.windows;
     final isDesktop =
@@ -128,7 +129,7 @@ class HomeScreen extends ConsumerWidget {
     final weakCount = state.progress.values.where((progress) {
       return progress.attempts > 0 &&
           progress.accuracy < 0.7 &&
-          selectedItems.any((item) => item.id == progress.itemId);
+          selectedItemIds.contains(progress.itemId);
     }).length;
     final quickStudyPlan = buildTwoMinuteStudyPlan(
       subjectId: activeSubject.id,

@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
@@ -19,6 +20,10 @@ void main() {
     tester,
   ) async {
     expect(defaultTargetPlatform, TargetPlatform.android);
+    final frameTimes = <FrameTiming>[];
+    void collectFrames(List<FrameTiming> frames) => frameTimes.addAll(frames);
+    SchedulerBinding.instance.addTimingsCallback(collectFrames);
+    final startupTime = Stopwatch()..start();
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
@@ -44,6 +49,8 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    startupTime.stop();
+    debugPrint('QA_FIRST_HOME_SETTLED_MS=${startupTime.elapsedMilliseconds}');
     expect(find.byKey(const Key('home-header')), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('shell-mobile-subject-switcher')));
@@ -83,6 +90,34 @@ void main() {
       ),
     );
     expect(find.byKey(const Key('course-unit-33')), findsOneWidget);
+    await Future<void>.delayed(const Duration(seconds: 1));
+    SchedulerBinding.instance.removeTimingsCallback(collectFrames);
+    final durations =
+        frameTimes
+            .map((frame) => frame.totalSpan.inMicroseconds / 1000)
+            .toList()
+          ..sort();
+    if (durations.isNotEmpty) {
+      final builds =
+          frameTimes
+              .map((frame) => frame.buildDuration.inMicroseconds / 1000)
+              .toList()
+            ..sort();
+      final rasters =
+          frameTimes
+              .map((frame) => frame.rasterDuration.inMicroseconds / 1000)
+              .toList()
+            ..sort();
+      final p95Index = ((durations.length - 1) * 0.95).round();
+      final p95 = durations[p95Index];
+      final slow = durations.where((duration) => duration > 16.7).length;
+      debugPrint(
+        'QA_FRAMES_COUNT=${durations.length} QA_FRAMES_P95_MS=$p95 '
+        'QA_BUILD_P95_MS=${builds[p95Index]} '
+        'QA_RASTER_P95_MS=${rasters[p95Index]} '
+        'QA_FRAMES_OVER_16_7_MS=$slow',
+      );
+    }
     expect(tester.takeException(), isNull);
   });
 }

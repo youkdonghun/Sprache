@@ -199,6 +199,10 @@ void main() {
         tester,
         preferences: preferences,
         tts: tts,
+        feedback: AppFeedbackService(
+          readPreferences: () => preferences.experience,
+          emitSound: (_) async {},
+        ),
         screen: const StudyScreen(mode: StudyMode.meaning, itemLimit: 2),
       );
 

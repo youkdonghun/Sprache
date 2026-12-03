@@ -311,6 +311,10 @@ class AppController extends StateNotifier<AppState> {
   List<LearningItem>? _cachedCustomItems;
   List<LearningItem> _cachedAllContentItems = const [];
   final Map<String, List<LearningItem>> _cachedItemsBySubject = {};
+  List<LearningItem>? _cachedSelectedItems;
+  String? _cachedSelectedItemsSubjectId;
+  StudyPreferences? _cachedSelectedItemsPreferences;
+  List<LearningItem>? _cachedSelectedItemsCustomItems;
   final Map<String, Map<String, LearningItem>> _cachedItemsByIdentity = {};
   final Map<String, DuplicateRepairCatalog> _cachedDuplicateCatalogBySubject =
       {};
@@ -770,8 +774,23 @@ class AppController extends StateNotifier<AppState> {
     return plans;
   }
 
-  List<LearningItem> get selectedItems =>
-      courseItems.where(state.preferences.includes).toList(growable: false);
+  List<LearningItem> get selectedItems {
+    final cached = _cachedSelectedItems;
+    if (cached != null &&
+        _cachedSelectedItemsSubjectId == state.activeSubjectId &&
+        identical(_cachedSelectedItemsPreferences, state.preferences) &&
+        identical(_cachedSelectedItemsCustomItems, state.customItems)) {
+      return cached;
+    }
+    final items = List<LearningItem>.unmodifiable(
+      courseItems.where(state.preferences.includes),
+    );
+    _cachedSelectedItems = items;
+    _cachedSelectedItemsSubjectId = state.activeSubjectId;
+    _cachedSelectedItemsPreferences = state.preferences;
+    _cachedSelectedItemsCustomItems = state.customItems;
+    return items;
+  }
 
   CoursePathSnapshot get coursePath {
     final cached = _cachedCoursePath;

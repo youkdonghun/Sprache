@@ -448,7 +448,7 @@ void main() {
   testWidgets('rolling session mistakes lower the next-question difficulty', (
     tester,
   ) async {
-    await _pumpStudy(
+    final harness = await _pumpStudy(
       tester,
       preferences: const StudyPreferences(
         interaction: StudyInteractionPreferences(
@@ -460,8 +460,7 @@ void main() {
     );
 
     for (var index = 0; index < 3; index++) {
-      await tester.ensureVisible(find.byKey(const Key('study-choice-1')));
-      await tester.tap(find.byKey(const Key('study-choice-1')));
+      await _tapWrongChoice(tester, harness.controller);
       await tester.tap(find.byKey(const Key('submit-study-answer')));
       await tester.pump();
       await tester.tap(find.byKey(const Key('next-question-from-feedback')));

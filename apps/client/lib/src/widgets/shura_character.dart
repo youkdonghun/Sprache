@@ -53,18 +53,24 @@ extension ShuraPoseAsset on ShuraPose {
 /// Whole-body pose changes and movement. The same state stays readable when
 /// motion is reduced, and backgrounding stops the repeating idle animation.
 class ShuraCharacter extends StatefulWidget {
+  // One decoded size is shared by the small answer pose and the larger
+  // completion pose. The source PNGs are much larger than either display.
+  static const int imageCacheWidth = 512;
+
   const ShuraCharacter({
     super.key,
     required this.pose,
     this.width = 120,
     this.height = 120,
     this.reduceMotion = false,
+    this.cacheWidth,
   });
 
   final ShuraPose pose;
   final double width;
   final double height;
   final bool reduceMotion;
+  final int? cacheWidth;
 
   @override
   State<ShuraCharacter> createState() => _ShuraCharacterState();
@@ -184,9 +190,11 @@ class _ShuraCharacterState extends State<ShuraCharacter>
                   'assets/shura/${widget.pose.asset}',
                   key: ValueKey(widget.pose),
                   fit: BoxFit.contain,
+                  cacheWidth: widget.cacheWidth,
                   errorBuilder: (context, error, stackTrace) => Image.asset(
                     'assets/shura/shura-master-v1.png',
                     fit: BoxFit.contain,
+                    cacheWidth: widget.cacheWidth,
                   ),
                 ),
               ),
