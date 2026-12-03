@@ -7,6 +7,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:sprache/src/domain/language.dart';
 import 'package:sprache/src/domain/learning_item.dart';
+import 'package:sprache/src/domain/course_path.dart';
 import 'package:sprache/src/import/content_import_parser.dart';
 import 'package:sprache/src/services/language_pack_catalog_service.dart';
 
@@ -53,6 +54,12 @@ void main() {
       expect(parsed.items.first.effectiveSubjectId, 'elementary:en');
       expect(parsed.items.last.effectiveSubjectId, 'elementary:en');
       expect(parsed.items.first.tags, contains('elementary-unit-0'));
+      final course = const CoursePathBuilder().build(
+        items: parsed.items,
+        progress: const {},
+      );
+      expect(course.units, hasLength(34));
+      expect(course.recommendedUnit.index, 0);
       service.close();
     },
   );
