@@ -109,31 +109,9 @@ class _DriveConnectionGateState extends ConsumerState<DriveConnectionGate> {
                       ),
                       const SizedBox(height: 10),
                       Text(
-                        'Google Drive에 학습 기록을 연결하고 필요한 자료를 내려받아요.',
+                        '학습 기록을 연결하고 필요한 자료만 받아요.',
                         textAlign: TextAlign.center,
                         style: Theme.of(context).textTheme.bodyMedium,
-                      ),
-                      const SizedBox(height: 18),
-                      Container(
-                        padding: const EdgeInsets.all(12),
-                        decoration: BoxDecoration(
-                          color: Theme.of(
-                            context,
-                          ).colorScheme.surfaceContainerLow,
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: const Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Icon(Icons.verified_user_outlined, size: 20),
-                            SizedBox(width: 9),
-                            Expanded(
-                              child: Text(
-                                'PDF 원본은 올리지 않아요. 가져온 학습 데이터만 선택한 Drive 폴더에 저장해요.',
-                              ),
-                            ),
-                          ],
-                        ),
                       ),
                       if (!kIsWeb &&
                           defaultTargetPlatform == TargetPlatform.windows) ...[

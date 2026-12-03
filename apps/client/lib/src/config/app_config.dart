@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 import '../services/language_pack_catalog_service.dart';
 import '../services/exam_pack_catalog_service.dart';
 import '../services/release_update_service.dart';
@@ -31,7 +33,10 @@ class AppConfig {
       'APP_ENV',
       defaultValue: 'development',
     ),
-    mockMode: bool.fromEnvironment('ENABLE_MOCK_MODE', defaultValue: true),
+    mockMode: bool.fromEnvironment(
+      'ENABLE_MOCK_MODE',
+      defaultValue: !kReleaseMode,
+    ),
     appVersion: String.fromEnvironment('APP_VERSION', defaultValue: '개발 빌드'),
     appBuildNumber: int.fromEnvironment(
       'RELEASE_BUILD_NUMBER',
