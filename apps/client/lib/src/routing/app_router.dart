@@ -10,6 +10,9 @@ import '../screens/content_quality_screen.dart';
 import '../screens/data_health_screen.dart';
 import '../screens/exam_hub_screen.dart';
 import '../screens/exam_session_screen.dart';
+import '../screens/family/family_home_screen.dart';
+import '../screens/family/family_setup_screen.dart';
+import '../screens/family/lesson_screen.dart';
 import '../screens/flashcard_screen.dart';
 import '../screens/group_organizer_screen.dart';
 import '../screens/home_screen.dart';
@@ -67,12 +70,14 @@ final appRouterProvider = Provider<GoRouter>((ref) {
     routes: [
       StatefulShellRoute.indexedStack(
         restorationScopeId: 'main-navigation',
-        builder: (context, state, navigationShell) => ResponsiveShell(
-          navigationShell: navigationShell,
-          onDismissTransientRoutes: () {
-            branchNavigatorKeys[navigationShell.currentIndex].currentState
-                ?.popUntil((route) => route is! PopupRoute<dynamic>);
-          },
+        builder: (context, state, navigationShell) => FamilyModeGate(
+          classic: ResponsiveShell(
+            navigationShell: navigationShell,
+            onDismissTransientRoutes: () {
+              branchNavigatorKeys[navigationShell.currentIndex].currentState
+                  ?.popUntil((route) => route is! PopupRoute<dynamic>);
+            },
+          ),
         ),
         branches: [
           StatefulShellBranch(
@@ -252,6 +257,14 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           unitIndex:
               int.tryParse(state.pathParameters['unitIndex'] ?? '') ?? -1,
         ),
+      ),
+      GoRoute(
+        path: '/lesson',
+        builder: (context, state) => const LessonScreen(),
+      ),
+      GoRoute(
+        path: '/family/setup',
+        builder: (context, state) => const FamilySetupScreen(),
       ),
       GoRoute(
         path: '/study',

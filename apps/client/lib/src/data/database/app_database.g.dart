@@ -1149,6 +1149,50 @@ class $ProgressRowsTable extends ProgressRows
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _stabilityMeta = const VerificationMeta(
+    'stability',
+  );
+  @override
+  late final GeneratedColumn<double> stability = GeneratedColumn<double>(
+    'stability',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _difficultyMeta = const VerificationMeta(
+    'difficulty',
+  );
+  @override
+  late final GeneratedColumn<double> difficulty = GeneratedColumn<double>(
+    'difficulty',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _fsrsPhaseMeta = const VerificationMeta(
+    'fsrsPhase',
+  );
+  @override
+  late final GeneratedColumn<String> fsrsPhase = GeneratedColumn<String>(
+    'fsrs_phase',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _fsrsStepMeta = const VerificationMeta(
+    'fsrsStep',
+  );
+  @override
+  late final GeneratedColumn<int> fsrsStep = GeneratedColumn<int>(
+    'fsrs_step',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _deviceIdMeta = const VerificationMeta(
     'deviceId',
   );
@@ -1183,6 +1227,10 @@ class $ProgressRowsTable extends ProgressRows
     nextReviewAt,
     lastStudiedAt,
     lastResult,
+    stability,
+    difficulty,
+    fsrsPhase,
+    fsrsStep,
     deviceId,
     updatedAt,
   ];
@@ -1276,6 +1324,30 @@ class $ProgressRowsTable extends ProgressRows
         lastResult.isAcceptableOrUnknown(data['last_result']!, _lastResultMeta),
       );
     }
+    if (data.containsKey('stability')) {
+      context.handle(
+        _stabilityMeta,
+        stability.isAcceptableOrUnknown(data['stability']!, _stabilityMeta),
+      );
+    }
+    if (data.containsKey('difficulty')) {
+      context.handle(
+        _difficultyMeta,
+        difficulty.isAcceptableOrUnknown(data['difficulty']!, _difficultyMeta),
+      );
+    }
+    if (data.containsKey('fsrs_phase')) {
+      context.handle(
+        _fsrsPhaseMeta,
+        fsrsPhase.isAcceptableOrUnknown(data['fsrs_phase']!, _fsrsPhaseMeta),
+      );
+    }
+    if (data.containsKey('fsrs_step')) {
+      context.handle(
+        _fsrsStepMeta,
+        fsrsStep.isAcceptableOrUnknown(data['fsrs_step']!, _fsrsStepMeta),
+      );
+    }
     if (data.containsKey('device_id')) {
       context.handle(
         _deviceIdMeta,
@@ -1341,6 +1413,22 @@ class $ProgressRowsTable extends ProgressRows
         DriftSqlType.string,
         data['${effectivePrefix}last_result'],
       ),
+      stability: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}stability'],
+      ),
+      difficulty: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}difficulty'],
+      ),
+      fsrsPhase: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}fsrs_phase'],
+      ),
+      fsrsStep: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}fsrs_step'],
+      ),
       deviceId: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}device_id'],
@@ -1369,6 +1457,10 @@ class ProgressRow extends DataClass implements Insertable<ProgressRow> {
   final DateTime? nextReviewAt;
   final DateTime? lastStudiedAt;
   final String? lastResult;
+  final double? stability;
+  final double? difficulty;
+  final String? fsrsPhase;
+  final int? fsrsStep;
   final String deviceId;
   final DateTime updatedAt;
   const ProgressRow({
@@ -1382,6 +1474,10 @@ class ProgressRow extends DataClass implements Insertable<ProgressRow> {
     this.nextReviewAt,
     this.lastStudiedAt,
     this.lastResult,
+    this.stability,
+    this.difficulty,
+    this.fsrsPhase,
+    this.fsrsStep,
     required this.deviceId,
     required this.updatedAt,
   });
@@ -1403,6 +1499,18 @@ class ProgressRow extends DataClass implements Insertable<ProgressRow> {
     }
     if (!nullToAbsent || lastResult != null) {
       map['last_result'] = Variable<String>(lastResult);
+    }
+    if (!nullToAbsent || stability != null) {
+      map['stability'] = Variable<double>(stability);
+    }
+    if (!nullToAbsent || difficulty != null) {
+      map['difficulty'] = Variable<double>(difficulty);
+    }
+    if (!nullToAbsent || fsrsPhase != null) {
+      map['fsrs_phase'] = Variable<String>(fsrsPhase);
+    }
+    if (!nullToAbsent || fsrsStep != null) {
+      map['fsrs_step'] = Variable<int>(fsrsStep);
     }
     map['device_id'] = Variable<String>(deviceId);
     map['updated_at'] = Variable<DateTime>(updatedAt);
@@ -1427,6 +1535,18 @@ class ProgressRow extends DataClass implements Insertable<ProgressRow> {
       lastResult: lastResult == null && nullToAbsent
           ? const Value.absent()
           : Value(lastResult),
+      stability: stability == null && nullToAbsent
+          ? const Value.absent()
+          : Value(stability),
+      difficulty: difficulty == null && nullToAbsent
+          ? const Value.absent()
+          : Value(difficulty),
+      fsrsPhase: fsrsPhase == null && nullToAbsent
+          ? const Value.absent()
+          : Value(fsrsPhase),
+      fsrsStep: fsrsStep == null && nullToAbsent
+          ? const Value.absent()
+          : Value(fsrsStep),
       deviceId: Value(deviceId),
       updatedAt: Value(updatedAt),
     );
@@ -1450,6 +1570,10 @@ class ProgressRow extends DataClass implements Insertable<ProgressRow> {
       nextReviewAt: serializer.fromJson<DateTime?>(json['nextReviewAt']),
       lastStudiedAt: serializer.fromJson<DateTime?>(json['lastStudiedAt']),
       lastResult: serializer.fromJson<String?>(json['lastResult']),
+      stability: serializer.fromJson<double?>(json['stability']),
+      difficulty: serializer.fromJson<double?>(json['difficulty']),
+      fsrsPhase: serializer.fromJson<String?>(json['fsrsPhase']),
+      fsrsStep: serializer.fromJson<int?>(json['fsrsStep']),
       deviceId: serializer.fromJson<String>(json['deviceId']),
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
     );
@@ -1468,6 +1592,10 @@ class ProgressRow extends DataClass implements Insertable<ProgressRow> {
       'nextReviewAt': serializer.toJson<DateTime?>(nextReviewAt),
       'lastStudiedAt': serializer.toJson<DateTime?>(lastStudiedAt),
       'lastResult': serializer.toJson<String?>(lastResult),
+      'stability': serializer.toJson<double?>(stability),
+      'difficulty': serializer.toJson<double?>(difficulty),
+      'fsrsPhase': serializer.toJson<String?>(fsrsPhase),
+      'fsrsStep': serializer.toJson<int?>(fsrsStep),
       'deviceId': serializer.toJson<String>(deviceId),
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
     };
@@ -1484,6 +1612,10 @@ class ProgressRow extends DataClass implements Insertable<ProgressRow> {
     Value<DateTime?> nextReviewAt = const Value.absent(),
     Value<DateTime?> lastStudiedAt = const Value.absent(),
     Value<String?> lastResult = const Value.absent(),
+    Value<double?> stability = const Value.absent(),
+    Value<double?> difficulty = const Value.absent(),
+    Value<String?> fsrsPhase = const Value.absent(),
+    Value<int?> fsrsStep = const Value.absent(),
     String? deviceId,
     DateTime? updatedAt,
   }) => ProgressRow(
@@ -1499,6 +1631,10 @@ class ProgressRow extends DataClass implements Insertable<ProgressRow> {
         ? lastStudiedAt.value
         : this.lastStudiedAt,
     lastResult: lastResult.present ? lastResult.value : this.lastResult,
+    stability: stability.present ? stability.value : this.stability,
+    difficulty: difficulty.present ? difficulty.value : this.difficulty,
+    fsrsPhase: fsrsPhase.present ? fsrsPhase.value : this.fsrsPhase,
+    fsrsStep: fsrsStep.present ? fsrsStep.value : this.fsrsStep,
     deviceId: deviceId ?? this.deviceId,
     updatedAt: updatedAt ?? this.updatedAt,
   );
@@ -1528,6 +1664,12 @@ class ProgressRow extends DataClass implements Insertable<ProgressRow> {
       lastResult: data.lastResult.present
           ? data.lastResult.value
           : this.lastResult,
+      stability: data.stability.present ? data.stability.value : this.stability,
+      difficulty: data.difficulty.present
+          ? data.difficulty.value
+          : this.difficulty,
+      fsrsPhase: data.fsrsPhase.present ? data.fsrsPhase.value : this.fsrsPhase,
+      fsrsStep: data.fsrsStep.present ? data.fsrsStep.value : this.fsrsStep,
       deviceId: data.deviceId.present ? data.deviceId.value : this.deviceId,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
     );
@@ -1546,6 +1688,10 @@ class ProgressRow extends DataClass implements Insertable<ProgressRow> {
           ..write('nextReviewAt: $nextReviewAt, ')
           ..write('lastStudiedAt: $lastStudiedAt, ')
           ..write('lastResult: $lastResult, ')
+          ..write('stability: $stability, ')
+          ..write('difficulty: $difficulty, ')
+          ..write('fsrsPhase: $fsrsPhase, ')
+          ..write('fsrsStep: $fsrsStep, ')
           ..write('deviceId: $deviceId, ')
           ..write('updatedAt: $updatedAt')
           ..write(')'))
@@ -1564,6 +1710,10 @@ class ProgressRow extends DataClass implements Insertable<ProgressRow> {
     nextReviewAt,
     lastStudiedAt,
     lastResult,
+    stability,
+    difficulty,
+    fsrsPhase,
+    fsrsStep,
     deviceId,
     updatedAt,
   );
@@ -1581,6 +1731,10 @@ class ProgressRow extends DataClass implements Insertable<ProgressRow> {
           other.nextReviewAt == this.nextReviewAt &&
           other.lastStudiedAt == this.lastStudiedAt &&
           other.lastResult == this.lastResult &&
+          other.stability == this.stability &&
+          other.difficulty == this.difficulty &&
+          other.fsrsPhase == this.fsrsPhase &&
+          other.fsrsStep == this.fsrsStep &&
           other.deviceId == this.deviceId &&
           other.updatedAt == this.updatedAt);
 }
@@ -1596,6 +1750,10 @@ class ProgressRowsCompanion extends UpdateCompanion<ProgressRow> {
   final Value<DateTime?> nextReviewAt;
   final Value<DateTime?> lastStudiedAt;
   final Value<String?> lastResult;
+  final Value<double?> stability;
+  final Value<double?> difficulty;
+  final Value<String?> fsrsPhase;
+  final Value<int?> fsrsStep;
   final Value<String> deviceId;
   final Value<DateTime> updatedAt;
   final Value<int> rowid;
@@ -1610,6 +1768,10 @@ class ProgressRowsCompanion extends UpdateCompanion<ProgressRow> {
     this.nextReviewAt = const Value.absent(),
     this.lastStudiedAt = const Value.absent(),
     this.lastResult = const Value.absent(),
+    this.stability = const Value.absent(),
+    this.difficulty = const Value.absent(),
+    this.fsrsPhase = const Value.absent(),
+    this.fsrsStep = const Value.absent(),
     this.deviceId = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.rowid = const Value.absent(),
@@ -1625,6 +1787,10 @@ class ProgressRowsCompanion extends UpdateCompanion<ProgressRow> {
     this.nextReviewAt = const Value.absent(),
     this.lastStudiedAt = const Value.absent(),
     this.lastResult = const Value.absent(),
+    this.stability = const Value.absent(),
+    this.difficulty = const Value.absent(),
+    this.fsrsPhase = const Value.absent(),
+    this.fsrsStep = const Value.absent(),
     required String deviceId,
     required DateTime updatedAt,
     this.rowid = const Value.absent(),
@@ -1644,6 +1810,10 @@ class ProgressRowsCompanion extends UpdateCompanion<ProgressRow> {
     Expression<DateTime>? nextReviewAt,
     Expression<DateTime>? lastStudiedAt,
     Expression<String>? lastResult,
+    Expression<double>? stability,
+    Expression<double>? difficulty,
+    Expression<String>? fsrsPhase,
+    Expression<int>? fsrsStep,
     Expression<String>? deviceId,
     Expression<DateTime>? updatedAt,
     Expression<int>? rowid,
@@ -1660,6 +1830,10 @@ class ProgressRowsCompanion extends UpdateCompanion<ProgressRow> {
       if (nextReviewAt != null) 'next_review_at': nextReviewAt,
       if (lastStudiedAt != null) 'last_studied_at': lastStudiedAt,
       if (lastResult != null) 'last_result': lastResult,
+      if (stability != null) 'stability': stability,
+      if (difficulty != null) 'difficulty': difficulty,
+      if (fsrsPhase != null) 'fsrs_phase': fsrsPhase,
+      if (fsrsStep != null) 'fsrs_step': fsrsStep,
       if (deviceId != null) 'device_id': deviceId,
       if (updatedAt != null) 'updated_at': updatedAt,
       if (rowid != null) 'rowid': rowid,
@@ -1677,6 +1851,10 @@ class ProgressRowsCompanion extends UpdateCompanion<ProgressRow> {
     Value<DateTime?>? nextReviewAt,
     Value<DateTime?>? lastStudiedAt,
     Value<String?>? lastResult,
+    Value<double?>? stability,
+    Value<double?>? difficulty,
+    Value<String?>? fsrsPhase,
+    Value<int?>? fsrsStep,
     Value<String>? deviceId,
     Value<DateTime>? updatedAt,
     Value<int>? rowid,
@@ -1692,6 +1870,10 @@ class ProgressRowsCompanion extends UpdateCompanion<ProgressRow> {
       nextReviewAt: nextReviewAt ?? this.nextReviewAt,
       lastStudiedAt: lastStudiedAt ?? this.lastStudiedAt,
       lastResult: lastResult ?? this.lastResult,
+      stability: stability ?? this.stability,
+      difficulty: difficulty ?? this.difficulty,
+      fsrsPhase: fsrsPhase ?? this.fsrsPhase,
+      fsrsStep: fsrsStep ?? this.fsrsStep,
       deviceId: deviceId ?? this.deviceId,
       updatedAt: updatedAt ?? this.updatedAt,
       rowid: rowid ?? this.rowid,
@@ -1731,6 +1913,18 @@ class ProgressRowsCompanion extends UpdateCompanion<ProgressRow> {
     if (lastResult.present) {
       map['last_result'] = Variable<String>(lastResult.value);
     }
+    if (stability.present) {
+      map['stability'] = Variable<double>(stability.value);
+    }
+    if (difficulty.present) {
+      map['difficulty'] = Variable<double>(difficulty.value);
+    }
+    if (fsrsPhase.present) {
+      map['fsrs_phase'] = Variable<String>(fsrsPhase.value);
+    }
+    if (fsrsStep.present) {
+      map['fsrs_step'] = Variable<int>(fsrsStep.value);
+    }
     if (deviceId.present) {
       map['device_id'] = Variable<String>(deviceId.value);
     }
@@ -1756,6 +1950,10 @@ class ProgressRowsCompanion extends UpdateCompanion<ProgressRow> {
           ..write('nextReviewAt: $nextReviewAt, ')
           ..write('lastStudiedAt: $lastStudiedAt, ')
           ..write('lastResult: $lastResult, ')
+          ..write('stability: $stability, ')
+          ..write('difficulty: $difficulty, ')
+          ..write('fsrsPhase: $fsrsPhase, ')
+          ..write('fsrsStep: $fsrsStep, ')
           ..write('deviceId: $deviceId, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('rowid: $rowid')
@@ -4969,6 +5167,10 @@ typedef $$ProgressRowsTableCreateCompanionBuilder =
       Value<DateTime?> nextReviewAt,
       Value<DateTime?> lastStudiedAt,
       Value<String?> lastResult,
+      Value<double?> stability,
+      Value<double?> difficulty,
+      Value<String?> fsrsPhase,
+      Value<int?> fsrsStep,
       required String deviceId,
       required DateTime updatedAt,
       Value<int> rowid,
@@ -4985,6 +5187,10 @@ typedef $$ProgressRowsTableUpdateCompanionBuilder =
       Value<DateTime?> nextReviewAt,
       Value<DateTime?> lastStudiedAt,
       Value<String?> lastResult,
+      Value<double?> stability,
+      Value<double?> difficulty,
+      Value<String?> fsrsPhase,
+      Value<int?> fsrsStep,
       Value<String> deviceId,
       Value<DateTime> updatedAt,
       Value<int> rowid,
@@ -5046,6 +5252,26 @@ class $$ProgressRowsTableFilterComposer
 
   ColumnFilters<String> get lastResult => $composableBuilder(
     column: $table.lastResult,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get stability => $composableBuilder(
+    column: $table.stability,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get difficulty => $composableBuilder(
+    column: $table.difficulty,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get fsrsPhase => $composableBuilder(
+    column: $table.fsrsPhase,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get fsrsStep => $composableBuilder(
+    column: $table.fsrsStep,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -5119,6 +5345,26 @@ class $$ProgressRowsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<double> get stability => $composableBuilder(
+    column: $table.stability,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get difficulty => $composableBuilder(
+    column: $table.difficulty,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get fsrsPhase => $composableBuilder(
+    column: $table.fsrsPhase,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get fsrsStep => $composableBuilder(
+    column: $table.fsrsStep,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get deviceId => $composableBuilder(
     column: $table.deviceId,
     builder: (column) => ColumnOrderings(column),
@@ -5183,6 +5429,20 @@ class $$ProgressRowsTableAnnotationComposer
     builder: (column) => column,
   );
 
+  GeneratedColumn<double> get stability =>
+      $composableBuilder(column: $table.stability, builder: (column) => column);
+
+  GeneratedColumn<double> get difficulty => $composableBuilder(
+    column: $table.difficulty,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get fsrsPhase =>
+      $composableBuilder(column: $table.fsrsPhase, builder: (column) => column);
+
+  GeneratedColumn<int> get fsrsStep =>
+      $composableBuilder(column: $table.fsrsStep, builder: (column) => column);
+
   GeneratedColumn<String> get deviceId =>
       $composableBuilder(column: $table.deviceId, builder: (column) => column);
 
@@ -5231,6 +5491,10 @@ class $$ProgressRowsTableTableManager
                 Value<DateTime?> nextReviewAt = const Value.absent(),
                 Value<DateTime?> lastStudiedAt = const Value.absent(),
                 Value<String?> lastResult = const Value.absent(),
+                Value<double?> stability = const Value.absent(),
+                Value<double?> difficulty = const Value.absent(),
+                Value<String?> fsrsPhase = const Value.absent(),
+                Value<int?> fsrsStep = const Value.absent(),
                 Value<String> deviceId = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
@@ -5245,6 +5509,10 @@ class $$ProgressRowsTableTableManager
                 nextReviewAt: nextReviewAt,
                 lastStudiedAt: lastStudiedAt,
                 lastResult: lastResult,
+                stability: stability,
+                difficulty: difficulty,
+                fsrsPhase: fsrsPhase,
+                fsrsStep: fsrsStep,
                 deviceId: deviceId,
                 updatedAt: updatedAt,
                 rowid: rowid,
@@ -5261,6 +5529,10 @@ class $$ProgressRowsTableTableManager
                 Value<DateTime?> nextReviewAt = const Value.absent(),
                 Value<DateTime?> lastStudiedAt = const Value.absent(),
                 Value<String?> lastResult = const Value.absent(),
+                Value<double?> stability = const Value.absent(),
+                Value<double?> difficulty = const Value.absent(),
+                Value<String?> fsrsPhase = const Value.absent(),
+                Value<int?> fsrsStep = const Value.absent(),
                 required String deviceId,
                 required DateTime updatedAt,
                 Value<int> rowid = const Value.absent(),
@@ -5275,6 +5547,10 @@ class $$ProgressRowsTableTableManager
                 nextReviewAt: nextReviewAt,
                 lastStudiedAt: lastStudiedAt,
                 lastResult: lastResult,
+                stability: stability,
+                difficulty: difficulty,
+                fsrsPhase: fsrsPhase,
+                fsrsStep: fsrsStep,
                 deviceId: deviceId,
                 updatedAt: updatedAt,
                 rowid: rowid,

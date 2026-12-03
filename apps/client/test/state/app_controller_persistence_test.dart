@@ -221,8 +221,14 @@ void main() {
 
     final progress = controller.state.progress[item.id]!;
     expect(progress.lastResult, ReviewRating.hard);
-    expect(progress.currentIntervalDays, 1);
-    expect(progress.nextReviewAt, studiedAt.add(const Duration(days: 1)));
+    // FSRS keeps a hard new item in short-term learning steps.
+    expect(progress.currentIntervalDays, 0);
+    expect(progress.fsrsPhase, FsrsPhase.learning);
+    expect(progress.nextReviewAt!.isAfter(studiedAt), isTrue);
+    expect(
+      progress.nextReviewAt!.difference(studiedAt),
+      lessThan(const Duration(days: 1)),
+    );
     expect(controller.state.totalXp, 8);
     expect(store.savedEvents.single.result, 'correct');
   });
@@ -317,7 +323,9 @@ void main() {
       studiedAt: DateTime.utc(2026, 7, 28, 10),
       exerciseType: 'recognition',
     );
-    await Future<void>.delayed(Duration.zero);
+    // Snapshots are coalesced after rapid answers; flushing (as the app does
+    // when it goes to the background) writes the pending one immediately.
+    await first.flushPendingWrites();
     final queued = store.pendingSnapshotSync;
 
     expect(queued, isNotNull);

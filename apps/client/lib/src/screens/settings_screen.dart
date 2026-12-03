@@ -32,6 +32,7 @@ import '../services/study_notification_service.dart';
 import '../services/tts_service.dart';
 import '../services/web_focus_workspace.dart';
 import '../state/app_state.dart';
+import 'family/family_setup_screen.dart';
 import '../state/app_state_view.dart';
 import '../state/connection_state.dart';
 import '../state/device_preferences_state.dart';
@@ -378,6 +379,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                           showWindows: supportsFocusWorkspace,
                           onSelected: _selectCategory,
                         ),
+                        const SizedBox(height: 10),
+                        const FamilyModeEntryCard(),
                       ] else ...[
                         const SizedBox(height: 10),
                         _SettingsCategoryPicker(

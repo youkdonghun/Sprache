@@ -270,7 +270,7 @@ class AppController extends StateNotifier<AppState> {
   final StudyStore _store;
   final StudyNotificationService _notificationService;
   final ImportLimits importLimits;
-  final _scheduler = const ReviewScheduler();
+  final _scheduler = ReviewScheduler();
   final _queueBuilder = const DailyQueueBuilder();
   final _sessionBuilder = const StudySessionBuilder();
   final _pathBuilder = const CoursePathBuilder();
@@ -454,12 +454,9 @@ class AppController extends StateNotifier<AppState> {
     return _notificationService.reconcile(scheduledOnStudyDays);
   }
 
-  void _persist({bool queueSync = true}) {
+  void _persist({bool queueSync = true, Set<String>? changedProgressItemIds}) {
     final snapshotState = state;
-    final syncPayload = queueSync ? exportSyncSnapshot() : null;
-    final pendingSync = syncPayload == null
-        ? null
-        : _newPendingSyncOperation(payload: syncPayload);
+    if (queueSync) _scheduleSyncSnapshot();
     _enqueueUnawaitedPersistenceWrite(() async {
       await _store.saveProfile(
         StoredProfile(
@@ -475,12 +472,43 @@ class AppController extends StateNotifier<AppState> {
           driveConnected: snapshotState.driveConnected,
           progress: snapshotState.progress,
           lastStudyDate: snapshotState.lastStudyDate,
+          changedProgressItemIds: changedProgressItemIds,
         ),
       );
-      if (pendingSync != null) {
-        await _replacePendingSyncSnapshot(pendingSync);
-      }
     });
+  }
+
+  /// Building the Drive snapshot serializes every custom item and progress
+  /// record, which is far too heavy to repeat on every answer tap. Rapid
+  /// changes are coalesced into one snapshot once the learner pauses.
+  static const _syncSnapshotDebounce = Duration(milliseconds: 1500);
+  Timer? _syncSnapshotTimer;
+
+  @override
+  void dispose() {
+    _syncSnapshotTimer?.cancel();
+    _syncSnapshotTimer = null;
+    super.dispose();
+  }
+
+  void _scheduleSyncSnapshot() {
+    _syncSnapshotTimer?.cancel();
+    _syncSnapshotTimer = Timer(
+      _syncSnapshotDebounce,
+      _flushScheduledSyncSnapshot,
+    );
+  }
+
+  void _flushScheduledSyncSnapshot() {
+    final timer = _syncSnapshotTimer;
+    if (timer == null) return;
+    timer.cancel();
+    _syncSnapshotTimer = null;
+    if (!mounted) return;
+    final pendingSync = _newPendingSyncOperation(payload: exportSyncSnapshot());
+    _enqueueUnawaitedPersistenceWrite(
+      () => _replacePendingSyncSnapshot(pendingSync),
+    );
   }
 
   Future<PendingSyncOperation> queueSyncSnapshot({
@@ -537,6 +565,7 @@ class AppController extends StateNotifier<AppState> {
   }
 
   Future<void> flushPendingWrites() async {
+    _flushScheduledSyncSnapshot();
     while (true) {
       final pending = _persistenceWriteTail;
       await pending;
@@ -1430,7 +1459,7 @@ class AppController extends StateNotifier<AppState> {
     _enqueueUnawaitedPersistenceWrite(
       () => _store.savePreferences(preferences),
     );
-    _persist();
+    _persist(changedProgressItemIds: const {});
   }
 
   void selectSubject(String subjectId) {
@@ -1460,7 +1489,7 @@ class AppController extends StateNotifier<AppState> {
       await _store.savePreferences(preferences);
       await _replacePendingSyncSnapshot(pendingSync);
     });
-    _persist(queueSync: false);
+    _persist(queueSync: false, changedProgressItemIds: const {});
   }
 
   Future<StudySubject> upsertStudySubject(StudySubject subject) async {
@@ -1655,7 +1684,7 @@ class AppController extends StateNotifier<AppState> {
     _enqueueUnawaitedPersistenceWrite(
       () => _store.savePreferences(preferences),
     );
-    _persist();
+    _persist(changedProgressItemIds: const {});
   }
 
   /// Saves first-run progress locally without requiring an account or Drive.
@@ -2497,7 +2526,7 @@ class AppController extends StateNotifier<AppState> {
         ),
       ),
     );
-    _persist();
+    _persist(changedProgressItemIds: {item.id});
   }
 
   ProgressRecord previewReview({
@@ -2746,7 +2775,7 @@ class AppController extends StateNotifier<AppState> {
 
   void setDriveConnected(bool connected) {
     state = state.copyWith(driveConnected: connected);
-    _persist(queueSync: false);
+    _persist(queueSync: false, changedProgressItemIds: const {});
   }
 
   ImportReview reviewImport(ImportPreview preview) {
@@ -4305,7 +4334,11 @@ class AppController extends StateNotifier<AppState> {
         left?.currentIntervalDays == right?.currentIntervalDays &&
         left?.nextReviewAt == right?.nextReviewAt &&
         left?.lastStudiedAt == right?.lastStudiedAt &&
-        left?.lastResult == right?.lastResult;
+        left?.lastResult == right?.lastResult &&
+        left?.stability == right?.stability &&
+        left?.difficulty == right?.difficulty &&
+        left?.fsrsPhase == right?.fsrsPhase &&
+        left?.fsrsStep == right?.fsrsStep;
   }
 
   LearningItem _nextContentRevision(LearningItem item, LearningItem? previous) {
@@ -6499,6 +6532,10 @@ Map<String, Object?> _progressToJson(ProgressRecord record) => {
   'nextReviewAt': record.nextReviewAt?.toUtc().toIso8601String(),
   'lastStudiedAt': record.lastStudiedAt?.toUtc().toIso8601String(),
   'lastResult': record.lastResult?.name,
+  if (record.stability != null) 'stability': record.stability,
+  if (record.difficulty != null) 'difficulty': record.difficulty,
+  if (record.fsrsPhase != null) 'fsrsPhase': record.fsrsPhase!.name,
+  if (record.fsrsStep != null) 'fsrsStep': record.fsrsStep,
 };
 
 ProgressRecord _progressFromJson(Map<String, Object?> json) {
@@ -6526,7 +6563,24 @@ ProgressRecord _progressFromJson(Map<String, Object?> json) {
             (value) => value.name == resultName,
             orElse: () => ReviewRating.again,
           ),
+    stability: _finitePositive(json['stability']),
+    difficulty: _finitePositive(json['difficulty']),
+    fsrsPhase: switch (json['fsrsPhase']) {
+      final String name =>
+        FsrsPhase.values.where((phase) => phase.name == name).firstOrNull,
+      _ => null,
+    },
+    fsrsStep: switch (json['fsrsStep']) {
+      final num step when step >= 0 && step < 100 => step.toInt(),
+      _ => null,
+    },
   );
+}
+
+double? _finitePositive(Object? value) {
+  if (value is! num) return null;
+  final parsed = value.toDouble();
+  return parsed.isFinite && parsed > 0 && parsed < 1000000 ? parsed : null;
 }
 
 DateTime? _optionalDate(Object? value) {

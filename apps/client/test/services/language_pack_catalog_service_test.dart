@@ -184,7 +184,7 @@ void main() {
     );
 
     final catalog = await service.fetchCatalog();
-    expect(catalog.packs, hasLength(8));
+    expect(catalog.packs, hasLength(10));
     expect(catalog.packs.map((pack) => pack.language).toSet(), {
       LanguageTag.english,
       LanguageTag.japanese,

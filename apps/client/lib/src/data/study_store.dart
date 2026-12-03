@@ -6,6 +6,7 @@ import 'package:drift/drift.dart';
 import '../domain/content_validation.dart';
 import '../domain/device_preferences.dart';
 import '../domain/exam_library.dart';
+import '../domain/family_mode.dart';
 import '../domain/item_editor_draft.dart';
 import '../domain/language.dart';
 import '../domain/learning_item.dart';
@@ -57,6 +58,7 @@ class StoredProfile {
     this.replicaId = '',
     this.xpByReplica = const {},
     this.lastStudyDate,
+    this.changedProgressItemIds,
   });
 
   factory StoredProfile.empty({String? replicaId}) => StoredProfile(
@@ -86,6 +88,10 @@ class StoredProfile {
   final bool driveConnected;
   final Map<String, ProgressRecord> progress;
   final DateTime? lastStudyDate;
+
+  /// Progress rows that changed since the previous save. Null means every
+  /// row must be written (first save, imports, merges).
+  final Set<String>? changedProgressItemIds;
 }
 
 class StoredActiveStudyState {
@@ -123,6 +129,10 @@ abstract interface class StudyStore {
   Future<StudyPreferences> loadPreferences();
 
   Future<void> savePreferences(StudyPreferences preferences);
+
+  Future<FamilySettings> loadFamilySettings();
+
+  Future<void> saveFamilySettings(FamilySettings settings);
 
   Future<LocalStorageSettings> loadLocalStorageSettings();
 
@@ -322,6 +332,16 @@ class MemoryStudyStore implements StudyStore {
   @override
   Future<void> savePreferences(StudyPreferences preferences) async {
     _preferences = preferences;
+  }
+
+  FamilySettings _familySettings = const FamilySettings();
+
+  @override
+  Future<FamilySettings> loadFamilySettings() async => _familySettings;
+
+  @override
+  Future<void> saveFamilySettings(FamilySettings settings) async {
+    _familySettings = settings;
   }
 
   @override
@@ -684,7 +704,12 @@ class DriftStudyStore implements StudyStore {
     final setting = await (database.select(
       database.appSettings,
     )..where((table) => table.key.equals('profile'))).getSingleOrNull();
-    final progressRows = await database.select(database.progressRows).get();
+    // Rows are only rewritten when they change, so an item can have an
+    // older copy under another course id. Read oldest first so the most
+    // recently saved copy wins in the map below.
+    final progressRows = await (database.select(
+      database.progressRows,
+    )..orderBy([(table) => OrderingTerm.asc(table.updatedAt)])).get();
     final profileJson = setting == null
         ? const <String, Object?>{}
         : jsonDecode(setting.valueJson) as Map<String, Object?>;
@@ -727,6 +752,10 @@ class DriftStudyStore implements StudyStore {
             lastResult: row.lastResult == null
                 ? null
                 : ReviewRating.values.byName(row.lastResult!),
+            stability: row.stability,
+            difficulty: row.difficulty,
+            fsrsPhase: _fsrsPhaseFromName(row.fsrsPhase),
+            fsrsStep: row.fsrsStep,
           ),
       },
     );
@@ -779,7 +808,13 @@ class DriftStudyStore implements StudyStore {
             ),
           );
 
-      for (final record in profile.progress.values) {
+      final changedIds = profile.changedProgressItemIds;
+      final records = changedIds == null
+          ? profile.progress.values
+          : changedIds
+                .map((itemId) => profile.progress[itemId])
+                .whereType<ProgressRecord>();
+      for (final record in records) {
         await database
             .into(database.progressRows)
             .insertOnConflictUpdate(
@@ -794,6 +829,10 @@ class DriftStudyStore implements StudyStore {
                 nextReviewAt: Value(record.nextReviewAt),
                 lastStudiedAt: Value(record.lastStudiedAt),
                 lastResult: Value(record.lastResult?.name),
+                stability: Value(record.stability),
+                difficulty: Value(record.difficulty),
+                fsrsPhase: Value(record.fsrsPhase?.name),
+                fsrsStep: Value(record.fsrsStep),
                 deviceId: 'local-device',
                 updatedAt: now,
               ),
@@ -823,6 +862,10 @@ class DriftStudyStore implements StudyStore {
                 nextReviewAt: Value(record.nextReviewAt),
                 lastStudiedAt: Value(record.lastStudiedAt),
                 lastResult: Value(record.lastResult?.name),
+                stability: Value(record.stability),
+                difficulty: Value(record.difficulty),
+                fsrsPhase: Value(record.fsrsPhase?.name),
+                fsrsStep: Value(record.fsrsStep),
                 deviceId: 'local-device',
                 updatedAt: now,
               ),
@@ -857,6 +900,36 @@ class DriftStudyStore implements StudyStore {
           AppSettingsCompanion.insert(
             key: 'study_preferences',
             valueJson: jsonEncode(preferences.toJson()),
+            updatedAt: DateTime.now().toUtc(),
+          ),
+        );
+  }
+
+  @override
+  Future<FamilySettings> loadFamilySettings() async {
+    final setting = await (database.select(
+      database.appSettings,
+    )..where((table) => table.key.equals('family_settings'))).getSingleOrNull();
+    if (setting == null) return const FamilySettings();
+    try {
+      return FamilySettings.fromJson(
+        Map<String, Object?>.from(
+          jsonDecode(setting.valueJson) as Map<Object?, Object?>,
+        ),
+      );
+    } on Object {
+      return const FamilySettings();
+    }
+  }
+
+  @override
+  Future<void> saveFamilySettings(FamilySettings settings) async {
+    await database
+        .into(database.appSettings)
+        .insertOnConflictUpdate(
+          AppSettingsCompanion.insert(
+            key: 'family_settings',
+            valueJson: jsonEncode(settings.toJson()),
             updatedAt: DateTime.now().toUtc(),
           ),
         );
@@ -1809,4 +1882,12 @@ String _newReplicaId() {
   final bytes = List<int>.generate(16, (_) => random.nextInt(256));
   final encoded = base64UrlEncode(bytes).replaceAll('=', '');
   return 'replica-$encoded';
+}
+
+FsrsPhase? _fsrsPhaseFromName(String? name) {
+  if (name == null) return null;
+  for (final phase in FsrsPhase.values) {
+    if (phase.name == name) return phase;
+  }
+  return null;
 }

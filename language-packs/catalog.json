@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-09-03T05:10:00.000Z",
+  "updatedAt": "2026-12-04T00:00:00.000Z",
   "packs": [
     {
       "id": "sprache-de-tufs-core-2026-09",
@@ -14,8 +14,38 @@
       "attribution": "TUFS Open Language Resources, adapted by Sprache",
       "path": "packs/sprache-de-tufs-core-2026-09.json",
       "itemCount": 463,
-      "sizeBytes": 158589,
-      "sha256": "4830268f0c397e4c779601f96486bea7697c2a45da5858590dbb930f3d1bdd08"
+      "sizeBytes": 166064,
+      "sha256": "bf0210bec96003ad74fa8fc645877c885ae440556ae4d8aea03890b65768486c"
+    },
+    {
+      "id": "sprache-en-highschool-ngsl-2026-12",
+      "title": "고등 필수 영단어 (NGSL 핵심)",
+      "description": "영어 글의 약 90%를 차지하는 핵심어 2808개를 자주 쓰는 순서로 담았습니다. 수능·내신 독해의 기본 어휘입니다.",
+      "language": "en",
+      "version": "1.0.0",
+      "revision": 1,
+      "publishedAt": "2026-12-04T00:00:00.000Z",
+      "license": "CC BY-SA 4.0",
+      "attribution": "New General Service List 1.2 and NGSL-GR by Browne, Culligan and Phillips (CC BY-SA 4.0); Korean meanings from TUFS, Korean Wiktionary, Open English-Korean Dictionary, and Sprache editorial review",
+      "path": "packs/sprache-en-highschool-ngsl-2026-12.json",
+      "itemCount": 2808,
+      "sizeBytes": 1210375,
+      "sha256": "7b30f65334223e58f48f626a3b95a63a017ef1e32fec637d48414874058bf43b"
+    },
+    {
+      "id": "sprache-en-kids-picture-words-2026-12",
+      "title": "어린이 그림 영단어",
+      "description": "그림과 소리로 배우는 초등 영단어 186개입니다. 동물·과일·색깔·숫자처럼 쉬운 묶음부터 차례로 나옵니다.",
+      "language": "en",
+      "version": "1.0.0",
+      "revision": 1,
+      "publishedAt": "2026-12-04T00:00:00.000Z",
+      "license": "CC0-1.0",
+      "attribution": "Sprache 프로젝트 작성 (그림은 시스템 이모지)",
+      "path": "packs/sprache-en-kids-picture-words-2026-12.json",
+      "itemCount": 186,
+      "sizeBytes": 72264,
+      "sha256": "31298367117af01d69325d5ad2193e9ba585386c723865b9b4dcb286f5f6a62b"
     },
     {
       "id": "sprache-en-tufs-core-2026-09",
@@ -29,8 +59,8 @@
       "attribution": "TUFS Open Language Resources, adapted by Sprache",
       "path": "packs/sprache-en-tufs-core-2026-09.json",
       "itemCount": 459,
-      "sizeBytes": 156880,
-      "sha256": "85fa88904398edf8b7f90f0617c68fd6f86cd594e2514a47f9dadaa6575cd80f"
+      "sizeBytes": 164296,
+      "sha256": "61b287024669a68527d6a30380a0e022c40ab683ee7ff747d00059373bb37a1c"
     },
     {
       "id": "sprache-en-toeic-service-core-2026-09",
@@ -44,8 +74,8 @@
       "attribution": "TOEIC Service List 1.2, Business Service List 1.2, and NGSL 1.2 by Browne and Culligan; Korean meanings from TUFS, Korean Wiktionary, Open English-Korean Dictionary, and Sprache editorial review; phrases edited by Sprache",
       "path": "packs/sprache-en-toeic-service-core-2026-09.json",
       "itemCount": 5000,
-      "sizeBytes": 2059806,
-      "sha256": "7dfb71c413758879aa9a5b04c401cb66b91cbf7f9025ea4b77f70e71cf3ea235"
+      "sizeBytes": 2146100,
+      "sha256": "fd0a9f558091afb6356b9644a074f0494374efeea5dee705a8ff0d0dc83b4692"
     },
     {
       "id": "sprache-en-toss-speaking-core-2026-09",
@@ -59,8 +89,8 @@
       "attribution": "NGSL-Spoken 1.2 and NGSL-GR by Browne and Culligan; Korean meanings from TUFS, Korean Wiktionary, Open English-Korean Dictionary, and Sprache editorial review; phrases edited by Sprache",
       "path": "packs/sprache-en-toss-speaking-core-2026-09.json",
       "itemCount": 5000,
-      "sizeBytes": 2055813,
-      "sha256": "7cce478a2d076cde1feda83b124415ea14f1571a6388bac61cc845e01c16da73"
+      "sizeBytes": 2142000,
+      "sha256": "db6bef2a42ce8cd7cbe044caa732bd44b59354657bdb4287fa89fcf037e73cdb"
     },
     {
       "id": "sprache-es-tufs-core-2026-09",
@@ -74,8 +104,8 @@
       "attribution": "TUFS Open Language Resources, adapted by Sprache",
       "path": "packs/sprache-es-tufs-core-2026-09.json",
       "itemCount": 449,
-      "sizeBytes": 154035,
-      "sha256": "d8f030ddeceb31080c3faa13eaf7b4b1aec4ea26d567df9d810885beccb065d6"
+      "sizeBytes": 161293,
+      "sha256": "ee2a1c63e182ab00a05550ee512ac36c328a9ff8b0ac4e4d2b11b1a24c8dfacb"
     },
     {
       "id": "sprache-fr-tufs-core-2026-09",
@@ -89,8 +119,8 @@
       "attribution": "TUFS Open Language Resources, adapted by Sprache",
       "path": "packs/sprache-fr-tufs-core-2026-09.json",
       "itemCount": 458,
-      "sizeBytes": 157042,
-      "sha256": "dc5543b5efd8140043379fbf022f9040bd964db7da8131508966b720bc00befb"
+      "sizeBytes": 164440,
+      "sha256": "8fb7b8cc3e1be91d73c0e8a51974932130219d5a1271634c641e23b5f88af3eb"
     },
     {
       "id": "sprache-ja-tufs-core-2026-09",
@@ -104,8 +134,8 @@
       "attribution": "TUFS Open Language Resources, adapted by Sprache",
       "path": "packs/sprache-ja-tufs-core-2026-09.json",
       "itemCount": 455,
-      "sizeBytes": 167981,
-      "sha256": "4e59dbc51a87095fc67dc06a1a56461ff7ce8da411911a9ffd53b99923287580"
+      "sizeBytes": 175726,
+      "sha256": "46f987efe1481549962230bf8e9f4e029619e367856efe853bf9f1c918dab59e"
     },
     {
       "id": "sprache-zh-hans-tufs-core-2026-09",
@@ -119,8 +149,8 @@
       "attribution": "TUFS Open Language Resources, adapted by Sprache",
       "path": "packs/sprache-zh-hans-tufs-core-2026-09.json",
       "itemCount": 469,
-      "sizeBytes": 176999,
-      "sha256": "6c4b691c8693a23b58760db4c8b07acab6faeb71289c5f03e61a33e3ebfc5929"
+      "sizeBytes": 185019,
+      "sha256": "fed976885060497d9696f45e3c530a740dacd1c2865faecc731dfe01bdd3a7f5"
     }
   ]
 }

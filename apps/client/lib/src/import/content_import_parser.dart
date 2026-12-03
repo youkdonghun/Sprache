@@ -8,6 +8,7 @@ import '../domain/content_validation.dart';
 import '../domain/import_distribution.dart';
 import '../domain/korean_pronunciation.dart';
 import '../domain/language.dart';
+import '../domain/picture_word.dart';
 import '../domain/learning_group.dart';
 import '../domain/learning_item.dart';
 import '../domain/study_subject.dart';
@@ -977,8 +978,10 @@ class ContentImportParser {
           effectiveDistributionGroup.trim().isNotEmpty)
         normalizeLearningGroupName(effectiveDistributionGroup),
     };
+    final emoji = _string(row, ['emoji', 'picture']);
     final tags = <String>{
       ..._split(_string(row, ['tags'])),
+      if (emoji.isNotEmpty && emoji.runes.length <= 8) pictureTag(emoji),
       for (final group in groups) learningGroupTag(group),
       if (effectiveDistributionKey.isNotEmpty)
         importDistributionTag(effectiveDistributionKey),

@@ -44,6 +44,10 @@ class ProgressRows extends Table {
   DateTimeColumn get nextReviewAt => dateTime().nullable()();
   DateTimeColumn get lastStudiedAt => dateTime().nullable()();
   TextColumn get lastResult => text().nullable()();
+  RealColumn get stability => real().nullable()();
+  RealColumn get difficulty => real().nullable()();
+  TextColumn get fsrsPhase => text().nullable()();
+  IntColumn get fsrsStep => integer().nullable()();
   TextColumn get deviceId => text()();
   DateTimeColumn get updatedAt => dateTime()();
 
@@ -148,7 +152,7 @@ class ImportedFiles extends Table {
   ],
 )
 final class AppDatabase extends _$AppDatabase {
-  static const currentSchemaVersion = 2;
+  static const currentSchemaVersion = 3;
 
   AppDatabase(super.executor);
 
@@ -175,6 +179,12 @@ final class AppDatabase extends _$AppDatabase {
     onUpgrade: (migrator, from, to) async {
       if (from < 2) {
         await migrator.addColumn(studySessions, studySessions.metadataJson);
+      }
+      if (from < 3) {
+        await migrator.addColumn(progressRows, progressRows.stability);
+        await migrator.addColumn(progressRows, progressRows.difficulty);
+        await migrator.addColumn(progressRows, progressRows.fsrsPhase);
+        await migrator.addColumn(progressRows, progressRows.fsrsStep);
       }
       await _createIndexes();
     },

@@ -31,6 +31,7 @@
           "type": { "enum": ["word", "sentence"] },
           "term": { "type": "string", "minLength": 1, "maxLength": 20000 },
           "meaning": { "type": "string", "minLength": 1, "maxLength": 20000 },
+          "emoji": { "type": "string", "minLength": 1, "maxLength": 16 },
           "language": { "enum": ["ko", "en", "ja", "de", "fr", "es", "zh-Hans"] }
         }
       }

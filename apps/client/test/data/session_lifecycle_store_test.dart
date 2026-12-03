@@ -2,9 +2,12 @@ import 'dart:io';
 
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:sqlite3/sqlite3.dart';
 import 'package:sprache/src/data/database/app_database.dart';
 import 'package:sprache/src/data/study_store.dart';
 import 'package:sprache/src/domain/active_study_session.dart';
+import 'package:sprache/src/domain/progress.dart';
+import 'package:sprache/src/domain/scheduler.dart';
 import 'package:sprache/src/domain/study_history.dart';
 import 'package:sprache/src/domain/study_preferences.dart';
 
@@ -93,6 +96,7 @@ void main() {
             database.execute(
               'ALTER TABLE study_sessions DROP COLUMN metadata_json',
             );
+            _dropFsrsColumns(database);
             database.execute('PRAGMA user_version = 1');
           },
         ),
@@ -100,7 +104,7 @@ void main() {
       final migratedStore = DriftStudyStore(migratedDatabase);
       final restored = (await migratedStore.loadRecentSessions()).single;
 
-      expect(migratedDatabase.schemaVersion, 2);
+      expect(migratedDatabase.schemaVersion, AppDatabase.currentSchemaVersion);
       expect(restored.sessionId, 'legacy-session');
       expect(restored.correctCount, 2);
       expect(restored.origin, StudySessionOrigin.fresh);
@@ -111,4 +115,98 @@ void main() {
       }
     }
   });
+
+  test('schema v2 database gains FSRS memory columns', () async {
+    final directory = await Directory.systemTemp.createTemp(
+      'sprache-fsrs-migration-',
+    );
+    final file = File('${directory.path}/v2.sqlite');
+    final studiedAt = DateTime.utc(2026, 12, 1, 8);
+
+    try {
+      final currentDatabase = AppDatabase(NativeDatabase(file));
+      await DriftStudyStore(currentDatabase).saveProfile(
+        StoredProfile.empty().copyWithProgress({
+          'legacy': ProgressRecord(
+            itemId: 'legacy',
+            status: LearningStatus.review,
+            correctCount: 3,
+            currentIntervalDays: 6,
+            nextReviewAt: studiedAt.add(const Duration(days: 6)),
+            lastStudiedAt: studiedAt,
+          ),
+        }),
+      );
+      await currentDatabase.close();
+
+      final migratedDatabase = AppDatabase(
+        NativeDatabase(
+          file,
+          setup: (database) {
+            _dropFsrsColumns(database);
+            database.execute('PRAGMA user_version = 2');
+          },
+        ),
+      );
+      try {
+        final store = DriftStudyStore(migratedDatabase);
+        final legacy = (await store.loadProfile()).progress['legacy']!;
+        expect(legacy.currentIntervalDays, 6);
+        expect(legacy.stability, isNull);
+
+        final reviewed = ReviewScheduler().apply(
+          current: legacy,
+          rating: ReviewRating.good,
+          studiedAt: studiedAt.add(const Duration(days: 6)),
+        );
+        final profile = await store.loadProfile();
+        await store.saveProfile(
+          profile.copyWithProgress(
+            {...profile.progress, 'legacy': reviewed},
+            changed: {'legacy'},
+          ),
+        );
+        final restored = (await store.loadProfile()).progress['legacy']!;
+        expect(migratedDatabase.schemaVersion, 3);
+        expect(restored.stability, reviewed.stability);
+        expect(restored.difficulty, reviewed.difficulty);
+        expect(restored.fsrsPhase, FsrsPhase.review);
+        expect(restored.currentIntervalDays, greaterThan(6));
+      } finally {
+        await migratedDatabase.close();
+      }
+    } finally {
+      if (directory.existsSync()) {
+        await directory.delete(recursive: true);
+      }
+    }
+  });
+}
+
+void _dropFsrsColumns(Database database) {
+  for (final column in const [
+    'stability',
+    'difficulty',
+    'fsrs_phase',
+    'fsrs_step',
+  ]) {
+    database.execute('ALTER TABLE progress DROP COLUMN $column');
+  }
+}
+
+extension on StoredProfile {
+  StoredProfile copyWithProgress(
+    Map<String, ProgressRecord> progress, {
+    Set<String>? changed,
+  }) => StoredProfile(
+    selectedLanguage: selectedLanguage,
+    totalXp: totalXp,
+    streakDays: streakDays,
+    dailyXp: dailyXp,
+    badges: badges,
+    driveConnected: driveConnected,
+    progress: progress,
+    replicaId: replicaId,
+    changedProgressItemIds: changed,
+  );
 }

@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.40.2+83
+version: 1.41.0+84
 
 environment:
   sdk: ^3.12.2
@@ -73,6 +73,7 @@ dependencies:
   pdfrx: ^2.4.7
   universal_io: ^2.2.2
   web: ^1.1.1
+  fsrs: ^2.0.1
 
 dev_dependencies:
   flutter_test:
@@ -114,6 +115,9 @@ flutter:
     - assets/content/tatoeba-practical-sentence-pack-2026-07-29.json
     - assets/content/baseball-starter-pack-2026-07-28.json
     - assets/content/idol-fandom-starter-pack-2026-07-28.json
+    - assets/content/sprache-en-kids-picture-words-2026-12.json
+    - assets/content/sprache-en-highschool-ngsl-2026-12.json
+    - assets/sounds/
 
   fonts:
     - family: NotoSansKR
