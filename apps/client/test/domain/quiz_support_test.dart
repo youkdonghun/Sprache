@@ -97,6 +97,34 @@ void main() {
     expect(positions.length, greaterThan(1));
   });
 
+  test('both answer directions use related words before unrelated ones', () {
+    final target = _item(
+      id: 'cat',
+      text: 'cat',
+      translation: '고양이',
+      tags: const ['동물'],
+    );
+    final candidates = [
+      _item(id: 'desk', text: 'desk', translation: '책상', tags: const ['학교']),
+      _item(id: 'sun', text: 'sun', translation: '태양', tags: const ['자연']),
+      _item(id: 'dog', text: 'dog', translation: '개', tags: const ['동물']),
+      _item(id: 'bird', text: 'bird', translation: '새', tags: const ['동물']),
+      _item(id: 'horse', text: 'horse', translation: '말', tags: const ['동물']),
+    ];
+    expect(
+      choiceBuilder
+          .recognitionChoices(target: target, candidates: candidates)
+          .toSet(),
+      {'고양이', '개', '새', '말'},
+    );
+    expect(
+      choiceBuilder
+          .learningTextChoices(target: target, candidates: candidates)
+          .toSet(),
+      {'cat', 'dog', 'bird', 'horse'},
+    );
+  });
+
   test('cloze choices exclude punctuation and duplicate tokens', () {
     final target = _item(
       id: 'sentence-target',

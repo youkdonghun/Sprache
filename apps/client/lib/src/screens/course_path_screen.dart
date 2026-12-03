@@ -17,6 +17,36 @@ class CoursePathScreen extends ConsumerWidget {
     final controller = ref.read(appControllerProvider.notifier);
     final activeSubject = controller.activeSubject;
     final elementary = activeSubject.id == elementaryEnglishSubjectId;
+    if (elementary && controller.selectedItems.isEmpty) {
+      return SafeArea(
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 400),
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    '슈라의 초등 영어',
+                    style: Theme.of(context).textTheme.headlineSmall,
+                  ),
+                  const SizedBox(height: 12),
+                  const Text('단어 1,000개를 받으면 그림·듣기·퀴즈를 시작할 수 있어요.'),
+                  const SizedBox(height: 20),
+                  FilledButton.icon(
+                    key: const Key('download-elementary-course'),
+                    onPressed: () => context.push('/library/language-packs'),
+                    icon: const Icon(Icons.download_rounded),
+                    label: const Text('무료 단어 받기'),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+    }
     if (!activeSubject.isLanguage && !elementary) {
       final items = controller.selectedItems;
       final studiedCount = items

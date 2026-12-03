@@ -8,7 +8,7 @@ import 'package:http/http.dart' as http;
 import '../domain/language.dart';
 
 const defaultLanguagePackCatalogUrl =
-    'https://raw.githubusercontent.com/youkdonghun/Sprache/main/'
+    'https://raw.githubusercontent.com/youkdonghun/Sprache/sprache-elementary-pack-20261203/'
     'language-packs/catalog.json';
 
 const languagePackSourceIdPrefix = 'language-pack:';
@@ -37,6 +37,7 @@ class LanguagePackDescriptor {
     required this.path,
     required this.license,
     required this.attribution,
+    this.subjectId,
   });
 
   final String id;
@@ -51,6 +52,7 @@ class LanguagePackDescriptor {
   final String path;
   final String license;
   final String attribution;
+  final String? subjectId;
 
   String get sourceId => languagePackSourceId(id);
 }
@@ -213,6 +215,10 @@ class LanguagePackCatalogService {
       ),
     );
     final path = _requiredString(json, 'path', maxLength: 240);
+    final subjectId = json['subjectId'];
+    if (subjectId != null && subjectId != 'elementary:en') {
+      throw LanguagePackCatalogException('$id 학습 주제를 확인해 주세요.');
+    }
     _validateRelativePath(path);
     final digest = _requiredString(json, 'sha256', maxLength: 64).toLowerCase();
     if (!RegExp(r'^[a-f0-9]{64}$').hasMatch(digest)) {
@@ -243,6 +249,7 @@ class LanguagePackCatalogService {
       path: path,
       license: _requiredString(json, 'license', maxLength: 120),
       attribution: _requiredString(json, 'attribution', maxLength: 500),
+      subjectId: subjectId as String?,
     );
   }
 
@@ -332,8 +339,12 @@ class LanguagePackCatalogService {
       'schemaVersion': 1,
       'defaults': {
         'language': descriptor.language.code,
-        'subject_id': 'language:${descriptor.language.code.toLowerCase()}',
-        'distribution_key': 'lang:${descriptor.language.code.toLowerCase()}',
+        'subject_id':
+            descriptor.subjectId ??
+            'language:${descriptor.language.code.toLowerCase()}',
+        'distribution_key': descriptor.subjectId == 'elementary:en'
+            ? 'elementary:en'
+            : 'lang:${descriptor.language.code.toLowerCase()}',
         'source_name': descriptor.title,
         'license': descriptor.license,
         'source_version': descriptor.version,

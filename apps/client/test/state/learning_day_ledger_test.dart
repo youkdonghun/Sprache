@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sprache/src/data/study_store.dart';
+import 'package:sprache/src/data/elementary_english_content.dart';
 import 'package:sprache/src/domain/study_history.dart';
 import 'package:sprache/src/domain/study_subject.dart';
 import 'package:sprache/src/state/app_state.dart';
@@ -163,6 +164,7 @@ void main() {
 
   test('elementary track selection survives restart', () async {
     final store = MemoryStudyStore();
+    await store.saveCustomItems(elementaryEnglishContent);
     final controller = AppController(store);
     await Future<void>.delayed(Duration.zero);
     controller.selectSubject(elementaryEnglishSubjectId);

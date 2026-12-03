@@ -2,7 +2,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../domain/study_preferences.dart';
 import '../state/app_state.dart';
 import '../state/connection_state.dart';
 
@@ -17,8 +16,6 @@ class DriveConnectionGate extends ConsumerStatefulWidget {
 }
 
 class _DriveConnectionGateState extends ConsumerState<DriveConnectionGate> {
-  bool _saveError = false;
-
   @override
   Widget build(BuildContext context) {
     final config = ref.watch(appConfigProvider);
@@ -59,12 +56,9 @@ class _DriveConnectionGateState extends ConsumerState<DriveConnectionGate> {
       );
     }
     final connection = ref.watch(connectionControllerProvider);
-    // A local preview can be opened before Drive authorization. A linked user
-    // also retains access to cached learning while offline.
-    // Web access tokens intentionally live only in memory, so a PWA restart
-    // can temporarily leave the runtime disconnected until the next explicit
-    // sync/reconnect. The persisted binding is enough to open the app offline.
-    if (app.learnerAccessStage != LearnerAccessStage.awaitingChoice) {
+    // A previously linked learner can use cached content while offline.
+    // An unlinked profile must connect before entering the study workspace.
+    if (app.driveConnected) {
       return widget.child;
     }
 
@@ -108,14 +102,14 @@ class _DriveConnectionGateState extends ConsumerState<DriveConnectionGate> {
                       ),
                       const SizedBox(height: 20),
                       Text(
-                        '먼저 3문제 배워 볼까요?',
+                        'Google로 시작하기',
                         textAlign: TextAlign.center,
                         style: Theme.of(context).textTheme.headlineSmall
                             ?.copyWith(fontWeight: FontWeight.w900),
                       ),
                       const SizedBox(height: 10),
                       Text(
-                        '로그인 없이 샘플을 풀어 볼 수 있어요. Google Drive를 연결하면 다른 기기에서도 진도를 이어서 학습할 수 있어요.',
+                        'Google Drive에 학습 기록을 연결하고 필요한 자료를 내려받아요.',
                         textAlign: TextAlign.center,
                         style: Theme.of(context).textTheme.bodyMedium,
                       ),
@@ -181,16 +175,6 @@ class _DriveConnectionGateState extends ConsumerState<DriveConnectionGate> {
                           ),
                         ),
                       ],
-                      if (_saveError) ...[
-                        const SizedBox(height: 12),
-                        Text(
-                          '체험 상태를 저장하지 못했어요. 다시 시도해 주세요.',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            color: Theme.of(context).colorScheme.error,
-                          ),
-                        ),
-                      ],
                       const SizedBox(height: 20),
                       FilledButton.icon(
                         key: const Key('required-google-drive-connect'),
@@ -201,24 +185,6 @@ class _DriveConnectionGateState extends ConsumerState<DriveConnectionGate> {
                                   .connect(),
                         icon: const Icon(Icons.login_rounded),
                         label: Text(error == null ? 'Google로 계속' : '다시 연결'),
-                      ),
-                      const SizedBox(height: 10),
-                      OutlinedButton(
-                        key: const Key('start-guest-preview'),
-                        onPressed: busy
-                            ? null
-                            : () async {
-                                try {
-                                  await ref
-                                      .read(appControllerProvider.notifier)
-                                      .startGuestPreview();
-                                } on Object {
-                                  if (mounted) {
-                                    setState(() => _saveError = true);
-                                  }
-                                }
-                              },
-                        child: const Text('로그인 없이 3문제 체험'),
                       ),
                     ],
                   ),

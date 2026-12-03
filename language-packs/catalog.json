@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-09-03T05:10:00.000Z",
+  "updatedAt": "2026-12-03T00:00:00.000Z",
   "packs": [
     {
       "id": "sprache-de-tufs-core-2026-09",
@@ -121,6 +121,22 @@
       "itemCount": 469,
       "sizeBytes": 176999,
       "sha256": "6c4b691c8693a23b58760db4c8b07acab6faeb71289c5f03e61a33e3ebfc5929"
+    },
+    {
+      "id": "sprache-en-elementary-1000-2026-12",
+      "title": "슈라의 초등 기초 영어 1,000",
+      "description": "생활 주제 12개와 기초 확장 단어를 그림·듣기·퀴즈로 배워요.",
+      "language": "en",
+      "subjectId": "elementary:en",
+      "version": "2026.12.1",
+      "revision": 1,
+      "publishedAt": "2026-12-03T00:00:00.000Z",
+      "license": "CC-BY-SA-4.0",
+      "attribution": "Gyeonggi Office of Education 2022 English curriculum; supplementary glosses from TUFS, Open English-Korean Dictionary and Korean Wiktionary; Sprache editorial review",
+      "path": "packs/sprache-en-elementary-1000-2026-12.json",
+      "itemCount": 1000,
+      "sizeBytes": 332804,
+      "sha256": "7bd313b12612b33a2967d2e92f2601d2d2482e96efa0718bc6526ffdb4608d44"
     }
   ]
 }

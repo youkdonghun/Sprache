@@ -182,9 +182,44 @@ void main() {
     expect(path.recommendedUnit.index, 1);
   });
 
+  testWidgets('empty elementary course offers the free download', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          studyStoreProvider.overrideWithValue(
+            MemoryStudyStore(
+              preferences: const StudyPreferences(
+                onboardingCompleted: true,
+                activeSubjectId: elementaryEnglishSubjectId,
+              ),
+            ),
+          ),
+        ],
+        child: const SpracheApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final container = ProviderScope.containerOf(
+      tester.element(find.byType(SpracheApp)),
+    );
+    container.read(appRouterProvider).go('/path');
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('download-elementary-course')), findsOneWidget);
+    expect(find.byKey(const Key('course-path-scroll')), findsNothing);
+  });
+
   testWidgets(
     'elementary path builds nearby units and still reaches the last unit',
     (tester) async {
+      final store = MemoryStudyStore(
+        preferences: const StudyPreferences(
+          onboardingCompleted: true,
+          activeSubjectId: elementaryEnglishSubjectId,
+        ),
+      );
+      await store.saveCustomItems(elementaryEnglishContent);
       debugDefaultTargetPlatformOverride = TargetPlatform.android;
       tester.view.devicePixelRatio = 1;
       tester.view.physicalSize = const Size(390, 844);
@@ -194,16 +229,7 @@ void main() {
       });
       await tester.pumpWidget(
         ProviderScope(
-          overrides: [
-            studyStoreProvider.overrideWithValue(
-              MemoryStudyStore(
-                preferences: const StudyPreferences(
-                  onboardingCompleted: true,
-                  activeSubjectId: elementaryEnglishSubjectId,
-                ),
-              ),
-            ),
-          ],
+          overrides: [studyStoreProvider.overrideWithValue(store)],
           child: const SpracheApp(),
         ),
       );
@@ -234,6 +260,13 @@ void main() {
     'picture helps meaning study without revealing listening answers',
     (tester) async {
       final speech = _SilentTtsAdapter();
+      final store = MemoryStudyStore(
+        preferences: const StudyPreferences(
+          onboardingCompleted: true,
+          activeSubjectId: elementaryEnglishSubjectId,
+        ),
+      );
+      await store.saveCustomItems(elementaryEnglishContent);
       debugDefaultTargetPlatformOverride = TargetPlatform.android;
       tester.view.devicePixelRatio = 1;
       tester.view.physicalSize = const Size(390, 844);
@@ -244,14 +277,7 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
-            studyStoreProvider.overrideWithValue(
-              MemoryStudyStore(
-                preferences: const StudyPreferences(
-                  onboardingCompleted: true,
-                  activeSubjectId: elementaryEnglishSubjectId,
-                ),
-              ),
-            ),
+            studyStoreProvider.overrideWithValue(store),
             appClockProvider.overrideWithValue(() => DateTime(2026, 7, 30)),
             studyTtsServiceProvider.overrideWithValue(
               TtsService(platform: speech),

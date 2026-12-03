@@ -1467,32 +1467,12 @@ class _StudyScreenState extends ConsumerState<StudyScreen>
     Iterable<LearningItem> candidates, {
     required int choiceCount,
   }) {
-    final alternatives =
-        candidates
-            .where(
-              (candidate) =>
-                  candidate.id != _item.id &&
-                  candidate.learningLanguage == _item.learningLanguage &&
-                  candidate.kind == _item.kind &&
-                  candidate.text.trim().isNotEmpty,
-            )
-            .toList()
-          ..sort((left, right) => left.id.compareTo(right.id));
-    final byNormalized = <String, String>{
-      _normalizedChoice(_item.text): _item.text,
-    };
-    for (final candidate in alternatives) {
-      if (byNormalized.length >= choiceCount) break;
-      byNormalized.putIfAbsent(
-        _normalizedChoice(candidate.text),
-        () => candidate.text,
-      );
-    }
-    final choices = byNormalized.values.toList(growable: false);
-    return [...choices]..sort(
-      (left, right) => _stableSeed(
-        '$_sessionId|$_index|${_item.id}|choice|$left',
-      ).compareTo(_stableSeed('$_sessionId|$_index|${_item.id}|choice|$right')),
+    return _choiceBuilder.learningTextChoices(
+      target: _item,
+      candidates: candidates,
+      count: choiceCount,
+      instanceSeed:
+          '$_sessionId|$_index|${_item.id}|${_activeSession.wrongCount}',
     );
   }
 

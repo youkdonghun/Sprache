@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../data/elementary_english_content.dart';
 import '../domain/learning_item.dart';
 
 const _symbols = [
@@ -373,10 +372,10 @@ const _supplementalSymbols = <String, String>{
 };
 
 String? elementaryPictureSymbol(LearningItem item) {
-  final index = elementaryEnglishContent.indexWhere(
-    (candidate) => candidate.id == item.id,
-  );
-  if (index < 0) return null;
+  final match = RegExp(r'^elementary-en-(\d{4})$').firstMatch(item.id);
+  if (match == null) return null;
+  final index = int.parse(match.group(1)!) - 1;
+  if (index < 0 || index >= 1000) return null;
   if (index < _pictureSymbols.length) return _pictureSymbols[index];
   return _supplementalSymbols[item.text];
 }

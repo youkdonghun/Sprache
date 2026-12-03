@@ -41,10 +41,14 @@ void main() {
     expect(find.text('학습 데이터를 불러오는 중'), findsOneWidget);
     store.ready.complete();
     await tester.pumpAndSettle();
-    expect(find.byKey(const Key('start-guest-preview')), findsOneWidget);
+    expect(
+      find.byKey(const Key('required-google-drive-connect')),
+      findsOneWidget,
+    );
+    expect(find.byKey(const Key('start-guest-preview')), findsNothing);
   });
 
-  testWidgets('production startup can enter the local sample without Drive', (
+  testWidgets('production startup keeps local progress behind Google sign-in', (
     tester,
   ) async {
     final store = MemoryStudyStore();
@@ -69,59 +73,45 @@ void main() {
     );
     await tester.pumpWidget(buildApp());
     await tester.pumpAndSettle();
-    expect(find.byKey(const Key('start-guest-preview')), findsOneWidget);
+    expect(
+      find.byKey(const Key('required-google-drive-connect')),
+      findsOneWidget,
+    );
     await tester.tap(find.byKey(const Key('required-google-drive-connect')));
     await tester.pumpAndSettle();
     expect(cancelledConnection.connectCount, 1);
     expect(cancelledConnection.pullCount, 0);
-    await tester.tap(find.byKey(const Key('start-guest-preview')));
-    await tester.pumpAndSettle();
-    expect(find.byKey(const Key('home-header')), findsOneWidget);
+    expect(find.byKey(const Key('home-header')), findsNothing);
     final firstContainer = ProviderScope.containerOf(
       tester.element(find.byType(SpracheApp)),
     );
     final firstController = firstContainer.read(appControllerProvider.notifier);
-    expect(
-      firstController.state.learnerAccessStage,
-      LearnerAccessStage.guestPreview,
-    );
-    expect(firstController.state.driveConnected, isFalse);
-    await firstController.flushPendingWrites();
-
-    await tester.pumpWidget(buildApp());
-    await tester.pumpAndSettle();
-    expect(find.byKey(const Key('home-header')), findsOneWidget);
-    final restarted = ProviderScope.containerOf(
-      tester.element(find.byType(SpracheApp)),
-    ).read(appControllerProvider.notifier);
-    expect(restarted.state.learnerAccessStage, LearnerAccessStage.guestPreview);
-    expect(restarted.state.driveConnected, isFalse);
-    restarted.recordAnswer(
-      item: restarted.selectedItems.first,
+    firstController.recordAnswer(
+      item: firstController.selectedItems.first,
       correct: true,
       studiedAt: DateTime.now(),
       exerciseType: 'meaning',
     );
-    expect(restarted.state.learnerAccessStage, LearnerAccessStage.localLearner);
-    await restarted.flushPendingWrites();
+    await firstController.flushPendingWrites();
+
     await tester.pumpWidget(buildApp());
     await tester.pumpAndSettle();
-    final afterStudyRestart = ProviderScope.containerOf(
+    expect(find.byKey(const Key('home-header')), findsNothing);
+    final restarted = ProviderScope.containerOf(
       tester.element(find.byType(SpracheApp)),
     ).read(appControllerProvider.notifier);
-    expect(afterStudyRestart.state.progress, isNotEmpty);
+    expect(restarted.state.learnerAccessStage, LearnerAccessStage.localLearner);
+    expect(restarted.state.driveConnected, isFalse);
+    expect(restarted.state.progress, isNotEmpty);
     expect(
-      afterStudyRestart.state.learnerAccessStage,
-      LearnerAccessStage.localLearner,
+      find.byKey(const Key('required-google-drive-connect')),
+      findsOneWidget,
     );
-    expect(find.byKey(const Key('home-header')), findsOneWidget);
     expect(cancelledConnection.connectCount, 1);
     expect(cancelledConnection.pullCount, 0);
   });
 
-  testWidgets('guest preview remains at the gate when local save fails', (
-    tester,
-  ) async {
+  testWidgets('production gate offers only Google sign-in', (tester) async {
     final store = _FailingPreferenceStore();
     await tester.pumpWidget(
       ProviderScope(
@@ -142,10 +132,11 @@ void main() {
     );
     await tester.pumpAndSettle();
     store.failSaves = true;
-    await tester.tap(find.byKey(const Key('start-guest-preview')));
-    await tester.pumpAndSettle();
-    expect(find.byKey(const Key('start-guest-preview')), findsOneWidget);
-    expect(find.textContaining('체험 상태를 저장하지 못했어요'), findsOneWidget);
+    expect(
+      find.byKey(const Key('required-google-drive-connect')),
+      findsOneWidget,
+    );
+    expect(find.byKey(const Key('start-guest-preview')), findsNothing);
     expect(tester.takeException(), isNull);
   });
 

@@ -1,9 +1,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 
 const root = path.resolve(import.meta.dirname, '..');
 const source = path.join(root, 'language-packs', 'sources');
 const output = path.join(root, 'apps', 'client', 'lib', 'src', 'data', 'elementary_english_content.dart');
+const packId = 'sprache-en-elementary-1000-2026-12';
+const packPath = path.join(root, 'language-packs', 'packs', `${packId}.json`);
 const wiktionary = JSON.parse(fs.readFileSync(path.join(source, 'english-korean-wiktionary-subset.json'), 'utf8'));
 const openDictionary = JSON.parse(fs.readFileSync(path.join(source, 'english-korean-open-dictionary-subset.json'), 'utf8'));
 const tufs = JSON.parse(fs.readFileSync(path.join(root, 'language-packs', 'packs', 'sprache-en-tufs-core-2026-09.json'), 'utf8'));
@@ -329,6 +332,7 @@ const lines = [
   "const _source = ContentSource(name: 'Sprache elementary English', license: 'CC-BY-SA-4.0', sourceVersion: '2022 curriculum appendix 3', contentVersion: 4, attribution: 'Gyeonggi Office of Education 2022 English curriculum; supplementary glosses from TUFS, Open English-Korean Dictionary and Korean Wiktionary');",
   'const elementaryEnglishRows = <(String, String, String, String, String)>[',
 ];
+const packItems = [];
 selected.forEach(({ word, theme }, index) => {
   const gloss = childGlossCorrections[word] || editorialGloss[word] || curriculumGloss[word] || supplementaryGloss[word] || reviewedGlosses[word] || tufsGloss.get(word) || wiktionary[word] || openDictionary[word];
   const simpleGloss = gloss.split(/[,;，]/)[0].replace(/^\([^)]*\)\s*/, '').trim();
@@ -336,6 +340,17 @@ selected.forEach(({ word, theme }, index) => {
     ? exampleFor(word, theme, simpleGloss)
     : ['', ''];
   lines.push(`  (${q(word)}, ${q(simpleGloss)}, ${q(theme)}, ${q(example)}, ${q(exampleTranslation)}),`);
+  packItems.push({
+    id: `elementary-en-${String(index + 1).padStart(4, '0')}`,
+    type: 'word',
+    language: 'en',
+    term: word,
+    meaning: simpleGloss,
+    accepted_answers: [simpleGloss],
+    tags: [theme, `elementary-unit-${index < 120 ? Math.floor(index / 10) : 12 + Math.floor((index - 120) / 40)}`],
+    level: index < 120 ? '기초' : '기초 확장',
+    ...(example ? { example, example_translation: exampleTranslation } : {}),
+  });
 });
 lines.push(
   '];',
@@ -346,4 +361,31 @@ lines.push(
   '',
 );
 fs.writeFileSync(output, lines.join('\n'));
+const descriptor = {
+  id: packId,
+  title: '슈라의 초등 기초 영어 1,000',
+  description: '생활 주제 12개와 기초 확장 단어를 그림·듣기·퀴즈로 배워요.',
+  language: 'en',
+  subjectId: 'elementary:en',
+  version: '2026.12.1',
+  revision: 1,
+  publishedAt: '2026-12-03T00:00:00.000Z',
+  license: 'CC-BY-SA-4.0',
+  attribution: 'Gyeonggi Office of Education 2022 English curriculum; supplementary glosses from TUFS, Open English-Korean Dictionary and Korean Wiktionary; Sprache editorial review',
+};
+const pack = { schemaVersion: 1, ...descriptor, items: packItems };
+fs.writeFileSync(packPath, `${JSON.stringify(pack, null, 2)}\n`);
+const bytes = fs.readFileSync(packPath);
+const catalogPath = path.join(root, 'language-packs', 'catalog.json');
+const catalog = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
+catalog.updatedAt = '2026-12-03T00:00:00.000Z';
+catalog.packs = catalog.packs.filter((item) => item.id !== packId);
+catalog.packs.push({
+  ...descriptor,
+  path: `packs/${packId}.json`,
+  itemCount: packItems.length,
+  sizeBytes: bytes.length,
+  sha256: crypto.createHash('sha256').update(bytes).digest('hex'),
+});
+fs.writeFileSync(catalogPath, `${JSON.stringify(catalog, null, 2)}\n`);
 console.log(`Generated ${selected.length} items: ${output}`);

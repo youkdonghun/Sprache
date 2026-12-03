@@ -11,29 +11,75 @@ class QuizChoiceBuilder {
     int count = 4,
     String? instanceSeed,
   }) {
-    final ranked = candidates
-        .where((candidate) => candidate.id != target.id)
-        .map(
-          (candidate) => (
-            value: candidate.primaryTranslation.trim(),
-            score: _itemSimilarity(target, candidate),
-            tie: candidate.id,
-          ),
-        )
-        .where(
-          (candidate) =>
-              candidate.value.isNotEmpty &&
-              _normalized(candidate.value) !=
-                  _normalized(target.primaryTranslation),
-        )
-        .toList();
-    ranked.sort((left, right) {
-      final score = right.score.compareTo(left.score);
-      return score != 0 ? score : left.tie.compareTo(right.tie);
-    });
+    final ranked = <({String value, int score, String tie})>[];
+    final targetMeaning = _normalized(target.primaryTranslation);
+    final targetTags = target.tags.toSet();
+    final limit = (count * 8).clamp(24, 64);
+    for (final candidate in candidates) {
+      if (candidate.id == target.id) continue;
+      final value = candidate.primaryTranslation.trim();
+      if (value.isEmpty || _normalized(value) == targetMeaning) continue;
+      final entry = (
+        value: value,
+        score: _itemSimilarity(target, candidate, targetTags: targetTags),
+        tie: candidate.id,
+      );
+      var index = 0;
+      while (index < ranked.length &&
+          (ranked[index].score > entry.score ||
+              (ranked[index].score == entry.score &&
+                  ranked[index].tie.compareTo(entry.tie) < 0))) {
+        index++;
+      }
+      if (index >= limit) continue;
+      ranked.insert(index, entry);
+      if (ranked.length > limit) ranked.removeLast();
+    }
     return _stableChoiceOrder(
       instanceSeed ?? target.id,
       target.primaryTranslation,
+      ranked.map((candidate) => candidate.value),
+      count,
+    );
+  }
+
+  List<String> learningTextChoices({
+    required LearningItem target,
+    required Iterable<LearningItem> candidates,
+    int count = 4,
+    String? instanceSeed,
+  }) {
+    final ranked = <({String value, int score, String tie})>[];
+    final targetText = _normalized(target.text);
+    final targetTags = target.tags.toSet();
+    final limit = (count * 8).clamp(24, 64);
+    for (final candidate in candidates) {
+      if (candidate.id == target.id ||
+          candidate.learningLanguage != target.learningLanguage ||
+          candidate.kind != target.kind) {
+        continue;
+      }
+      final value = candidate.text.trim();
+      if (value.isEmpty || _normalized(value) == targetText) continue;
+      final entry = (
+        value: value,
+        score: _itemSimilarity(target, candidate, targetTags: targetTags),
+        tie: candidate.id,
+      );
+      var index = 0;
+      while (index < ranked.length &&
+          (ranked[index].score > entry.score ||
+              (ranked[index].score == entry.score &&
+                  ranked[index].tie.compareTo(entry.tie) < 0))) {
+        index++;
+      }
+      if (index >= limit) continue;
+      ranked.insert(index, entry);
+      if (ranked.length > limit) ranked.removeLast();
+    }
+    return _stableChoiceOrder(
+      instanceSeed ?? target.id,
+      target.text,
       ranked.map((candidate) => candidate.value),
       count,
     );
@@ -90,17 +136,33 @@ class QuizChoiceBuilder {
     );
   }
 
-  int _itemSimilarity(LearningItem target, LearningItem candidate) {
+  int _itemSimilarity(
+    LearningItem target,
+    LearningItem candidate, {
+    Set<String>? targetTags,
+  }) {
     var score = 0;
+    if (candidate.effectiveSubjectId == target.effectiveSubjectId) {
+      score += 100;
+    }
     if (candidate.learningLanguage == target.learningLanguage) score += 30;
     if (candidate.kind == target.kind) score += 18;
     if (candidate.level == target.level) score += 12;
+    if (target.tags.isNotEmpty &&
+        candidate.tags.isNotEmpty &&
+        !target.tags.first.startsWith('import-key:') &&
+        target.tags.first == candidate.tags.first) {
+      score += 70;
+    }
     if (candidate.partOfSpeech != null &&
         candidate.partOfSpeech == target.partOfSpeech) {
       score += 10;
     }
     score +=
-        target.tags.toSet().intersection(candidate.tags.toSet()).length * 4;
+        (targetTags ?? target.tags.toSet())
+            .intersection(candidate.tags.toSet())
+            .length *
+        4;
     score +=
         10 -
         (candidate.text.runes.length - target.text.runes.length).abs().clamp(

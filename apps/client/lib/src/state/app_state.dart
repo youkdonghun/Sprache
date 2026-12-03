@@ -6,7 +6,6 @@ import 'package:unorm_dart/unorm_dart.dart' as unicode;
 
 import '../backup/backup_archive.dart';
 import '../data/database/app_database.dart';
-import '../data/elementary_english_content.dart';
 import '../data/sample_content.dart';
 import '../data/study_store.dart';
 import '../domain/active_study_session.dart';
@@ -691,7 +690,6 @@ class AppController extends StateNotifier<AppState> {
     _cachedAllContentItems = List.unmodifiable([
       ...state.customItems,
       ...sampleContent.where((item) => !customIds.contains(item.id)),
-      ...elementaryEnglishContent.where((item) => !customIds.contains(item.id)),
     ]);
     _cachedItemsBySubject.clear();
     _cachedItemsByIdentity.clear();

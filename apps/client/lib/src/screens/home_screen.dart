@@ -936,13 +936,6 @@ class HomeScreen extends ConsumerWidget {
                             SizedBox(height: layout.controlGap + 6),
                             primaryStudyCard(compact: true),
                             SizedBox(height: layout.controlGap + 6),
-                            _HomeQuickActions(
-                              actions: _simpleHomeQuickActions(),
-                              compact: true,
-                              maxActions: 2,
-                              onSelected: runHomeQuickAction,
-                            ),
-                            SizedBox(height: layout.controlGap + 6),
                             _SimpleHomeDetails(
                               summary: reviewCount > 0
                                   ? '복습 $reviewCount개가 기다리고 있어요'
@@ -1095,29 +1088,23 @@ class _SimpleHomeDetails extends StatelessWidget {
   }
 }
 
-List<HomeQuickAction> _simpleHomeQuickActions() {
-  return const [HomeQuickAction.quickAdd, HomeQuickAction.importData];
-}
-
 class _HomeQuickActions extends StatelessWidget {
   const _HomeQuickActions({
     required this.actions,
     required this.compact,
     required this.onSelected,
-    this.maxActions = 3,
   });
 
   final List<HomeQuickAction> actions;
   final bool compact;
   final ValueChanged<HomeQuickAction> onSelected;
-  final int maxActions;
 
   @override
   Widget build(BuildContext context) {
     final safeActions = <HomeQuickAction>[];
     for (final action in [...actions, ...defaultHomeQuickActions]) {
       if (!safeActions.contains(action)) safeActions.add(action);
-      if (safeActions.length == maxActions) break;
+      if (safeActions.length == 3) break;
     }
     return Semantics(
       container: true,

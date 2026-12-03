@@ -48,10 +48,7 @@ void main() {
 
     expect(find.byKey(const Key('home-custom-quick-actions')), findsOneWidget);
     expect(find.byKey(const Key('home-quick-action-0-stats')), findsOneWidget);
-    expect(
-      find.byKey(const Key('home-quick-action-1-library')),
-      findsOneWidget,
-    );
+    expect(find.byKey(const Key('home-quick-action-1-library')), findsOneWidget);
     expect(find.byKey(const Key('home-rest-day-banner')), findsOneWidget);
     expect(find.text('쉬는 날 · 다음 학습 8/3'), findsOneWidget);
     expect(find.byKey(const Key('home-first-recommendation')), findsOneWidget);

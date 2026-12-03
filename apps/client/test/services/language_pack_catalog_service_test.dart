@@ -6,10 +6,57 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:sprache/src/domain/language.dart';
+import 'package:sprache/src/domain/learning_item.dart';
 import 'package:sprache/src/import/content_import_parser.dart';
 import 'package:sprache/src/services/language_pack_catalog_service.dart';
 
 void main() {
+  test(
+    'elementary pack downloads into its course with 1,000 picture-ready words',
+    () async {
+      final catalogBytes = File(
+        '../../language-packs/catalog.json',
+      ).readAsBytesSync();
+      final packBytes = File(
+        '../../language-packs/packs/sprache-en-elementary-1000-2026-12.json',
+      ).readAsBytesSync();
+      final catalogUri = Uri.parse(
+        'https://example.test/language-packs/catalog.json',
+      );
+      final service = LanguagePackCatalogService(
+        catalogUri: catalogUri,
+        client: MockClient((request) async {
+          if (request.url == catalogUri)
+            return http.Response.bytes(catalogBytes, 200);
+          if (request.url.path.endsWith(
+            'sprache-en-elementary-1000-2026-12.json',
+          )) {
+            return http.Response.bytes(packBytes, 200);
+          }
+          return http.Response('not found', 404);
+        }),
+      );
+      final catalog = await service.fetchCatalog();
+      final descriptor = catalog.packs.singleWhere(
+        (pack) => pack.id == 'sprache-en-elementary-1000-2026-12',
+      );
+      final download = await service.downloadPack(descriptor);
+      final parsed = const ContentImportParser().parseJson(
+        utf8.decode(download.bytes),
+        defaultLanguage: LanguageTag.english,
+      );
+      expect(parsed.issues, isEmpty);
+      expect(
+        parsed.items.where((item) => item.kind == LearningItemKind.word),
+        hasLength(1000),
+      );
+      expect(parsed.items.first.effectiveSubjectId, 'elementary:en');
+      expect(parsed.items.last.effectiveSubjectId, 'elementary:en');
+      expect(parsed.items.first.tags, contains('elementary-unit-0'));
+      service.close();
+    },
+  );
+
   final catalogUri = Uri.parse(
     'https://example.test/language-packs/catalog.json',
   );
@@ -184,7 +231,7 @@ void main() {
     );
 
     final catalog = await service.fetchCatalog();
-    expect(catalog.packs, hasLength(8));
+    expect(catalog.packs, hasLength(9));
     expect(catalog.packs.map((pack) => pack.language).toSet(), {
       LanguageTag.english,
       LanguageTag.japanese,
@@ -201,7 +248,12 @@ void main() {
         defaultLanguage: descriptor.language,
       );
       expect(preview.issues, isEmpty, reason: descriptor.id);
-      expect(preview.items, hasLength(descriptor.itemCount));
+      expect(
+        descriptor.subjectId == 'elementary:en'
+            ? preview.items.where((item) => item.kind == LearningItemKind.word)
+            : preview.items,
+        hasLength(descriptor.itemCount),
+      );
       expect(
         preview.items.every(
           (item) =>

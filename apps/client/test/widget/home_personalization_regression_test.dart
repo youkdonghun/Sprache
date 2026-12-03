@@ -60,10 +60,7 @@ void main() {
         find.byKey(const Key('home-primary-study-button')),
         findsOneWidget,
       );
-      expect(
-        find.byKey(const Key('home-custom-quick-actions')),
-        findsOneWidget,
-      );
+      expect(find.byKey(const Key('home-custom-quick-actions')), findsNothing);
       expect(find.byKey(const Key('home-simple-details')), findsOneWidget);
       expect(find.byKey(const Key('home-xp-summary')), findsOneWidget);
       expect(find.byKey(const Key('home-today-plan')), findsNothing);
@@ -235,7 +232,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('320px large text keeps home quick-action labels readable', (
+  testWidgets('320px large text keeps one primary action readable', (
     tester,
   ) async {
     await pumpHome(
@@ -245,22 +242,10 @@ void main() {
       experience: const AppExperiencePreferences(),
     );
 
-    final actions = [
-      find.byKey(const Key('home-quick-action-0-quickAdd')),
-      find.byKey(const Key('home-quick-action-1-importData')),
-    ];
-    for (final action in actions) {
-      expect(action, findsOneWidget);
-      expect(tester.getSize(action).height, greaterThanOrEqualTo(44));
-      final label = find.descendant(of: action, matching: find.byType(Text));
-      final paragraph = tester.renderObject<RenderParagraph>(label);
-      expect(paragraph.didExceedMaxLines, isFalse);
-    }
-    expect(
-      tester.getTopLeft(actions[0]).dy,
-      equals(tester.getTopLeft(actions[1]).dy),
-    );
-    expect(tester.getTopLeft(actions[0]).dy, tester.getTopLeft(actions[1]).dy);
+    final action = find.byKey(const Key('home-primary-study-button'));
+    expect(action, findsOneWidget);
+    expect(tester.getSize(action).height, greaterThanOrEqualTo(44));
+    expect(find.byKey(const Key('home-custom-quick-actions')), findsNothing);
     expect(tester.takeException(), isNull);
   });
 
