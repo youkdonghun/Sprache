@@ -129,6 +129,17 @@ class CoursePathScreen extends ConsumerWidget {
                                     ),
                             ),
                           ),
+                          if (elementary) ...[
+                            const SizedBox(height: 10),
+                            OutlinedButton.icon(
+                              key: const Key('elementary-match-sprint'),
+                              onPressed: () => context.push(
+                                '/study?mode=mixed&match=true&limit=10',
+                              ),
+                              icon: const Icon(Icons.extension_rounded),
+                              label: const Text('단어 짝맞추기 · 10쌍'),
+                            ),
+                          ],
                           const SizedBox(height: 24),
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,

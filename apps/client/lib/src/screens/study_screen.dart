@@ -2412,6 +2412,8 @@ class _StudyScreenState extends ConsumerState<StudyScreen>
       barrierDismissible: false,
       builder: (context) => _MatchSprintDialog(
         deck: deck,
+        experience: ref.read(appControllerProvider).preferences.experience,
+        feedback: _feedbackService,
         allowTimedMode:
             _inputProfile.allowsTimedChallenge &&
             ref.read(accessibilityInputProfileProvider).allowsTimedChallenges,
@@ -4593,174 +4595,208 @@ class _StudyFeedbackOverlay extends StatelessWidget {
                           side: BorderSide(color: colors.outline),
                         ),
                         clipBehavior: Clip.antiAlias,
-                        child: SingleChildScrollView(
-                          padding: const EdgeInsets.all(18),
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              _FeedbackCard(
-                                correct: correct,
-                                answer: answer,
-                                userAnswer: userAnswer,
-                                item: item,
-                                readingAidsLabel: readingAidsLabel,
-                                usedHint: usedHint,
-                                combo: combo,
-                                rating: rating,
-                                correctionLabel: correctionLabel,
-                                recordProgress: recordProgress,
-                                favorite: favorite,
-                                feedbackDetail: feedbackDetail,
-                                encouragementTone: encouragementTone,
-                                celebrationLevel: celebrationLevel,
-                                reduceMotion: reduceMotion,
-                                onSpeak: onSpeak,
-                                onToggleFavorite: onToggleFavorite,
-                              ),
-                              const SizedBox(height: 10),
-                              Wrap(
-                                spacing: 8,
-                                runSpacing: 8,
-                                children: [
-                                  OutlinedButton.icon(
-                                    key: const Key(
-                                      'edit-content-from-feedback',
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Flexible(
+                              child: SingleChildScrollView(
+                                key: const Key('study-feedback-details-scroll'),
+                                padding: const EdgeInsets.fromLTRB(
+                                  18,
+                                  18,
+                                  18,
+                                  8,
+                                ),
+                                child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
+                                  children: [
+                                    _FeedbackCard(
+                                      correct: correct,
+                                      answer: answer,
+                                      userAnswer: userAnswer,
+                                      item: item,
+                                      readingAidsLabel: readingAidsLabel,
+                                      usedHint: usedHint,
+                                      combo: combo,
+                                      rating: rating,
+                                      correctionLabel: correctionLabel,
+                                      recordProgress: recordProgress,
+                                      favorite: favorite,
+                                      feedbackDetail: feedbackDetail,
+                                      encouragementTone: encouragementTone,
+                                      celebrationLevel: celebrationLevel,
+                                      reduceMotion: reduceMotion,
+                                      onSpeak: onSpeak,
+                                      onToggleFavorite: onToggleFavorite,
                                     ),
-                                    onPressed: onEditContent,
-                                    style: compactControlStyle,
-                                    icon: const Icon(
-                                      Icons.edit_note_rounded,
-                                      size: 18,
-                                    ),
-                                    label: Text(
-                                      item.source == ContentSource.userCreated
-                                          ? '자료 수정'
-                                          : '교정 메모',
-                                    ),
-                                  ),
-                                  if (onMarkTypo case final action?)
-                                    OutlinedButton.icon(
-                                      key: const Key('correct-as-typo'),
-                                      onPressed: action,
-                                      style: compactControlStyle,
-                                      icon: const Icon(
-                                        Icons.spellcheck_rounded,
-                                        size: 18,
-                                      ),
-                                      label: const Text('오타였어요'),
-                                    ),
-                                  if (onMarkHard case final action?)
-                                    OutlinedButton.icon(
-                                      key: const Key('correct-as-hard'),
-                                      onPressed: action,
-                                      style: compactControlStyle,
-                                      icon: const Icon(
-                                        Icons.psychology_alt_rounded,
-                                        size: 18,
-                                      ),
-                                      label: const Text('맞았지만 어려웠어요'),
-                                    ),
-                                  if (onRestore case final action?)
-                                    TextButton.icon(
-                                      key: const Key('restore-answer-result'),
-                                      onPressed: action,
-                                      style: compactControlStyle,
-                                      icon: const Icon(
-                                        Icons.undo_rounded,
-                                        size: 18,
-                                      ),
-                                      label: const Text('결과 되돌리기'),
-                                    ),
-                                  if (showRepair)
-                                    TextButton.icon(
-                                      key: const Key('repair-repeated-mistake'),
-                                      onPressed: onRepair,
-                                      style: compactControlStyle,
-                                      icon: const Icon(
-                                        Icons.build_circle_outlined,
-                                        size: 18,
-                                      ),
-                                      label: const Text('문제 확인하기'),
-                                    ),
-                                  PopupMenuButton<_FeedbackSecondaryAction>(
-                                    key: const Key('feedback-more-actions'),
-                                    tooltip: '자료와 암기 도구',
-                                    onSelected: (action) => switch (action) {
-                                      _FeedbackSecondaryAction.quickAdd =>
-                                        onQuickAdd(),
-                                      _FeedbackSecondaryAction.memoryHint =>
-                                        onEditMemoryHint(),
-                                    },
-                                    itemBuilder: (context) => [
-                                      const PopupMenuItem(
-                                        key: Key(
-                                          'quick-add-from-study-feedback',
-                                        ),
-                                        value:
-                                            _FeedbackSecondaryAction.quickAdd,
-                                        child: ListTile(
-                                          contentPadding: EdgeInsets.zero,
-                                          leading: Icon(
-                                            Icons.add_circle_outline_rounded,
+                                    const SizedBox(height: 10),
+                                    Wrap(
+                                      spacing: 8,
+                                      runSpacing: 8,
+                                      children: [
+                                        OutlinedButton.icon(
+                                          key: const Key(
+                                            'edit-content-from-feedback',
                                           ),
-                                          title: Text('새 자료로 복사'),
-                                        ),
-                                      ),
-                                      const PopupMenuItem(
-                                        key: Key('edit-memory-hint'),
-                                        value:
-                                            _FeedbackSecondaryAction.memoryHint,
-                                        child: ListTile(
-                                          contentPadding: EdgeInsets.zero,
-                                          leading: Icon(
-                                            Icons.lightbulb_outline_rounded,
-                                          ),
-                                          title: Text('암기 단서'),
-                                        ),
-                                      ),
-                                    ],
-                                    child: Container(
-                                      constraints: BoxConstraints(
-                                        minHeight: minimumControlHeight,
-                                      ),
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: 14,
-                                      ),
-                                      decoration: BoxDecoration(
-                                        border: Border.all(
-                                          color: colors.outline,
-                                        ),
-                                        borderRadius: BorderRadius.circular(20),
-                                      ),
-                                      child: const Row(
-                                        mainAxisSize: MainAxisSize.min,
-                                        children: [
-                                          Icon(
-                                            Icons.more_horiz_rounded,
+                                          onPressed: onEditContent,
+                                          style: compactControlStyle,
+                                          icon: const Icon(
+                                            Icons.edit_note_rounded,
                                             size: 18,
                                           ),
-                                          SizedBox(width: 8),
-                                          Text('더보기'),
-                                        ],
-                                      ),
+                                          label: Text(
+                                            item.source ==
+                                                    ContentSource.userCreated
+                                                ? '자료 수정'
+                                                : '교정 메모',
+                                          ),
+                                        ),
+                                        if (onMarkTypo case final action?)
+                                          OutlinedButton.icon(
+                                            key: const Key('correct-as-typo'),
+                                            onPressed: action,
+                                            style: compactControlStyle,
+                                            icon: const Icon(
+                                              Icons.spellcheck_rounded,
+                                              size: 18,
+                                            ),
+                                            label: const Text('오타였어요'),
+                                          ),
+                                        if (onMarkHard case final action?)
+                                          OutlinedButton.icon(
+                                            key: const Key('correct-as-hard'),
+                                            onPressed: action,
+                                            style: compactControlStyle,
+                                            icon: const Icon(
+                                              Icons.psychology_alt_rounded,
+                                              size: 18,
+                                            ),
+                                            label: const Text('맞았지만 어려웠어요'),
+                                          ),
+                                        if (onRestore case final action?)
+                                          TextButton.icon(
+                                            key: const Key(
+                                              'restore-answer-result',
+                                            ),
+                                            onPressed: action,
+                                            style: compactControlStyle,
+                                            icon: const Icon(
+                                              Icons.undo_rounded,
+                                              size: 18,
+                                            ),
+                                            label: const Text('결과 되돌리기'),
+                                          ),
+                                        if (showRepair)
+                                          TextButton.icon(
+                                            key: const Key(
+                                              'repair-repeated-mistake',
+                                            ),
+                                            onPressed: onRepair,
+                                            style: compactControlStyle,
+                                            icon: const Icon(
+                                              Icons.build_circle_outlined,
+                                              size: 18,
+                                            ),
+                                            label: const Text('문제 확인하기'),
+                                          ),
+                                        PopupMenuButton<
+                                          _FeedbackSecondaryAction
+                                        >(
+                                          key: const Key(
+                                            'feedback-more-actions',
+                                          ),
+                                          tooltip: '자료와 암기 도구',
+                                          onSelected: (action) =>
+                                              switch (action) {
+                                                _FeedbackSecondaryAction
+                                                    .quickAdd =>
+                                                  onQuickAdd(),
+                                                _FeedbackSecondaryAction
+                                                    .memoryHint =>
+                                                  onEditMemoryHint(),
+                                              },
+                                          itemBuilder: (context) => [
+                                            const PopupMenuItem(
+                                              key: Key(
+                                                'quick-add-from-study-feedback',
+                                              ),
+                                              value: _FeedbackSecondaryAction
+                                                  .quickAdd,
+                                              child: ListTile(
+                                                contentPadding: EdgeInsets.zero,
+                                                leading: Icon(
+                                                  Icons
+                                                      .add_circle_outline_rounded,
+                                                ),
+                                                title: Text('새 자료로 복사'),
+                                              ),
+                                            ),
+                                            const PopupMenuItem(
+                                              key: Key('edit-memory-hint'),
+                                              value: _FeedbackSecondaryAction
+                                                  .memoryHint,
+                                              child: ListTile(
+                                                contentPadding: EdgeInsets.zero,
+                                                leading: Icon(
+                                                  Icons
+                                                      .lightbulb_outline_rounded,
+                                                ),
+                                                title: Text('암기 단서'),
+                                              ),
+                                            ),
+                                          ],
+                                          child: Container(
+                                            constraints: BoxConstraints(
+                                              minHeight: minimumControlHeight,
+                                            ),
+                                            padding: const EdgeInsets.symmetric(
+                                              horizontal: 14,
+                                            ),
+                                            decoration: BoxDecoration(
+                                              border: Border.all(
+                                                color: colors.outline,
+                                              ),
+                                              borderRadius:
+                                                  BorderRadius.circular(20),
+                                            ),
+                                            child: const Row(
+                                              mainAxisSize: MainAxisSize.min,
+                                              children: [
+                                                Icon(
+                                                  Icons.more_horiz_rounded,
+                                                  size: 18,
+                                                ),
+                                                SizedBox(width: 8),
+                                                Text('더보기'),
+                                              ],
+                                            ),
+                                          ),
+                                        ),
+                                      ],
                                     ),
-                                  ),
-                                ],
-                              ),
-                              const SizedBox(height: 14),
-                              FilledButton.icon(
-                                key: const Key('next-question-from-feedback'),
-                                onPressed: onNext,
-                                autofocus: true,
-                                style: FilledButton.styleFrom(
-                                  minimumSize: Size(0, minimumControlHeight),
+                                  ],
                                 ),
-                                icon: const Icon(Icons.arrow_forward_rounded),
-                                label: const Text('다음 문제'),
                               ),
-                            ],
-                          ),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.fromLTRB(18, 8, 18, 18),
+                              child: SizedBox(
+                                width: double.infinity,
+                                child: FilledButton.icon(
+                                  key: const Key('next-question-from-feedback'),
+                                  onPressed: onNext,
+                                  autofocus: true,
+                                  style: FilledButton.styleFrom(
+                                    minimumSize: Size(0, minimumControlHeight),
+                                  ),
+                                  icon: const Icon(Icons.arrow_forward_rounded),
+                                  label: const Text('다음 문제'),
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ),
@@ -6723,10 +6759,17 @@ class _MatchSprintResult {
 }
 
 class _MatchSprintDialog extends StatefulWidget {
-  const _MatchSprintDialog({required this.deck, required this.allowTimedMode});
+  const _MatchSprintDialog({
+    required this.deck,
+    required this.allowTimedMode,
+    required this.experience,
+    required this.feedback,
+  });
 
   final MatchSprintDeck deck;
   final bool allowTimedMode;
+  final AppExperiencePreferences experience;
+  final AppFeedbackService feedback;
 
   @override
   State<_MatchSprintDialog> createState() => _MatchSprintDialogState();
@@ -6742,6 +6785,9 @@ class _MatchSprintDialogState extends State<_MatchSprintDialog> {
   var _remainingSeconds = 60;
   var _started = false;
   var _finished = false;
+  var _combo = 0;
+  var _lastMatched = false;
+  var _reactionSerial = 0;
   DateTime? _startedAt;
 
   Set<String> get _matchedIds => _matchState.matchedIds;
@@ -6810,16 +6856,32 @@ class _MatchSprintDialogState extends State<_MatchSprintDialog> {
     setState(() {
       _matchState = transition.state;
       if (transition.outcome == SequentialMatchOutcome.matched) {
-        _matchAnnouncement = '정답입니다. 다음 표현을 선택하세요.';
+        _combo++;
+        _lastMatched = true;
+        _reactionSerial++;
+        _matchAnnouncement = _combo >= 3
+            ? '$_combo쌍 연속 성공! 다음 표현을 선택하세요.'
+            : '짝을 찾았어요. 다음 표현을 선택하세요.';
         if (_matchedIds.length == widget.deck.pairs.length) {
           _finished = true;
           _timer?.cancel();
         }
       } else {
+        _combo = 0;
+        _lastMatched = false;
         _matchAnnouncement =
             '“${selected?.learningText ?? ''}”와 “${pair.meaningText}”은 짝이 아닙니다. 표현부터 다시 선택하세요.';
       }
     });
+    unawaited(
+      transition.outcome == SequentialMatchOutcome.matched
+          ? _finished
+                ? widget.feedback.complete()
+                : _combo >= 3
+                ? widget.feedback.combo()
+                : widget.feedback.success()
+          : widget.feedback.error(),
+    );
     SemanticsService.sendAnnouncement(
       View.of(context),
       _matchAnnouncement,
@@ -6844,6 +6906,9 @@ class _MatchSprintDialogState extends State<_MatchSprintDialog> {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
+    final reduceMotion =
+        widget.experience.effectiveReduceMotion ||
+        StudyAccessibilityTheme.of(context).reduceMotion;
     return Dialog(
       insetPadding: const EdgeInsets.all(16),
       child: SizedBox(
@@ -6941,9 +7006,54 @@ class _MatchSprintDialogState extends State<_MatchSprintDialog> {
                         color: colors.primaryContainer,
                         borderRadius: BorderRadius.circular(10),
                       ),
-                      child: Text(
-                        _matchAnnouncement,
-                        style: TextStyle(color: colors.onPrimaryContainer),
+                      child: Row(
+                        children: [
+                          SizedBox.square(
+                            dimension: 60,
+                            child: Stack(
+                              children: [
+                                if (_lastMatched)
+                                  Positioned.fill(
+                                    child: StudyCelebrationEffect(
+                                      key: ValueKey(
+                                        'match-burst-$_reactionSerial',
+                                      ),
+                                      kind: _combo >= 3
+                                          ? StudyCelebrationKind.combo
+                                          : StudyCelebrationKind.answer,
+                                      enabled:
+                                          widget.experience.celebrationLevel !=
+                                          AppCelebrationLevel.off,
+                                      reduceMotion: reduceMotion,
+                                    ),
+                                  ),
+                                ShuraCharacter(
+                                  key: const Key('match-reaction-shura'),
+                                  pose: _lastMatched
+                                      ? _combo >= 3
+                                            ? ShuraPose.combo
+                                            : ShuraPose.correct
+                                      : _mistakes > 0
+                                      ? ShuraPose.encourage
+                                      : ShuraPose.thinking,
+                                  width: 60,
+                                  height: 60,
+                                  cacheWidth: ShuraCharacter.imageCacheWidth,
+                                  reduceMotion: reduceMotion,
+                                ),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              _matchAnnouncement,
+                              style: TextStyle(
+                                color: colors.onPrimaryContainer,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ),
@@ -6955,12 +7065,35 @@ class _MatchSprintDialogState extends State<_MatchSprintDialog> {
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(
-                            _matchedIds.length == widget.deck.pairs.length
-                                ? Icons.emoji_events_rounded
-                                : Icons.timer_off_outlined,
-                            size: 58,
-                            color: colors.primary,
+                          SizedBox.square(
+                            dimension: 100,
+                            child: Stack(
+                              children: [
+                                Positioned.fill(
+                                  child: StudyCelebrationEffect(
+                                    kind: StudyCelebrationKind.completion,
+                                    enabled:
+                                        _matchedIds.length ==
+                                            widget.deck.pairs.length &&
+                                        widget.experience.celebrationLevel !=
+                                            AppCelebrationLevel.off,
+                                    reduceMotion: reduceMotion,
+                                  ),
+                                ),
+                                ShuraCharacter(
+                                  key: const Key('match-result-shura'),
+                                  pose:
+                                      _matchedIds.length ==
+                                          widget.deck.pairs.length
+                                      ? ShuraPose.lessonComplete
+                                      : ShuraPose.encourage,
+                                  width: 100,
+                                  height: 100,
+                                  cacheWidth: ShuraCharacter.imageCacheWidth,
+                                  reduceMotion: reduceMotion,
+                                ),
+                              ],
+                            ),
                           ),
                           const SizedBox(height: 12),
                           Text(

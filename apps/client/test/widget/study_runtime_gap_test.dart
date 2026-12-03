@@ -485,6 +485,7 @@ void main() {
     await _settleBriefly(tester);
     await tester.tap(find.byKey(const Key('begin-match-sprint')));
     await tester.pump();
+    expect(find.byKey(const Key('match-reaction-shura')), findsOneWidget);
 
     final learningButtons = find.byWidgetPredicate(
       (widget) =>
@@ -523,6 +524,8 @@ void main() {
 
     await tester.tap(find.byKey(Key('match-meaning-$itemId')));
     await tester.pump();
+    expect(find.text('짝을 찾았어요. 다음 표현을 선택하세요.'), findsOneWidget);
+    expect(find.byKey(const Key('match-reaction-shura')), findsOneWidget);
     for (final remainingId in itemIds.where((id) => id != itemId)) {
       await tester.tap(find.byKey(Key('match-learning-$remainingId')));
       await tester.pump();
@@ -530,6 +533,7 @@ void main() {
       await tester.pump();
     }
     expect(find.byKey(const Key('close-match-result')), findsOneWidget);
+    expect(find.byKey(const Key('match-result-shura')), findsOneWidget);
     await tester.tap(find.byKey(const Key('close-match-result')));
     await _settleBriefly(tester);
 

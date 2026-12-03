@@ -732,8 +732,23 @@ void main() {
         tester.getBottomLeft(comboTitle).dy,
         lessThan(tester.getTopLeft(xpBadge).dy),
       );
+      tester.view.physicalSize = const Size(320, 480);
+      tester.binding.platformDispatcher.textScaleFactorTestValue = 1.4;
+      await tester.pumpAndSettle();
+      final smallPopup = tester.getRect(
+        find.byKey(const Key('study-feedback-popup')),
+      );
+      final nextButton = find.byKey(const Key('next-question-from-feedback'));
+      final nextRect = tester.getRect(nextButton);
+      expect(nextRect.top, greaterThanOrEqualTo(smallPopup.top));
+      expect(nextRect.bottom, lessThanOrEqualTo(smallPopup.bottom));
+      expect(nextRect.bottom, lessThanOrEqualTo(480));
+      await tester.tap(nextButton);
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('study-feedback-popup')), findsNothing);
       expect(tester.takeException(), isNull);
     } finally {
+      tester.binding.platformDispatcher.clearTextScaleFactorTestValue();
       debugDefaultTargetPlatformOverride = null;
       tester.view.reset();
     }
@@ -1266,6 +1281,11 @@ void main() {
         expect(find.text('영어 코스 여정'), findsOneWidget);
         expect(find.text('입문 코스 · 6개 단원'), findsOneWidget);
         expect(find.byKey(const Key('course-unit-0')), findsNothing);
+        await tester.scrollUntilVisible(
+          find.byKey(const Key('course-unit-1')),
+          160,
+          scrollable: find.byType(Scrollable).first,
+        );
         expect(find.byKey(const Key('course-unit-1')), findsOneWidget);
         await tester.drag(
           find.byKey(const Key('course-path-scroll')),
