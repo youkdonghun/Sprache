@@ -44,7 +44,7 @@ jobs:
         run: |
           set -euo pipefail
           flutter pub get
-          flutter build apk --release --target-platform android-arm64 --split-per-abi \
+          timeout --signal=TERM 25m flutter build apk --release --target-platform android-arm64 --split-per-abi \
             --dart-define=APP_ENV=production \
             --dart-define=ENABLE_MOCK_MODE=false \
             --dart-define=APP_VERSION=1.40.4 \
