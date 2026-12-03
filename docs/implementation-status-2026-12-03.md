@@ -40,8 +40,9 @@
 | 접근성 설정 | `artifacts/mobile-reduced-motion-attendance.mp4`에서 모션 축소 상태의 3문제·완료·출석 확인. | 화면 기록. TalkBack, 큰 글꼴, 실제 소리·햅틱은 별도 검증 필요. |
 | 초등 진입 | `artifacts/qa/elementary-course-entry-android-final.log`의 Android 36 디버그 통합 테스트 1건 통과. | 단일 에뮬레이터 수치이며 실기기 성능 보증 아님. |
 | 언어팩 생성기 | 2026-12-03 `npm run test:language-packs`: **11건 통과**, 생성 목록 최신 확인. 이번에 초등팩 `subjectId` 유지 검사를 추가. | Node 기반 생성·메타데이터 검증. 앱 내 실다운로드 테스트는 아님. |
-| Flutter 전체 회귀 | 이전 기록 `artifacts/qa/flutter-full-test-final-20261203.log`: **1,179 통과·15 실패**. 그중 문구·스크롤·선택지 가정 11건 수정 후 관련 테스트 48건 통과. | 남은 4건은 Flutter 3.50.1 semantics null 예외로 단독 재현. 이번 문서 작성 환경에는 `flutter.bat`가 없어 전체 재실행 불가. 전체 통과라고 주장할 수 없음. |
+| Flutter 전체 회귀 | 이전 기록 `artifacts/qa/flutter-full-test-final-20261203.log`: **1,179 통과·15 실패**. 그중 문구·스크롤·선택지 가정 11건 수정 후 관련 테스트 48건 통과. 2026-12-03에는 로컬 Flutter 3.50.1 경로를 찾아 `connection_diagnostic_test.dart` **7건 통과**를 다시 확인. | 남은 4건은 Flutter 3.50.1 semantics null 예외로 단독 재현. 이번에는 전체 회귀를 다시 실행하지 않았으므로 전체 통과라고 주장할 수 없음. |
 | Android 서명 빌드 | [GitHub Actions 실행 47064364673](https://github.com/youkdonghun/Sprache/actions/runs/47064364673): ARM64 운영 APK 빌드·서명 인증서 확인·artifact 업로드 완료. 첫 실행 `47057739600`은 Gradle lint Metaspace 부족으로 중단됐고 `56d2a09`에서 메모리 상한을 올린 뒤 성공. | 서명과 빌드의 증거. 로그인/Drive의 런타임 성공 증거는 아님. |
+| 1.40.4 서명 APK 실행 | 2026-12-03 Google Play Android 36 에뮬레이터의 별도 사용자 데이터 이미지에 APK를 설치해 앱의 [Google 시작 화면](../artifacts/qa/sprache-1.40.4-signed-google-gate.png)과 버튼을 누른 뒤 열린 [Google 계정 입력 화면](../artifacts/qa/sprache-1.40.4-signed-google-account-entry.png)을 캡처. 기존 테스트 설치에 덮어 설치하면 `INSTALL_FAILED_UPDATE_INCOMPATIBLE`이 재현됨. | 에뮬레이터에 계정이 0개라 실제 계정 로그인·Drive 권한 승인·폴더 선택은 미검증. 기존 테스트 데이터는 삭제하지 않았음. |
 
 ### 1.40.4 APK의 현재 위치와 설치 주의
 

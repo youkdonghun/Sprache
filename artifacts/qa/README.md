@@ -1,5 +1,7 @@
 # Android 실행 증거
 
+- 2026-12-03 서명 빌드 추가 확인: `sprache-1.40.4-signed-google-gate.png`, `sprache-1.40.4-signed-google-account-entry.png`는 Google OAuth 등록 기록과 동일한 인증서로 서명한 ARM64 1.40.4 APK(SHA-256 `0BB3FC26C5D38A9070541776076661C86553B5A7AE38849CB705F40C59EBAEAE`)를 Google Play Android 36 에뮬레이터의 별도 사용자 데이터 이미지에 설치해 캡처했다. 앱이 실행되고 Google 계정 입력 화면까지 열린다. 에뮬레이터에는 Google 계정이 없으므로 로그인 완료·Drive 연결의 증거가 아니다. 기존 테스트 설치에 `adb install -r`을 시도하면 `INSTALL_FAILED_UPDATE_INCOMPATIBLE`이 나와 서명 불일치 업데이트 제한을 확인했으며, 기존 테스트 데이터는 삭제하지 않았다.
+
 - `sprache-existing-home-attendance-segments.mp4`: Android 34 `test-android` 에뮬레이터(360×800, 160 dpi)에서 실제 앱을 조작해 녹화한 네 구간을 시간순으로 이어 붙였다. 기존 테스트 설치의 출석 0일 홈, 문제 풀이, 오답 재출제, 슈라의 정답·도장·콤보 반응, 재시작 후 출석 1일과 별 스티커가 보인다.
 - 녹화 빌드: 2026-12-02 18:13 KST에 생성한 debug APK, SHA-256 `B48F555739AEBC805540BA7B255897A54191A75AD97D9B35B05A04EAB28CB84D`. 로컬 테스트 데이터다.
 - 에뮬레이터가 마지막 문제 후 종료돼 완료 화면의 녹화가 손상됐다. 이어 붙인 영상에는 기기 재시작 구간이 빠져 있으며, 끊김 없는 첫 실행부터 완료·출석까지의 영상이라고 해석하면 안 된다. 완료 뒤 출석이 저장된 것은 재시작 후 홈 화면과 별도 화면 캡처로 확인했다.
