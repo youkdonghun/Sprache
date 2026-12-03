@@ -2,11 +2,12 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:sprache/src/app.dart';
+import 'package:sprache/src/backup/backup_archive.dart';
 import 'package:sprache/src/config/app_config.dart';
 import 'package:sprache/src/data/study_store.dart';
 import 'package:sprache/src/domain/study_preferences.dart';
@@ -15,6 +16,7 @@ import 'package:sprache/src/integrations/google/google_connection_service.dart';
 import 'package:sprache/src/integrations/google/google_drive_client.dart';
 import 'package:sprache/src/state/app_state.dart';
 import 'package:sprache/src/state/connection_state.dart';
+import 'package:sprache/src/widgets/drive_connection_gate.dart';
 
 void main() {
   testWidgets('production startup names the wait while local data loads', (
@@ -139,6 +141,65 @@ void main() {
     );
     expect(find.byKey(const Key('start-guest-preview')), findsNothing);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('migration bridge exports the complete local archive', (
+    tester,
+  ) async {
+    Map<String, Object?>? savedArchive;
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          studyStoreProvider.overrideWithValue(MemoryStudyStore()),
+          appConfigProvider.overrideWithValue(
+            const AppConfig(
+              googleAndroidClientId: '',
+              googleDesktopClientId: '',
+              googleServerClientId: '',
+              appEnvironment: 'test',
+              mockMode: false,
+            ),
+          ),
+        ],
+        child: MaterialApp(
+          home: DriveConnectionGate(
+            migrationExportOnly: true,
+            saveBackupFile: (archive) async {
+              savedArchive = archive;
+              return 'content://sprache-backup.json';
+            },
+            child: const Text('학습 홈'),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('migration-export-backup')), findsOneWidget);
+    expect(find.text('학습 홈'), findsNothing);
+    expect(
+      find.byKey(const Key('required-google-drive-connect')),
+      findsNothing,
+    );
+
+    final container = ProviderScope.containerOf(
+      tester.element(find.byType(DriveConnectionGate)),
+    );
+    final controller = container.read(appControllerProvider.notifier);
+    controller.recordAnswer(
+      item: controller.selectedItems.first,
+      correct: true,
+      studiedAt: DateTime.now(),
+      exerciseType: 'meaning',
+    );
+    await controller.flushPendingWrites();
+
+    await tester.tap(find.byKey(const Key('migration-export-backup')));
+    await tester.pumpAndSettle();
+    expect(savedArchive?['schemaVersion'], 1);
+    expect(savedArchive?['snapshotSchemaVersion'], 3);
+    expect(savedArchive?['progress'], isNotEmpty);
+    expect(const BackupArchiveCodec().validate(savedArchive!).progressCount, 1);
+    expect(find.byKey(const Key('migration-backup-saved')), findsOneWidget);
   });
 
   testWidgets('account reauth failure gives a useful login diagnostic', (

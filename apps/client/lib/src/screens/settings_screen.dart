@@ -12,6 +12,7 @@ import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../backup/backup_archive.dart';
+import '../backup/backup_file_service.dart';
 import '../backup/settings_transfer_bundle.dart';
 import '../backup/study_data_csv_exporter.dart';
 import '../backup/study_data_xlsx_exporter.dart';
@@ -1002,15 +1003,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   Future<void> _exportJson(BuildContext context, WidgetRef ref) async {
     try {
       final archive = ref.read(appControllerProvider.notifier).exportArchive();
-      final content = const JsonEncoder.withIndent('  ').convert(archive);
-      final path = await FilePicker.platform.saveFile(
-        dialogTitle: 'Sprache 학습 데이터 저장',
-        fileName: 'sprache-backup-${_dateStamp(DateTime.now())}.json',
-        type: FileType.custom,
-        allowedExtensions: const ['json'],
-        bytes: Uint8List.fromList(utf8.encode(content)),
-        lockParentWindow: true,
-      );
+      final path = await saveFullBackupFile(archive);
       if (!context.mounted || path == null) return;
       ScaffoldMessenger.of(
         context,

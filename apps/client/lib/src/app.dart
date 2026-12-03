@@ -492,7 +492,9 @@ class _SpracheAppState extends ConsumerState<SpracheApp>
           currentVersion: appConfig.appVersion,
           currentBuildNumber: appConfig.appBuildNumber,
           manifestUrl: appConfig.releaseManifestUrl,
-          enabled: !appConfig.mockMode,
+          enabled:
+              !appConfig.mockMode &&
+              !const bool.fromEnvironment('SPRACHE_MIGRATION_EXPORT_ONLY'),
           child: scaledChild,
         );
         final globalBindings = effectiveAccessibilityProfile.globalBindingsFor({

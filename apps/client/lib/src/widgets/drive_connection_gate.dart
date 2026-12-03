@@ -2,13 +2,23 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../backup/backup_file_service.dart';
 import '../state/app_state.dart';
 import '../state/connection_state.dart';
 
 class DriveConnectionGate extends ConsumerStatefulWidget {
-  const DriveConnectionGate({super.key, required this.child});
+  const DriveConnectionGate({
+    super.key,
+    required this.child,
+    this.migrationExportOnly = const bool.fromEnvironment(
+      'SPRACHE_MIGRATION_EXPORT_ONLY',
+    ),
+    this.saveBackupFile,
+  });
 
   final Widget child;
+  final bool migrationExportOnly;
+  final Future<String?> Function(Map<String, Object?>)? saveBackupFile;
 
   @override
   ConsumerState<DriveConnectionGate> createState() =>
@@ -16,6 +26,33 @@ class DriveConnectionGate extends ConsumerStatefulWidget {
 }
 
 class _DriveConnectionGateState extends ConsumerState<DriveConnectionGate> {
+  bool _exporting = false;
+  String? _exportedPath;
+  String? _exportError;
+
+  Future<void> _exportMigrationBackup() async {
+    if (_exporting) return;
+    setState(() {
+      _exporting = true;
+      _exportError = null;
+    });
+    try {
+      final archive = ref.read(appControllerProvider.notifier).exportArchive();
+      final path = await (widget.saveBackupFile ?? saveFullBackupFile)(archive);
+      if (!mounted) return;
+      setState(() {
+        _exportedPath = path;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _exportError = '백업을 저장하지 못했어요. 저장 위치를 확인하고 다시 시도해 주세요.';
+      });
+    } finally {
+      if (mounted) setState(() => _exporting = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final config = ref.watch(appConfigProvider);
@@ -47,6 +84,67 @@ class _DriveConnectionGateState extends ConsumerState<DriveConnectionGate> {
                         key: Key('app-startup-progress'),
                       ),
                     ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+    if (widget.migrationExportOnly) {
+      return ColoredBox(
+        color: Theme.of(context).colorScheme.surface,
+        child: SafeArea(
+          child: Center(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(24),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 460),
+                child: Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(24),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        const Icon(Icons.save_alt_rounded, size: 48),
+                        const SizedBox(height: 16),
+                        Text(
+                          '학습 기록 백업',
+                          textAlign: TextAlign.center,
+                          style: Theme.of(context).textTheme.headlineSmall,
+                        ),
+                        const SizedBox(height: 12),
+                        const Text(
+                          '앱 서명이 바뀌기 전에 이 기기의 학습 기록을 파일로 저장하세요. '
+                          '저장한 파일을 확인한 뒤 새 앱을 설치할 수 있어요.',
+                          textAlign: TextAlign.center,
+                        ),
+                        if (_exportedPath != null) ...[
+                          const SizedBox(height: 16),
+                          const Text(
+                            '백업을 저장했어요. 파일 앱에서 선택한 폴더에 '
+                            'sprache-backup으로 시작하는 JSON 파일이 있는지 확인하세요.',
+                            key: const Key('migration-backup-saved'),
+                          ),
+                        ],
+                        if (_exportError != null) ...[
+                          const SizedBox(height: 16),
+                          Text(
+                            _exportError!,
+                            key: const Key('migration-backup-error'),
+                          ),
+                        ],
+                        const SizedBox(height: 20),
+                        FilledButton.icon(
+                          key: const Key('migration-export-backup'),
+                          onPressed: _exporting ? null : _exportMigrationBackup,
+                          icon: const Icon(Icons.download_rounded),
+                          label: Text(_exporting ? '백업을 저장하는 중' : '전체 백업 저장'),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),

@@ -3,10 +3,14 @@ param(
   [string]$AndroidClientId = '1054343487948-v3u90fo5nmbrk4hn7ss2gnrg601phkuv.apps.googleusercontent.com',
   [string]$ServerClientId = '1054343487948-g6b3fp20ooq86agro7nsb129oqr9df82.apps.googleusercontent.com',
   [string]$ExpectedCertificateSha256 = '0d9cfd91413f00145a9e5dbff64056a647a5f0f51736323aebfe44a5378b4e68',
-  [switch]$AllowUnregisteredSigner
+  [switch]$AllowUnregisteredSigner,
+  [switch]$MigrationExportOnly
 )
 
 $ErrorActionPreference = 'Stop'
+if ($MigrationExportOnly -and -not $AllowUnregisteredSigner) {
+  throw 'The migration-only backup build requires -AllowUnregisteredSigner'
+}
 $client = (Resolve-Path (Join-Path $PSScriptRoot '../apps/client')).Path
 $registrant = Join-Path $client 'android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java'
 $versionLine = Select-String -LiteralPath (Join-Path $client 'pubspec.yaml') -Pattern '^version:\s*(\d+\.\d+\.\d+)\+(\d+)'
@@ -36,13 +40,20 @@ try {
     throw 'integration_test is still registered in the release Java source'
   }
 
-  & $Flutter build apk --release --no-pub --target-platform android-arm64 --split-per-abi --android-skip-build-dependency-validation `
-    --dart-define=APP_ENV=production `
-    --dart-define=ENABLE_MOCK_MODE=false `
-    --dart-define="APP_VERSION=$version" `
-    --dart-define="RELEASE_BUILD_NUMBER=$buildNumber" `
-    --dart-define="GOOGLE_ANDROID_CLIENT_ID=$AndroidClientId" `
-    --dart-define="GOOGLE_SERVER_CLIENT_ID=$ServerClientId"
+  $buildArgs = @(
+    'build', 'apk', '--release', '--no-pub', '--target-platform', 'android-arm64',
+    '--split-per-abi', '--android-skip-build-dependency-validation',
+    '--dart-define=APP_ENV=production',
+    '--dart-define=ENABLE_MOCK_MODE=false',
+    "--dart-define=APP_VERSION=$version",
+    "--dart-define=RELEASE_BUILD_NUMBER=$buildNumber",
+    "--dart-define=GOOGLE_ANDROID_CLIENT_ID=$AndroidClientId",
+    "--dart-define=GOOGLE_SERVER_CLIENT_ID=$ServerClientId"
+  )
+  if ($MigrationExportOnly) {
+    $buildArgs += '--dart-define=SPRACHE_MIGRATION_EXPORT_ONLY=true'
+  }
+  & $Flutter @buildArgs
   if ($LASTEXITCODE -ne 0) { throw 'Android release build failed' }
 
   $sdk = @($env:ANDROID_SDK_ROOT, $env:ANDROID_HOME, (Join-Path $env:LOCALAPPDATA 'Android/Sdk')) |
