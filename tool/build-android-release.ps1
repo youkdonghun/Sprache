@@ -1,7 +1,9 @@
 param(
   [string]$Flutter = 'flutter',
   [string]$AndroidClientId = '1054343487948-v3u90fo5nmbrk4hn7ss2gnrg601phkuv.apps.googleusercontent.com',
-  [string]$ServerClientId = '1054343487948-g6b3fp20ooq86agro7nsb129oqr9df82.apps.googleusercontent.com'
+  [string]$ServerClientId = '1054343487948-g6b3fp20ooq86agro7nsb129oqr9df82.apps.googleusercontent.com',
+  [string]$ExpectedCertificateSha256 = '0d9cfd91413f00145a9e5dbff64056a647a5f0f51736323aebfe44a5378b4e68',
+  [switch]$AllowUnregisteredSigner
 )
 
 $ErrorActionPreference = 'Stop'
@@ -42,6 +44,30 @@ try {
     --dart-define="GOOGLE_ANDROID_CLIENT_ID=$AndroidClientId" `
     --dart-define="GOOGLE_SERVER_CLIENT_ID=$ServerClientId"
   if ($LASTEXITCODE -ne 0) { throw 'Android release build failed' }
+
+  $sdk = @($env:ANDROID_SDK_ROOT, $env:ANDROID_HOME, (Join-Path $env:LOCALAPPDATA 'Android/Sdk')) |
+    Where-Object { $_ -and (Test-Path -LiteralPath $_) } |
+    Select-Object -First 1
+  if (-not $sdk) { throw 'Android SDK is required to verify the APK signature' }
+  $apksigner = Get-ChildItem -LiteralPath (Join-Path $sdk 'build-tools') -Directory |
+    Sort-Object { [version]$_.Name } -Descending |
+    ForEach-Object { Join-Path $_.FullName 'apksigner.bat' } |
+    Where-Object { Test-Path -LiteralPath $_ } |
+    Select-Object -First 1
+  if (-not $apksigner) { throw 'apksigner was not found in Android SDK build-tools' }
+  if (-not $env:JAVA_HOME -and (Test-Path -LiteralPath 'D:/android studio/jbr')) {
+    $env:JAVA_HOME = 'D:/android studio/jbr'
+  }
+  $apk = Join-Path $client 'build/app/outputs/flutter-apk/app-arm64-v8a-release.apk'
+  $signingOutput = & $apksigner verify --verbose --print-certs $apk
+  if ($LASTEXITCODE -ne 0) { throw 'APK signature verification failed' }
+  $fingerprint = [regex]::Match(($signingOutput -join "`n"), 'certificate SHA-256 digest:\s*([a-f0-9]{64})').Groups[1].Value
+  if (-not $fingerprint) { throw 'Could not read the APK signing certificate' }
+  if ($fingerprint -ne $ExpectedCertificateSha256.ToLowerInvariant()) {
+    $message = "APK signer $fingerprint does not match the Google-registered certificate $ExpectedCertificateSha256"
+    if (-not $AllowUnregisteredSigner) { throw $message }
+    Write-Warning $message
+  }
 } finally {
   Pop-Location
 }
