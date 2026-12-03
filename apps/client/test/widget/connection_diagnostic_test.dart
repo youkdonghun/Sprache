@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:sprache/src/app.dart';
 import 'package:sprache/src/config/app_config.dart';
 import 'package:sprache/src/data/study_store.dart';
@@ -138,6 +139,48 @@ void main() {
     );
     expect(find.byKey(const Key('start-guest-preview')), findsNothing);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('account reauth failure gives a useful login diagnostic', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          studyStoreProvider.overrideWithValue(MemoryStudyStore()),
+          googleConnectionServiceProvider.overrideWithValue(
+            _CancelledConnectionService(
+              const GoogleSignInException(
+                code: GoogleSignInExceptionCode.canceled,
+                description: '[16] Account reauth failed.',
+              ),
+            ),
+          ),
+          appConfigProvider.overrideWithValue(
+            const AppConfig(
+              googleAndroidClientId: 'android-client-id',
+              googleDesktopClientId: '',
+              googleServerClientId: 'server-client-id',
+              appEnvironment: 'test',
+              mockMode: false,
+            ),
+          ),
+        ],
+        child: const SpracheApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('required-google-drive-connect')));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('앱의 Google 인증 설정을 확인해야 해요'), findsOneWidget);
+    expect(find.textContaining('GoogleSignInException('), findsNothing);
+    final container = ProviderScope.containerOf(
+      tester.element(find.byType(SpracheApp)),
+    );
+    expect(
+      container.read(connectionControllerProvider).diagnostic?.code,
+      'GOOGLE-ANDROID-ACCOUNT-REAUTH',
+    );
   });
 
   testWidgets(
@@ -322,6 +365,10 @@ class _FailingPreferenceStore extends MemoryStudyStore {
 }
 
 class _CancelledConnectionService implements GoogleConnectionService {
+  _CancelledConnectionService([Object? error])
+    : error = error ?? StateError('Google sign-in cancelled.');
+
+  final Object error;
   int connectCount = 0;
   int pullCount = 0;
 
@@ -331,7 +378,7 @@ class _CancelledConnectionService implements GoogleConnectionService {
   }) async {
     connectCount += 1;
     onStage?.call(GoogleConnectionStage.signIn);
-    throw StateError('Google sign-in cancelled.');
+    throw error;
   }
 
   @override

@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:crypto/crypto.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:universal_io/io.dart';
 import 'package:http/http.dart' as http;
 
@@ -1274,6 +1275,14 @@ class ConnectionController extends StateNotifier<ConnectionState> {
   }
 
   String _friendlyMessage(Object error, {DriveQuarantineRecord? quarantine}) {
+    if (_isAndroidAccountReauthFailure(error)) {
+      return 'Google 로그인을 완료하지 못했어요. 앱의 Google 인증 설정을 확인해야 해요.';
+    }
+    if (error is GoogleSignInException) {
+      return error.code == GoogleSignInExceptionCode.canceled
+          ? 'Google 로그인을 취소했어요.'
+          : 'Google 로그인을 완료하지 못했어요. 잠시 후 다시 시도해 주세요.';
+    }
     if (error is RemoteSnapshotValidationException) {
       final quarantineMessage = quarantine == null
           ? ''
@@ -1392,6 +1401,12 @@ class ConnectionController extends StateNotifier<ConnectionState> {
   }
 
   String _diagnosticCode(Object error, String operation) {
+    if (_isAndroidAccountReauthFailure(error)) {
+      return 'GOOGLE-ANDROID-ACCOUNT-REAUTH';
+    }
+    if (error is GoogleSignInException) {
+      return _code('GOOGLE-SIGN-IN', error.code.name);
+    }
     if (error is RemoteSnapshotValidationException) {
       return 'SYNC-REMOTE-DATA-INVALID';
     }
@@ -1430,6 +1445,9 @@ class ConnectionController extends StateNotifier<ConnectionState> {
   }
 
   String? _safeDiagnosticDetail(Object error) {
+    if (error is GoogleSignInException) {
+      return _bounded('${error.code.name} · ${error.description ?? ''}');
+    }
     if (error is RemoteSnapshotValidationException) {
       return '검증 경로 ${error.first.path}';
     }
@@ -1486,6 +1504,7 @@ class ConnectionController extends StateNotifier<ConnectionState> {
   }
 
   bool _shouldRetry(Object error) {
+    if (_isAndroidAccountReauthFailure(error)) return false;
     if (error is RemoteSnapshotValidationException) return false;
     if (error is DriveRequestException) return error.retryable;
     if (error is DriveDataIntegrityException) {
@@ -1527,6 +1546,11 @@ class ConnectionController extends StateNotifier<ConnectionState> {
   Duration? _minimumRetryDelay(Object error) {
     return error is DriveRequestException ? error.retryAfter : null;
   }
+
+  bool _isAndroidAccountReauthFailure(Object error) =>
+      error is GoogleSignInException &&
+      error.code == GoogleSignInExceptionCode.canceled &&
+      (error.description ?? '').contains('Account reauth failed');
 
   List<String> _recoverySteps(
     Object error, {
