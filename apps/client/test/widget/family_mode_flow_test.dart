@@ -103,26 +103,33 @@ Future<_Harness> _pumpApp(
   return _Harness(container, tts, sounds);
 }
 
-/// A device that already chose [mode] and has its word pack installed.
+/// A device that already chose [mode] and has its word packs installed.
+/// Kid devices default to grade 2 (picture words only) unless [grade] says
+/// otherwise.
 Future<MemoryStudyStore> _familyStore(
   LearnerMode mode, {
   String name = '',
   FamilySettings? settings,
+  int grade = 2,
 }) async {
-  final packId = packIdForMode(mode);
-  final items = const ContentImportParser()
-      .parseJson(
-        File('assets/content/$packId.json').readAsStringSync(),
-        defaultLanguage: LanguageTag.english,
-      )
-      .items;
+  final packs = bundledPacksForMode(mode);
+  final items = [
+    for (final pack in packs)
+      ...const ContentImportParser()
+          .parseJson(
+            File('assets/content/${pack.id}.json').readAsStringSync(),
+            defaultLanguage: LanguageTag.english,
+          )
+          .items,
+  ];
   final store = MemoryStudyStore();
   await store.saveCustomItems(items);
   await store.saveFamilySettings(
     (settings ?? const FamilySettings()).copyWith(
       mode: mode,
       learnerName: name,
-      installedPackIds: {packId},
+      grade: grade,
+      installedPackIds: {for (final pack in packs) pack.installKey},
     ),
   );
   return store;
@@ -405,6 +412,29 @@ void main() {
       await tester.pumpAndSettle();
     }
     expect(find.text('알맞은 뜻을 고르세요'), findsOneWidget);
+  });
+
+  testWidgets('a 4th grader gets reading words and longer lessons', (
+    tester,
+  ) async {
+    final store = await _familyStore(LearnerMode.kid, grade: 4);
+    final harness = await _pumpApp(tester, store);
+
+    // 345 picture words + 274 grade 3–4 reading words; no grade 5–6 words.
+    expect(find.textContaining('/ 619 단어 학습'), findsOneWidget);
+    harness.container.read(appRouterProvider).push('/lesson');
+    await _settle(tester);
+    var intros = 0;
+    for (var guard = 0; guard < 6; guard++) {
+      final next = find.textContaining('다음').evaluate().isNotEmpty
+          ? find.textContaining('다음')
+          : find.text('문제 풀러 가기!');
+      if (next.evaluate().isEmpty) break;
+      intros++;
+      await tester.tap(next.last);
+      await _settle(tester);
+    }
+    expect(intros, 4);
   });
 
   test('sound, buddy and rewards survive settings JSON', () {

@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "id": "sprache-en-kids-picture-words-2026-12",
   "title": "어린이 그림 영단어",
-  "description": "그림과 소리로 배우는 초등 영단어 186개입니다. 동물·과일·색깔·숫자처럼 쉬운 묶음부터 차례로 나옵니다.",
+  "description": "그림과 소리로 배우는 초등 영단어 345개입니다. 동물·과일·색깔·숫자처럼 쉬운 묶음부터 차례로 나옵니다.",
   "language": "en",
-  "version": "1.0.0",
-  "revision": 1,
+  "version": "1.1.0",
+  "revision": 2,
   "publishedAt": "2026-12-04T00:00:00Z",
   "license": "CC0-1.0",
   "attribution": "Sprache 프로젝트 작성 (그림은 시스템 이모지)",
@@ -1106,7 +1106,7 @@
         "색깔"
       ],
       "level": "어린이",
-      "priority": 9
+      "priority": 10
     },
     {
       "id": "sprache-en-kids-blue",
@@ -1124,7 +1124,7 @@
         "색깔"
       ],
       "level": "어린이",
-      "priority": 9
+      "priority": 10
     },
     {
       "id": "sprache-en-kids-yellow",
@@ -1142,7 +1142,7 @@
         "색깔"
       ],
       "level": "어린이",
-      "priority": 9
+      "priority": 10
     },
     {
       "id": "sprache-en-kids-green",
@@ -1160,7 +1160,7 @@
         "색깔"
       ],
       "level": "어린이",
-      "priority": 9
+      "priority": 10
     },
     {
       "id": "sprache-en-kids-purple",
@@ -1178,7 +1178,7 @@
         "색깔"
       ],
       "level": "어린이",
-      "priority": 9
+      "priority": 10
     },
     {
       "id": "sprache-en-kids-black",
@@ -1196,7 +1196,7 @@
         "색깔"
       ],
       "level": "어린이",
-      "priority": 9
+      "priority": 10
     },
     {
       "id": "sprache-en-kids-white",
@@ -1214,7 +1214,7 @@
         "색깔"
       ],
       "level": "어린이",
-      "priority": 9
+      "priority": 10
     },
     {
       "id": "sprache-en-kids-pink",
@@ -1232,7 +1232,7 @@
         "색깔"
       ],
       "level": "어린이",
-      "priority": 9
+      "priority": 10
     },
     {
       "id": "sprache-en-kids-brown",
@@ -1250,7 +1250,7 @@
         "색깔"
       ],
       "level": "어린이",
-      "priority": 9
+      "priority": 10
     },
     {
       "id": "sprache-en-kids-one",
@@ -1468,7 +1468,7 @@
         "몸"
       ],
       "level": "어린이",
-      "priority": 7
+      "priority": 8
     },
     {
       "id": "sprache-en-kids-ear",
@@ -1486,7 +1486,7 @@
         "몸"
       ],
       "level": "어린이",
-      "priority": 7
+      "priority": 8
     },
     {
       "id": "sprache-en-kids-nose",
@@ -1504,7 +1504,7 @@
         "몸"
       ],
       "level": "어린이",
-      "priority": 7
+      "priority": 8
     },
     {
       "id": "sprache-en-kids-mouth",
@@ -1522,7 +1522,7 @@
         "몸"
       ],
       "level": "어린이",
-      "priority": 7
+      "priority": 8
     },
     {
       "id": "sprache-en-kids-hand",
@@ -1540,7 +1540,7 @@
         "몸"
       ],
       "level": "어린이",
-      "priority": 7
+      "priority": 8
     },
     {
       "id": "sprache-en-kids-foot",
@@ -1558,7 +1558,7 @@
         "몸"
       ],
       "level": "어린이",
-      "priority": 7
+      "priority": 8
     },
     {
       "id": "sprache-en-kids-tooth",
@@ -1578,7 +1578,7 @@
         "몸"
       ],
       "level": "어린이",
-      "priority": 7
+      "priority": 8
     },
     {
       "id": "sprache-en-kids-arm",
@@ -1596,7 +1596,7 @@
         "몸"
       ],
       "level": "어린이",
-      "priority": 7
+      "priority": 8
     },
     {
       "id": "sprache-en-kids-leg",
@@ -1614,7 +1614,7 @@
         "몸"
       ],
       "level": "어린이",
-      "priority": 7
+      "priority": 8
     },
     {
       "id": "sprache-en-kids-father",
@@ -1634,7 +1634,7 @@
         "가족"
       ],
       "level": "어린이",
-      "priority": 8
+      "priority": 9
     },
     {
       "id": "sprache-en-kids-mother",
@@ -1654,7 +1654,7 @@
         "가족"
       ],
       "level": "어린이",
-      "priority": 8
+      "priority": 9
     },
     {
       "id": "sprache-en-kids-brother",
@@ -1676,7 +1676,7 @@
         "가족"
       ],
       "level": "어린이",
-      "priority": 8
+      "priority": 9
     },
     {
       "id": "sprache-en-kids-sister",
@@ -1698,7 +1698,7 @@
         "가족"
       ],
       "level": "어린이",
-      "priority": 8
+      "priority": 9
     },
     {
       "id": "sprache-en-kids-baby",
@@ -1716,7 +1716,7 @@
         "가족"
       ],
       "level": "어린이",
-      "priority": 8
+      "priority": 9
     },
     {
       "id": "sprache-en-kids-grandfather",
@@ -1734,7 +1734,7 @@
         "가족"
       ],
       "level": "어린이",
-      "priority": 8
+      "priority": 9
     },
     {
       "id": "sprache-en-kids-grandmother",
@@ -1752,7 +1752,7 @@
         "가족"
       ],
       "level": "어린이",
-      "priority": 8
+      "priority": 9
     },
     {
       "id": "sprache-en-kids-family",
@@ -1770,7 +1770,7 @@
         "가족"
       ],
       "level": "어린이",
-      "priority": 8
+      "priority": 9
     },
     {
       "id": "sprache-en-kids-teacher",
@@ -1788,7 +1788,7 @@
         "사람"
       ],
       "level": "어린이",
-      "priority": 2
+      "priority": 3
     },
     {
       "id": "sprache-en-kids-friend",
@@ -1806,7 +1806,7 @@
         "사람"
       ],
       "level": "어린이",
-      "priority": 2
+      "priority": 3
     },
     {
       "id": "sprache-en-kids-police-officer",
@@ -1824,7 +1824,7 @@
         "사람"
       ],
       "level": "어린이",
-      "priority": 2
+      "priority": 3
     },
     {
       "id": "sprache-en-kids-doctor",
@@ -1842,7 +1842,7 @@
         "사람"
       ],
       "level": "어린이",
-      "priority": 2
+      "priority": 3
     },
     {
       "id": "sprache-en-kids-car",
@@ -2042,7 +2042,7 @@
         "자연"
       ],
       "level": "어린이",
-      "priority": 5
+      "priority": 6
     },
     {
       "id": "sprache-en-kids-moon",
@@ -2060,7 +2060,7 @@
         "자연"
       ],
       "level": "어린이",
-      "priority": 5
+      "priority": 6
     },
     {
       "id": "sprache-en-kids-star",
@@ -2078,7 +2078,7 @@
         "자연"
       ],
       "level": "어린이",
-      "priority": 5
+      "priority": 6
     },
     {
       "id": "sprache-en-kids-cloud",
@@ -2096,7 +2096,7 @@
         "자연"
       ],
       "level": "어린이",
-      "priority": 5
+      "priority": 6
     },
     {
       "id": "sprache-en-kids-rain",
@@ -2114,7 +2114,7 @@
         "자연"
       ],
       "level": "어린이",
-      "priority": 5
+      "priority": 6
     },
     {
       "id": "sprache-en-kids-snow",
@@ -2132,7 +2132,7 @@
         "자연"
       ],
       "level": "어린이",
-      "priority": 5
+      "priority": 6
     },
     {
       "id": "sprache-en-kids-rainbow",
@@ -2150,7 +2150,7 @@
         "자연"
       ],
       "level": "어린이",
-      "priority": 5
+      "priority": 6
     },
     {
       "id": "sprache-en-kids-tree",
@@ -2168,7 +2168,7 @@
         "자연"
       ],
       "level": "어린이",
-      "priority": 5
+      "priority": 6
     },
     {
       "id": "sprache-en-kids-flower",
@@ -2186,7 +2186,7 @@
         "자연"
       ],
       "level": "어린이",
-      "priority": 5
+      "priority": 6
     },
     {
       "id": "sprache-en-kids-sea",
@@ -2204,7 +2204,7 @@
         "자연"
       ],
       "level": "어린이",
-      "priority": 5
+      "priority": 6
     },
     {
       "id": "sprache-en-kids-mountain",
@@ -2222,7 +2222,7 @@
         "자연"
       ],
       "level": "어린이",
-      "priority": 5
+      "priority": 6
     },
     {
       "id": "sprache-en-kids-fire",
@@ -2240,7 +2240,7 @@
         "자연"
       ],
       "level": "어린이",
-      "priority": 5
+      "priority": 6
     },
     {
       "id": "sprache-en-kids-wind",
@@ -2258,7 +2258,7 @@
         "자연"
       ],
       "level": "어린이",
-      "priority": 5
+      "priority": 6
     },
     {
       "id": "sprache-en-kids-leaf",
@@ -2276,7 +2276,7 @@
         "자연"
       ],
       "level": "어린이",
-      "priority": 5
+      "priority": 6
     },
     {
       "id": "sprache-en-kids-house",
@@ -2294,7 +2294,7 @@
         "집과 물건"
       ],
       "level": "어린이",
-      "priority": 4
+      "priority": 5
     },
     {
       "id": "sprache-en-kids-door",
@@ -2312,7 +2312,7 @@
         "집과 물건"
       ],
       "level": "어린이",
-      "priority": 4
+      "priority": 5
     },
     {
       "id": "sprache-en-kids-bed",
@@ -2330,7 +2330,7 @@
         "집과 물건"
       ],
       "level": "어린이",
-      "priority": 4
+      "priority": 5
     },
     {
       "id": "sprache-en-kids-chair",
@@ -2348,7 +2348,7 @@
         "집과 물건"
       ],
       "level": "어린이",
-      "priority": 4
+      "priority": 5
     },
     {
       "id": "sprache-en-kids-tv",
@@ -2366,7 +2366,7 @@
         "집과 물건"
       ],
       "level": "어린이",
-      "priority": 4
+      "priority": 5
     },
     {
       "id": "sprache-en-kids-phone",
@@ -2386,7 +2386,7 @@
         "집과 물건"
       ],
       "level": "어린이",
-      "priority": 4
+      "priority": 5
     },
     {
       "id": "sprache-en-kids-clock",
@@ -2404,7 +2404,7 @@
         "집과 물건"
       ],
       "level": "어린이",
-      "priority": 4
+      "priority": 5
     },
     {
       "id": "sprache-en-kids-key",
@@ -2422,7 +2422,7 @@
         "집과 물건"
       ],
       "level": "어린이",
-      "priority": 4
+      "priority": 5
     },
     {
       "id": "sprache-en-kids-umbrella",
@@ -2440,7 +2440,7 @@
         "집과 물건"
       ],
       "level": "어린이",
-      "priority": 4
+      "priority": 5
     },
     {
       "id": "sprache-en-kids-teddy-bear",
@@ -2458,7 +2458,7 @@
         "장난감"
       ],
       "level": "어린이",
-      "priority": 6
+      "priority": 7
     },
     {
       "id": "sprache-en-kids-ball",
@@ -2476,7 +2476,7 @@
         "장난감"
       ],
       "level": "어린이",
-      "priority": 6
+      "priority": 7
     },
     {
       "id": "sprache-en-kids-balloon",
@@ -2494,7 +2494,7 @@
         "장난감"
       ],
       "level": "어린이",
-      "priority": 6
+      "priority": 7
     },
     {
       "id": "sprache-en-kids-puzzle",
@@ -2512,7 +2512,7 @@
         "장난감"
       ],
       "level": "어린이",
-      "priority": 6
+      "priority": 7
     },
     {
       "id": "sprache-en-kids-gift",
@@ -2530,7 +2530,7 @@
         "장난감"
       ],
       "level": "어린이",
-      "priority": 6
+      "priority": 7
     },
     {
       "id": "sprache-en-kids-drum",
@@ -2548,7 +2548,7 @@
         "장난감"
       ],
       "level": "어린이",
-      "priority": 6
+      "priority": 7
     },
     {
       "id": "sprache-en-kids-book",
@@ -2566,7 +2566,7 @@
         "학교"
       ],
       "level": "어린이",
-      "priority": 4
+      "priority": 5
     },
     {
       "id": "sprache-en-kids-pencil",
@@ -2584,7 +2584,7 @@
         "학교"
       ],
       "level": "어린이",
-      "priority": 4
+      "priority": 5
     },
     {
       "id": "sprache-en-kids-crayon",
@@ -2602,7 +2602,7 @@
         "학교"
       ],
       "level": "어린이",
-      "priority": 4
+      "priority": 5
     },
     {
       "id": "sprache-en-kids-scissors",
@@ -2620,7 +2620,7 @@
         "학교"
       ],
       "level": "어린이",
-      "priority": 4
+      "priority": 5
     },
     {
       "id": "sprache-en-kids-bag",
@@ -2638,7 +2638,7 @@
         "학교"
       ],
       "level": "어린이",
-      "priority": 4
+      "priority": 5
     },
     {
       "id": "sprache-en-kids-ruler",
@@ -2656,7 +2656,7 @@
         "학교"
       ],
       "level": "어린이",
-      "priority": 4
+      "priority": 5
     },
     {
       "id": "sprache-en-kids-school",
@@ -2674,7 +2674,7 @@
         "학교"
       ],
       "level": "어린이",
-      "priority": 4
+      "priority": 5
     },
     {
       "id": "sprache-en-kids-note",
@@ -2694,7 +2694,7 @@
         "학교"
       ],
       "level": "어린이",
-      "priority": 4
+      "priority": 5
     },
     {
       "id": "sprache-en-kids-shirt",
@@ -2714,7 +2714,7 @@
         "옷"
       ],
       "level": "어린이",
-      "priority": 5
+      "priority": 6
     },
     {
       "id": "sprache-en-kids-pants",
@@ -2732,7 +2732,7 @@
         "옷"
       ],
       "level": "어린이",
-      "priority": 5
+      "priority": 6
     },
     {
       "id": "sprache-en-kids-dress",
@@ -2750,7 +2750,7 @@
         "옷"
       ],
       "level": "어린이",
-      "priority": 5
+      "priority": 6
     },
     {
       "id": "sprache-en-kids-cap",
@@ -2768,7 +2768,7 @@
         "옷"
       ],
       "level": "어린이",
-      "priority": 5
+      "priority": 6
     },
     {
       "id": "sprache-en-kids-socks",
@@ -2786,7 +2786,7 @@
         "옷"
       ],
       "level": "어린이",
-      "priority": 5
+      "priority": 6
     },
     {
       "id": "sprache-en-kids-shoes",
@@ -2804,7 +2804,7 @@
         "옷"
       ],
       "level": "어린이",
-      "priority": 5
+      "priority": 6
     },
     {
       "id": "sprache-en-kids-gloves",
@@ -2822,7 +2822,7 @@
         "옷"
       ],
       "level": "어린이",
-      "priority": 5
+      "priority": 6
     },
     {
       "id": "sprache-en-kids-glasses",
@@ -2840,7 +2840,7 @@
         "옷"
       ],
       "level": "어린이",
-      "priority": 5
+      "priority": 6
     },
     {
       "id": "sprache-en-kids-run",
@@ -2858,7 +2858,7 @@
         "동작"
       ],
       "level": "어린이",
-      "priority": 3
+      "priority": 4
     },
     {
       "id": "sprache-en-kids-walk",
@@ -2876,7 +2876,7 @@
         "동작"
       ],
       "level": "어린이",
-      "priority": 3
+      "priority": 4
     },
     {
       "id": "sprache-en-kids-swim",
@@ -2894,7 +2894,7 @@
         "동작"
       ],
       "level": "어린이",
-      "priority": 3
+      "priority": 4
     },
     {
       "id": "sprache-en-kids-dance",
@@ -2912,7 +2912,7 @@
         "동작"
       ],
       "level": "어린이",
-      "priority": 3
+      "priority": 4
     },
     {
       "id": "sprache-en-kids-sing",
@@ -2930,7 +2930,7 @@
         "동작"
       ],
       "level": "어린이",
-      "priority": 3
+      "priority": 4
     },
     {
       "id": "sprache-en-kids-sleep",
@@ -2948,7 +2948,7 @@
         "동작"
       ],
       "level": "어린이",
-      "priority": 3
+      "priority": 4
     },
     {
       "id": "sprache-en-kids-eat",
@@ -2966,7 +2966,7 @@
         "동작"
       ],
       "level": "어린이",
-      "priority": 3
+      "priority": 4
     },
     {
       "id": "sprache-en-kids-drink",
@@ -2984,7 +2984,7 @@
         "동작"
       ],
       "level": "어린이",
-      "priority": 3
+      "priority": 4
     },
     {
       "id": "sprache-en-kids-read",
@@ -3002,7 +3002,7 @@
         "동작"
       ],
       "level": "어린이",
-      "priority": 3
+      "priority": 4
     },
     {
       "id": "sprache-en-kids-write",
@@ -3020,7 +3020,7 @@
         "동작"
       ],
       "level": "어린이",
-      "priority": 3
+      "priority": 4
     },
     {
       "id": "sprache-en-kids-draw",
@@ -3038,7 +3038,7 @@
         "동작"
       ],
       "level": "어린이",
-      "priority": 3
+      "priority": 4
     },
     {
       "id": "sprache-en-kids-clap",
@@ -3056,7 +3056,7 @@
         "동작"
       ],
       "level": "어린이",
-      "priority": 3
+      "priority": 4
     },
     {
       "id": "sprache-en-kids-clean",
@@ -3074,7 +3074,7 @@
         "동작"
       ],
       "level": "어린이",
-      "priority": 3
+      "priority": 4
     },
     {
       "id": "sprache-en-kids-happy",
@@ -3094,7 +3094,7 @@
         "기분"
       ],
       "level": "어린이",
-      "priority": 3
+      "priority": 4
     },
     {
       "id": "sprache-en-kids-sad",
@@ -3112,7 +3112,7 @@
         "기분"
       ],
       "level": "어린이",
-      "priority": 3
+      "priority": 4
     },
     {
       "id": "sprache-en-kids-angry",
@@ -3130,7 +3130,7 @@
         "기분"
       ],
       "level": "어린이",
-      "priority": 3
+      "priority": 4
     },
     {
       "id": "sprache-en-kids-scared",
@@ -3150,7 +3150,7 @@
         "기분"
       ],
       "level": "어린이",
-      "priority": 3
+      "priority": 4
     },
     {
       "id": "sprache-en-kids-sleepy",
@@ -3168,7 +3168,7 @@
         "기분"
       ],
       "level": "어린이",
-      "priority": 3
+      "priority": 4
     },
     {
       "id": "sprache-en-kids-sick",
@@ -3186,7 +3186,7 @@
         "기분"
       ],
       "level": "어린이",
-      "priority": 3
+      "priority": 4
     },
     {
       "id": "sprache-en-kids-hungry",
@@ -3204,7 +3204,7 @@
         "기분"
       ],
       "level": "어린이",
-      "priority": 3
+      "priority": 4
     },
     {
       "id": "sprache-en-kids-surprised",
@@ -3222,7 +3222,7 @@
         "기분"
       ],
       "level": "어린이",
-      "priority": 3
+      "priority": 4
     },
     {
       "id": "sprache-en-kids-hot",
@@ -3242,7 +3242,7 @@
         "기분"
       ],
       "level": "어린이",
-      "priority": 3
+      "priority": 4
     },
     {
       "id": "sprache-en-kids-cold",
@@ -3262,7 +3262,7 @@
         "기분"
       ],
       "level": "어린이",
-      "priority": 3
+      "priority": 4
     },
     {
       "id": "sprache-en-kids-up",
@@ -3280,7 +3280,7 @@
         "방향"
       ],
       "level": "어린이",
-      "priority": 2
+      "priority": 3
     },
     {
       "id": "sprache-en-kids-down",
@@ -3298,7 +3298,7 @@
         "방향"
       ],
       "level": "어린이",
-      "priority": 2
+      "priority": 3
     },
     {
       "id": "sprache-en-kids-left",
@@ -3316,7 +3316,7 @@
         "방향"
       ],
       "level": "어린이",
-      "priority": 2
+      "priority": 3
     },
     {
       "id": "sprache-en-kids-right",
@@ -3334,7 +3334,7 @@
         "방향"
       ],
       "level": "어린이",
-      "priority": 2
+      "priority": 3
     },
     {
       "id": "sprache-en-kids-circle",
@@ -3354,7 +3354,7 @@
         "모양"
       ],
       "level": "어린이",
-      "priority": 1
+      "priority": 2
     },
     {
       "id": "sprache-en-kids-triangle",
@@ -3374,7 +3374,7 @@
         "모양"
       ],
       "level": "어린이",
-      "priority": 1
+      "priority": 2
     },
     {
       "id": "sprache-en-kids-square",
@@ -3394,7 +3394,7 @@
         "모양"
       ],
       "level": "어린이",
-      "priority": 1
+      "priority": 2
     },
     {
       "id": "sprache-en-kids-heart",
@@ -3414,7 +3414,2881 @@
         "모양"
       ],
       "level": "어린이",
+      "priority": 2
+    },
+    {
+      "id": "sprache-en-kids-wolf",
+      "type": "word",
+      "language": "en",
+      "term": "wolf",
+      "meaning": "늑대",
+      "accepted_answers": [
+        "늑대"
+      ],
+      "emoji": "🐺",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "동물"
+      ],
+      "level": "어린이",
+      "priority": 10
+    },
+    {
+      "id": "sprache-en-kids-deer",
+      "type": "word",
+      "language": "en",
+      "term": "deer",
+      "meaning": "사슴",
+      "accepted_answers": [
+        "사슴"
+      ],
+      "emoji": "🦌",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "동물"
+      ],
+      "level": "어린이",
+      "priority": 10
+    },
+    {
+      "id": "sprache-en-kids-squirrel",
+      "type": "word",
+      "language": "en",
+      "term": "squirrel",
+      "meaning": "다람쥐",
+      "accepted_answers": [
+        "다람쥐"
+      ],
+      "emoji": "🐿️",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "동물"
+      ],
+      "level": "어린이",
+      "priority": 10
+    },
+    {
+      "id": "sprache-en-kids-hedgehog",
+      "type": "word",
+      "language": "en",
+      "term": "hedgehog",
+      "meaning": "고슴도치",
+      "accepted_answers": [
+        "고슴도치"
+      ],
+      "emoji": "🦔",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "동물"
+      ],
+      "level": "어린이",
+      "priority": 10
+    },
+    {
+      "id": "sprache-en-kids-zebra",
+      "type": "word",
+      "language": "en",
+      "term": "zebra",
+      "meaning": "얼룩말",
+      "accepted_answers": [
+        "얼룩말"
+      ],
+      "emoji": "🦓",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "동물"
+      ],
+      "level": "어린이",
+      "priority": 10
+    },
+    {
+      "id": "sprache-en-kids-hippo",
+      "type": "word",
+      "language": "en",
+      "term": "hippo",
+      "meaning": "하마",
+      "accepted_answers": [
+        "하마"
+      ],
+      "emoji": "🦛",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "동물"
+      ],
+      "level": "어린이",
+      "priority": 10
+    },
+    {
+      "id": "sprache-en-kids-rhino",
+      "type": "word",
+      "language": "en",
+      "term": "rhino",
+      "meaning": "코뿔소",
+      "accepted_answers": [
+        "코뿔소"
+      ],
+      "emoji": "🦏",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "동물"
+      ],
+      "level": "어린이",
+      "priority": 10
+    },
+    {
+      "id": "sprache-en-kids-crocodile",
+      "type": "word",
+      "language": "en",
+      "term": "crocodile",
+      "meaning": "악어",
+      "accepted_answers": [
+        "악어"
+      ],
+      "emoji": "🐊",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "동물"
+      ],
+      "level": "어린이",
+      "priority": 10
+    },
+    {
+      "id": "sprache-en-kids-eagle",
+      "type": "word",
+      "language": "en",
+      "term": "eagle",
+      "meaning": "독수리",
+      "accepted_answers": [
+        "독수리"
+      ],
+      "emoji": "🦅",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "동물"
+      ],
+      "level": "어린이",
+      "priority": 10
+    },
+    {
+      "id": "sprache-en-kids-owl",
+      "type": "word",
+      "language": "en",
+      "term": "owl",
+      "meaning": "부엉이",
+      "accepted_answers": [
+        "부엉이"
+      ],
+      "emoji": "🦉",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "동물"
+      ],
+      "level": "어린이",
+      "priority": 10
+    },
+    {
+      "id": "sprache-en-kids-snail",
+      "type": "word",
+      "language": "en",
+      "term": "snail",
+      "meaning": "달팽이",
+      "accepted_answers": [
+        "달팽이"
+      ],
+      "emoji": "🐌",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "동물"
+      ],
+      "level": "어린이",
+      "priority": 10
+    },
+    {
+      "id": "sprache-en-kids-spider",
+      "type": "word",
+      "language": "en",
+      "term": "spider",
+      "meaning": "거미",
+      "accepted_answers": [
+        "거미"
+      ],
+      "emoji": "🕷️",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "동물"
+      ],
+      "level": "어린이",
+      "priority": 10
+    },
+    {
+      "id": "sprache-en-kids-crab",
+      "type": "word",
+      "language": "en",
+      "term": "crab",
+      "meaning": "게",
+      "accepted_answers": [
+        "게"
+      ],
+      "emoji": "🦀",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "동물"
+      ],
+      "level": "어린이",
+      "priority": 10
+    },
+    {
+      "id": "sprache-en-kids-parrot",
+      "type": "word",
+      "language": "en",
+      "term": "parrot",
+      "meaning": "앵무새",
+      "accepted_answers": [
+        "앵무새"
+      ],
+      "emoji": "🦜",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "동물"
+      ],
+      "level": "어린이",
+      "priority": 10
+    },
+    {
+      "id": "sprache-en-kids-goat",
+      "type": "word",
+      "language": "en",
+      "term": "goat",
+      "meaning": "염소",
+      "accepted_answers": [
+        "염소"
+      ],
+      "emoji": "🐐",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "동물"
+      ],
+      "level": "어린이",
+      "priority": 10
+    },
+    {
+      "id": "sprache-en-kids-camel",
+      "type": "word",
+      "language": "en",
+      "term": "camel",
+      "meaning": "낙타",
+      "accepted_answers": [
+        "낙타"
+      ],
+      "emoji": "🐫",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "동물"
+      ],
+      "level": "어린이",
+      "priority": 10
+    },
+    {
+      "id": "sprache-en-kids-ladybug",
+      "type": "word",
+      "language": "en",
+      "term": "ladybug",
+      "meaning": "무당벌레",
+      "accepted_answers": [
+        "무당벌레"
+      ],
+      "emoji": "🐞",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "동물"
+      ],
+      "level": "어린이",
+      "priority": 10
+    },
+    {
+      "id": "sprache-en-kids-flamingo",
+      "type": "word",
+      "language": "en",
+      "term": "flamingo",
+      "meaning": "홍학",
+      "accepted_answers": [
+        "홍학"
+      ],
+      "emoji": "🦩",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "동물"
+      ],
+      "level": "어린이",
+      "priority": 10
+    },
+    {
+      "id": "sprache-en-kids-kiwi",
+      "type": "word",
+      "language": "en",
+      "term": "kiwi",
+      "meaning": "키위",
+      "accepted_answers": [
+        "키위"
+      ],
+      "emoji": "🥝",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "과일"
+      ],
+      "level": "어린이",
+      "priority": 10
+    },
+    {
+      "id": "sprache-en-kids-mango",
+      "type": "word",
+      "language": "en",
+      "term": "mango",
+      "meaning": "망고",
+      "accepted_answers": [
+        "망고"
+      ],
+      "emoji": "🥭",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "과일"
+      ],
+      "level": "어린이",
+      "priority": 10
+    },
+    {
+      "id": "sprache-en-kids-melon",
+      "type": "word",
+      "language": "en",
+      "term": "melon",
+      "meaning": "멜론",
+      "accepted_answers": [
+        "멜론"
+      ],
+      "emoji": "🍈",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "과일"
+      ],
+      "level": "어린이",
+      "priority": 10
+    },
+    {
+      "id": "sprache-en-kids-coconut",
+      "type": "word",
+      "language": "en",
+      "term": "coconut",
+      "meaning": "코코넛",
+      "accepted_answers": [
+        "코코넛"
+      ],
+      "emoji": "🥥",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "과일"
+      ],
+      "level": "어린이",
+      "priority": 10
+    },
+    {
+      "id": "sprache-en-kids-avocado",
+      "type": "word",
+      "language": "en",
+      "term": "avocado",
+      "meaning": "아보카도",
+      "accepted_answers": [
+        "아보카도"
+      ],
+      "emoji": "🥑",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "과일"
+      ],
+      "level": "어린이",
+      "priority": 10
+    },
+    {
+      "id": "sprache-en-kids-eggplant",
+      "type": "word",
+      "language": "en",
+      "term": "eggplant",
+      "meaning": "가지",
+      "accepted_answers": [
+        "가지"
+      ],
+      "emoji": "🍆",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "음식"
+      ],
+      "level": "어린이",
+      "priority": 8
+    },
+    {
+      "id": "sprache-en-kids-broccoli",
+      "type": "word",
+      "language": "en",
+      "term": "broccoli",
+      "meaning": "브로콜리",
+      "accepted_answers": [
+        "브로콜리"
+      ],
+      "emoji": "🥦",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "음식"
+      ],
+      "level": "어린이",
+      "priority": 8
+    },
+    {
+      "id": "sprache-en-kids-cucumber",
+      "type": "word",
+      "language": "en",
+      "term": "cucumber",
+      "meaning": "오이",
+      "accepted_answers": [
+        "오이"
+      ],
+      "emoji": "🥒",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "음식"
+      ],
+      "level": "어린이",
+      "priority": 8
+    },
+    {
+      "id": "sprache-en-kids-pepper",
+      "type": "word",
+      "language": "en",
+      "term": "pepper",
+      "meaning": "고추",
+      "accepted_answers": [
+        "고추"
+      ],
+      "emoji": "🌶️",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "음식"
+      ],
+      "level": "어린이",
+      "priority": 8
+    },
+    {
+      "id": "sprache-en-kids-onion",
+      "type": "word",
+      "language": "en",
+      "term": "onion",
+      "meaning": "양파",
+      "accepted_answers": [
+        "양파"
+      ],
+      "emoji": "🧅",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "음식"
+      ],
+      "level": "어린이",
+      "priority": 8
+    },
+    {
+      "id": "sprache-en-kids-mushroom",
+      "type": "word",
+      "language": "en",
+      "term": "mushroom",
+      "meaning": "버섯",
+      "accepted_answers": [
+        "버섯"
+      ],
+      "emoji": "🍄",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "음식"
+      ],
+      "level": "어린이",
+      "priority": 8
+    },
+    {
+      "id": "sprache-en-kids-peanut",
+      "type": "word",
+      "language": "en",
+      "term": "peanut",
+      "meaning": "땅콩",
+      "accepted_answers": [
+        "땅콩"
+      ],
+      "emoji": "🥜",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "음식"
+      ],
+      "level": "어린이",
+      "priority": 8
+    },
+    {
+      "id": "sprache-en-kids-honey",
+      "type": "word",
+      "language": "en",
+      "term": "honey",
+      "meaning": "꿀",
+      "accepted_answers": [
+        "꿀"
+      ],
+      "emoji": "🍯",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "음식"
+      ],
+      "level": "어린이",
+      "priority": 8
+    },
+    {
+      "id": "sprache-en-kids-pancake",
+      "type": "word",
+      "language": "en",
+      "term": "pancake",
+      "meaning": "팬케이크",
+      "accepted_answers": [
+        "팬케이크"
+      ],
+      "emoji": "🥞",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "음식"
+      ],
+      "level": "어린이",
+      "priority": 8
+    },
+    {
+      "id": "sprache-en-kids-french-fries",
+      "type": "word",
+      "language": "en",
+      "term": "French fries",
+      "meaning": "감자튀김",
+      "accepted_answers": [
+        "감자튀김"
+      ],
+      "emoji": "🍟",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "음식"
+      ],
+      "level": "어린이",
+      "priority": 8
+    },
+    {
+      "id": "sprache-en-kids-hot-dog",
+      "type": "word",
+      "language": "en",
+      "term": "hot dog",
+      "meaning": "핫도그",
+      "accepted_answers": [
+        "핫도그"
+      ],
+      "emoji": "🌭",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "음식"
+      ],
+      "level": "어린이",
+      "priority": 8
+    },
+    {
+      "id": "sprache-en-kids-sandwich",
+      "type": "word",
+      "language": "en",
+      "term": "sandwich",
+      "meaning": "샌드위치",
+      "accepted_answers": [
+        "샌드위치"
+      ],
+      "emoji": "🥪",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "음식"
+      ],
+      "level": "어린이",
+      "priority": 8
+    },
+    {
+      "id": "sprache-en-kids-sushi",
+      "type": "word",
+      "language": "en",
+      "term": "sushi",
+      "meaning": "초밥",
+      "accepted_answers": [
+        "초밥"
+      ],
+      "emoji": "🍣",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "음식"
+      ],
+      "level": "어린이",
+      "priority": 8
+    },
+    {
+      "id": "sprache-en-kids-rice-ball",
+      "type": "word",
+      "language": "en",
+      "term": "rice ball",
+      "meaning": "주먹밥",
+      "accepted_answers": [
+        "주먹밥"
+      ],
+      "emoji": "🍙",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "음식"
+      ],
+      "level": "어린이",
+      "priority": 8
+    },
+    {
+      "id": "sprache-en-kids-soup",
+      "type": "word",
+      "language": "en",
+      "term": "soup",
+      "meaning": "국, 수프",
+      "accepted_answers": [
+        "국, 수프",
+        "국",
+        "수프"
+      ],
+      "emoji": "🍲",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "음식"
+      ],
+      "level": "어린이",
+      "priority": 8
+    },
+    {
+      "id": "sprache-en-kids-salad",
+      "type": "word",
+      "language": "en",
+      "term": "salad",
+      "meaning": "샐러드",
+      "accepted_answers": [
+        "샐러드"
+      ],
+      "emoji": "🥗",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "음식"
+      ],
+      "level": "어린이",
+      "priority": 8
+    },
+    {
+      "id": "sprache-en-kids-popcorn",
+      "type": "word",
+      "language": "en",
+      "term": "popcorn",
+      "meaning": "팝콘",
+      "accepted_answers": [
+        "팝콘"
+      ],
+      "emoji": "🍿",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "음식"
+      ],
+      "level": "어린이",
+      "priority": 8
+    },
+    {
+      "id": "sprache-en-kids-donut",
+      "type": "word",
+      "language": "en",
+      "term": "donut",
+      "meaning": "도넛",
+      "accepted_answers": [
+        "도넛"
+      ],
+      "emoji": "🍩",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "음식"
+      ],
+      "level": "어린이",
+      "priority": 8
+    },
+    {
+      "id": "sprache-en-kids-cupcake",
+      "type": "word",
+      "language": "en",
+      "term": "cupcake",
+      "meaning": "컵케이크",
+      "accepted_answers": [
+        "컵케이크"
+      ],
+      "emoji": "🧁",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "음식"
+      ],
+      "level": "어린이",
+      "priority": 8
+    },
+    {
+      "id": "sprache-en-kids-tea",
+      "type": "word",
+      "language": "en",
+      "term": "tea",
+      "meaning": "차",
+      "accepted_answers": [
+        "차"
+      ],
+      "emoji": "🍵",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "음식"
+      ],
+      "level": "어린이",
+      "priority": 8
+    },
+    {
+      "id": "sprache-en-kids-salt",
+      "type": "word",
+      "language": "en",
+      "term": "salt",
+      "meaning": "소금",
+      "accepted_answers": [
+        "소금"
+      ],
+      "emoji": "🧂",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "음식"
+      ],
+      "level": "어린이",
+      "priority": 8
+    },
+    {
+      "id": "sprache-en-kids-hair",
+      "type": "word",
+      "language": "en",
+      "term": "hair",
+      "meaning": "머리카락",
+      "accepted_answers": [
+        "머리카락"
+      ],
+      "emoji": "💇",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "몸"
+      ],
+      "level": "어린이",
+      "priority": 8
+    },
+    {
+      "id": "sprache-en-kids-tongue",
+      "type": "word",
+      "language": "en",
+      "term": "tongue",
+      "meaning": "혀",
+      "accepted_answers": [
+        "혀"
+      ],
+      "emoji": "👅",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "몸"
+      ],
+      "level": "어린이",
+      "priority": 8
+    },
+    {
+      "id": "sprache-en-kids-bone",
+      "type": "word",
+      "language": "en",
+      "term": "bone",
+      "meaning": "뼈",
+      "accepted_answers": [
+        "뼈"
+      ],
+      "emoji": "🦴",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "몸"
+      ],
+      "level": "어린이",
+      "priority": 8
+    },
+    {
+      "id": "sprache-en-kids-finger",
+      "type": "word",
+      "language": "en",
+      "term": "finger",
+      "meaning": "손가락",
+      "accepted_answers": [
+        "손가락"
+      ],
+      "emoji": "👆",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "몸"
+      ],
+      "level": "어린이",
+      "priority": 8
+    },
+    {
+      "id": "sprache-en-kids-cook",
+      "type": "word",
+      "language": "en",
+      "term": "cook",
+      "meaning": "요리사",
+      "accepted_answers": [
+        "요리사"
+      ],
+      "emoji": "👩‍🍳",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "사람"
+      ],
+      "level": "어린이",
+      "priority": 3
+    },
+    {
+      "id": "sprache-en-kids-firefighter",
+      "type": "word",
+      "language": "en",
+      "term": "firefighter",
+      "meaning": "소방관",
+      "accepted_answers": [
+        "소방관"
+      ],
+      "emoji": "👨‍🚒",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "사람"
+      ],
+      "level": "어린이",
+      "priority": 3
+    },
+    {
+      "id": "sprache-en-kids-farmer",
+      "type": "word",
+      "language": "en",
+      "term": "farmer",
+      "meaning": "농부",
+      "accepted_answers": [
+        "농부"
+      ],
+      "emoji": "👩‍🌾",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "사람"
+      ],
+      "level": "어린이",
+      "priority": 3
+    },
+    {
+      "id": "sprache-en-kids-scientist",
+      "type": "word",
+      "language": "en",
+      "term": "scientist",
+      "meaning": "과학자",
+      "accepted_answers": [
+        "과학자"
+      ],
+      "emoji": "👨‍🔬",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "사람"
+      ],
+      "level": "어린이",
+      "priority": 3
+    },
+    {
+      "id": "sprache-en-kids-artist",
+      "type": "word",
+      "language": "en",
+      "term": "artist",
+      "meaning": "화가, 예술가",
+      "accepted_answers": [
+        "화가, 예술가",
+        "화가",
+        "예술가"
+      ],
+      "emoji": "👩‍🎨",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "사람"
+      ],
+      "level": "어린이",
+      "priority": 3
+    },
+    {
+      "id": "sprache-en-kids-pilot",
+      "type": "word",
+      "language": "en",
+      "term": "pilot",
+      "meaning": "조종사",
+      "accepted_answers": [
+        "조종사"
+      ],
+      "emoji": "👨‍✈️",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "사람"
+      ],
+      "level": "어린이",
+      "priority": 3
+    },
+    {
+      "id": "sprache-en-kids-astronaut",
+      "type": "word",
+      "language": "en",
+      "term": "astronaut",
+      "meaning": "우주 비행사",
+      "accepted_answers": [
+        "우주 비행사"
+      ],
+      "emoji": "👩‍🚀",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "사람"
+      ],
+      "level": "어린이",
+      "priority": 3
+    },
+    {
+      "id": "sprache-en-kids-prince",
+      "type": "word",
+      "language": "en",
+      "term": "prince",
+      "meaning": "왕자",
+      "accepted_answers": [
+        "왕자"
+      ],
+      "emoji": "🤴",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "사람"
+      ],
+      "level": "어린이",
+      "priority": 3
+    },
+    {
+      "id": "sprache-en-kids-princess",
+      "type": "word",
+      "language": "en",
+      "term": "princess",
+      "meaning": "공주",
+      "accepted_answers": [
+        "공주"
+      ],
+      "emoji": "👸",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "사람"
+      ],
+      "level": "어린이",
+      "priority": 3
+    },
+    {
+      "id": "sprache-en-kids-king",
+      "type": "word",
+      "language": "en",
+      "term": "king",
+      "meaning": "왕",
+      "accepted_answers": [
+        "왕"
+      ],
+      "emoji": "👑",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "사람"
+      ],
+      "level": "어린이",
+      "priority": 3
+    },
+    {
+      "id": "sprache-en-kids-wizard",
+      "type": "word",
+      "language": "en",
+      "term": "wizard",
+      "meaning": "마법사",
+      "accepted_answers": [
+        "마법사"
+      ],
+      "emoji": "🧙",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "사람"
+      ],
+      "level": "어린이",
+      "priority": 3
+    },
+    {
+      "id": "sprache-en-kids-clown",
+      "type": "word",
+      "language": "en",
+      "term": "clown",
+      "meaning": "광대",
+      "accepted_answers": [
+        "광대"
+      ],
+      "emoji": "🤡",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "사람"
+      ],
+      "level": "어린이",
+      "priority": 3
+    },
+    {
+      "id": "sprache-en-kids-hospital",
+      "type": "word",
+      "language": "en",
+      "term": "hospital",
+      "meaning": "병원",
+      "accepted_answers": [
+        "병원"
+      ],
+      "emoji": "🏥",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "장소"
+      ],
+      "level": "어린이",
+      "priority": 2
+    },
+    {
+      "id": "sprache-en-kids-bank",
+      "type": "word",
+      "language": "en",
+      "term": "bank",
+      "meaning": "은행",
+      "accepted_answers": [
+        "은행"
+      ],
+      "emoji": "🏦",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "장소"
+      ],
+      "level": "어린이",
+      "priority": 2
+    },
+    {
+      "id": "sprache-en-kids-store",
+      "type": "word",
+      "language": "en",
+      "term": "store",
+      "meaning": "가게",
+      "accepted_answers": [
+        "가게"
+      ],
+      "emoji": "🏪",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "장소"
+      ],
+      "level": "어린이",
+      "priority": 2
+    },
+    {
+      "id": "sprache-en-kids-castle",
+      "type": "word",
+      "language": "en",
+      "term": "castle",
+      "meaning": "성",
+      "accepted_answers": [
+        "성"
+      ],
+      "emoji": "🏰",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "장소"
+      ],
+      "level": "어린이",
+      "priority": 2
+    },
+    {
+      "id": "sprache-en-kids-park",
+      "type": "word",
+      "language": "en",
+      "term": "park",
+      "meaning": "공원",
+      "accepted_answers": [
+        "공원"
+      ],
+      "emoji": "🏞️",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "장소"
+      ],
+      "level": "어린이",
+      "priority": 2
+    },
+    {
+      "id": "sprache-en-kids-beach",
+      "type": "word",
+      "language": "en",
+      "term": "beach",
+      "meaning": "해변",
+      "accepted_answers": [
+        "해변"
+      ],
+      "emoji": "🏖️",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "장소"
+      ],
+      "level": "어린이",
+      "priority": 2
+    },
+    {
+      "id": "sprache-en-kids-museum",
+      "type": "word",
+      "language": "en",
+      "term": "museum",
+      "meaning": "박물관",
+      "accepted_answers": [
+        "박물관"
+      ],
+      "emoji": "🏛️",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "장소"
+      ],
+      "level": "어린이",
+      "priority": 2
+    },
+    {
+      "id": "sprache-en-kids-church",
+      "type": "word",
+      "language": "en",
+      "term": "church",
+      "meaning": "교회",
+      "accepted_answers": [
+        "교회"
+      ],
+      "emoji": "⛪",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "장소"
+      ],
+      "level": "어린이",
+      "priority": 2
+    },
+    {
+      "id": "sprache-en-kids-tower",
+      "type": "word",
+      "language": "en",
+      "term": "tower",
+      "meaning": "탑",
+      "accepted_answers": [
+        "탑"
+      ],
+      "emoji": "🗼",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "장소"
+      ],
+      "level": "어린이",
+      "priority": 2
+    },
+    {
+      "id": "sprache-en-kids-bridge",
+      "type": "word",
+      "language": "en",
+      "term": "bridge",
+      "meaning": "다리",
+      "accepted_answers": [
+        "다리"
+      ],
+      "emoji": "🌉",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "장소"
+      ],
+      "level": "어린이",
+      "priority": 2
+    },
+    {
+      "id": "sprache-en-kids-city",
+      "type": "word",
+      "language": "en",
+      "term": "city",
+      "meaning": "도시",
+      "accepted_answers": [
+        "도시"
+      ],
+      "emoji": "🏙️",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "장소"
+      ],
+      "level": "어린이",
+      "priority": 2
+    },
+    {
+      "id": "sprache-en-kids-island",
+      "type": "word",
+      "language": "en",
+      "term": "island",
+      "meaning": "섬",
+      "accepted_answers": [
+        "섬"
+      ],
+      "emoji": "🏝️",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "장소"
+      ],
+      "level": "어린이",
+      "priority": 2
+    },
+    {
+      "id": "sprache-en-kids-volcano",
+      "type": "word",
+      "language": "en",
+      "term": "volcano",
+      "meaning": "화산",
+      "accepted_answers": [
+        "화산"
+      ],
+      "emoji": "🌋",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "장소"
+      ],
+      "level": "어린이",
+      "priority": 2
+    },
+    {
+      "id": "sprache-en-kids-desert",
+      "type": "word",
+      "language": "en",
+      "term": "desert",
+      "meaning": "사막",
+      "accepted_answers": [
+        "사막"
+      ],
+      "emoji": "🏜️",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "장소"
+      ],
+      "level": "어린이",
+      "priority": 2
+    },
+    {
+      "id": "sprache-en-kids-forest",
+      "type": "word",
+      "language": "en",
+      "term": "forest",
+      "meaning": "숲",
+      "accepted_answers": [
+        "숲"
+      ],
+      "emoji": "🌲",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "장소"
+      ],
+      "level": "어린이",
+      "priority": 2
+    },
+    {
+      "id": "sprache-en-kids-scooter",
+      "type": "word",
+      "language": "en",
+      "term": "scooter",
+      "meaning": "스쿠터",
+      "accepted_answers": [
+        "스쿠터"
+      ],
+      "emoji": "🛵",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "탈것"
+      ],
+      "level": "어린이",
+      "priority": 7
+    },
+    {
+      "id": "sprache-en-kids-ambulance",
+      "type": "word",
+      "language": "en",
+      "term": "ambulance",
+      "meaning": "구급차",
+      "accepted_answers": [
+        "구급차"
+      ],
+      "emoji": "🚑",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "탈것"
+      ],
+      "level": "어린이",
+      "priority": 7
+    },
+    {
+      "id": "sprache-en-kids-tractor",
+      "type": "word",
+      "language": "en",
+      "term": "tractor",
+      "meaning": "트랙터",
+      "accepted_answers": [
+        "트랙터"
+      ],
+      "emoji": "🚜",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "탈것"
+      ],
+      "level": "어린이",
+      "priority": 7
+    },
+    {
+      "id": "sprache-en-kids-boat",
+      "type": "word",
+      "language": "en",
+      "term": "boat",
+      "meaning": "보트",
+      "accepted_answers": [
+        "보트"
+      ],
+      "emoji": "🚤",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "탈것"
+      ],
+      "level": "어린이",
+      "priority": 7
+    },
+    {
+      "id": "sprache-en-kids-ufo",
+      "type": "word",
+      "language": "en",
+      "term": "UFO",
+      "meaning": "유에프오, 비행접시",
+      "accepted_answers": [
+        "유에프오, 비행접시",
+        "유에프오",
+        "비행접시"
+      ],
+      "emoji": "🛸",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "탈것"
+      ],
+      "level": "어린이",
+      "priority": 7
+    },
+    {
+      "id": "sprache-en-kids-police-car",
+      "type": "word",
+      "language": "en",
+      "term": "police car",
+      "meaning": "경찰차",
+      "accepted_answers": [
+        "경찰차"
+      ],
+      "emoji": "🚓",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "탈것"
+      ],
+      "level": "어린이",
+      "priority": 7
+    },
+    {
+      "id": "sprache-en-kids-subway",
+      "type": "word",
+      "language": "en",
+      "term": "subway",
+      "meaning": "지하철",
+      "accepted_answers": [
+        "지하철"
+      ],
+      "emoji": "🚇",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "탈것"
+      ],
+      "level": "어린이",
+      "priority": 7
+    },
+    {
+      "id": "sprache-en-kids-skateboard",
+      "type": "word",
+      "language": "en",
+      "term": "skateboard",
+      "meaning": "스케이트보드",
+      "accepted_answers": [
+        "스케이트보드"
+      ],
+      "emoji": "🛹",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "탈것"
+      ],
+      "level": "어린이",
+      "priority": 7
+    },
+    {
+      "id": "sprache-en-kids-basketball",
+      "type": "word",
+      "language": "en",
+      "term": "basketball",
+      "meaning": "농구",
+      "accepted_answers": [
+        "농구"
+      ],
+      "emoji": "🏀",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "운동과 음악"
+      ],
+      "level": "어린이",
       "priority": 1
+    },
+    {
+      "id": "sprache-en-kids-baseball",
+      "type": "word",
+      "language": "en",
+      "term": "baseball",
+      "meaning": "야구",
+      "accepted_answers": [
+        "야구"
+      ],
+      "emoji": "⚾",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "운동과 음악"
+      ],
+      "level": "어린이",
+      "priority": 1
+    },
+    {
+      "id": "sprache-en-kids-tennis",
+      "type": "word",
+      "language": "en",
+      "term": "tennis",
+      "meaning": "테니스",
+      "accepted_answers": [
+        "테니스"
+      ],
+      "emoji": "🎾",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "운동과 음악"
+      ],
+      "level": "어린이",
+      "priority": 1
+    },
+    {
+      "id": "sprache-en-kids-badminton",
+      "type": "word",
+      "language": "en",
+      "term": "badminton",
+      "meaning": "배드민턴",
+      "accepted_answers": [
+        "배드민턴"
+      ],
+      "emoji": "🏸",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "운동과 음악"
+      ],
+      "level": "어린이",
+      "priority": 1
+    },
+    {
+      "id": "sprache-en-kids-ping-pong",
+      "type": "word",
+      "language": "en",
+      "term": "ping-pong",
+      "meaning": "탁구",
+      "accepted_answers": [
+        "탁구"
+      ],
+      "emoji": "🏓",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "운동과 음악"
+      ],
+      "level": "어린이",
+      "priority": 1
+    },
+    {
+      "id": "sprache-en-kids-skate",
+      "type": "word",
+      "language": "en",
+      "term": "skate",
+      "meaning": "스케이트",
+      "accepted_answers": [
+        "스케이트"
+      ],
+      "emoji": "⛸️",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "운동과 음악"
+      ],
+      "level": "어린이",
+      "priority": 1
+    },
+    {
+      "id": "sprache-en-kids-video-game",
+      "type": "word",
+      "language": "en",
+      "term": "video game",
+      "meaning": "비디오 게임",
+      "accepted_answers": [
+        "비디오 게임"
+      ],
+      "emoji": "🎮",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "운동과 음악"
+      ],
+      "level": "어린이",
+      "priority": 1
+    },
+    {
+      "id": "sprache-en-kids-dice",
+      "type": "word",
+      "language": "en",
+      "term": "dice",
+      "meaning": "주사위",
+      "accepted_answers": [
+        "주사위"
+      ],
+      "emoji": "🎲",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "운동과 음악"
+      ],
+      "level": "어린이",
+      "priority": 1
+    },
+    {
+      "id": "sprache-en-kids-piano",
+      "type": "word",
+      "language": "en",
+      "term": "piano",
+      "meaning": "피아노",
+      "accepted_answers": [
+        "피아노"
+      ],
+      "emoji": "🎹",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "운동과 음악"
+      ],
+      "level": "어린이",
+      "priority": 1
+    },
+    {
+      "id": "sprache-en-kids-guitar",
+      "type": "word",
+      "language": "en",
+      "term": "guitar",
+      "meaning": "기타",
+      "accepted_answers": [
+        "기타"
+      ],
+      "emoji": "🎸",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "운동과 음악"
+      ],
+      "level": "어린이",
+      "priority": 1
+    },
+    {
+      "id": "sprache-en-kids-violin",
+      "type": "word",
+      "language": "en",
+      "term": "violin",
+      "meaning": "바이올린",
+      "accepted_answers": [
+        "바이올린"
+      ],
+      "emoji": "🎻",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "운동과 음악"
+      ],
+      "level": "어린이",
+      "priority": 1
+    },
+    {
+      "id": "sprache-en-kids-trumpet",
+      "type": "word",
+      "language": "en",
+      "term": "trumpet",
+      "meaning": "트럼펫",
+      "accepted_answers": [
+        "트럼펫"
+      ],
+      "emoji": "🎺",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "운동과 음악"
+      ],
+      "level": "어린이",
+      "priority": 1
+    },
+    {
+      "id": "sprache-en-kids-medal",
+      "type": "word",
+      "language": "en",
+      "term": "medal",
+      "meaning": "메달",
+      "accepted_answers": [
+        "메달"
+      ],
+      "emoji": "🥇",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "운동과 음악"
+      ],
+      "level": "어린이",
+      "priority": 1
+    },
+    {
+      "id": "sprache-en-kids-trophy",
+      "type": "word",
+      "language": "en",
+      "term": "trophy",
+      "meaning": "트로피",
+      "accepted_answers": [
+        "트로피"
+      ],
+      "emoji": "🏆",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "운동과 음악"
+      ],
+      "level": "어린이",
+      "priority": 1
+    },
+    {
+      "id": "sprache-en-kids-snowman",
+      "type": "word",
+      "language": "en",
+      "term": "snowman",
+      "meaning": "눈사람",
+      "accepted_answers": [
+        "눈사람"
+      ],
+      "emoji": "⛄",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "자연"
+      ],
+      "level": "어린이",
+      "priority": 6
+    },
+    {
+      "id": "sprache-en-kids-lightning",
+      "type": "word",
+      "language": "en",
+      "term": "lightning",
+      "meaning": "번개",
+      "accepted_answers": [
+        "번개"
+      ],
+      "emoji": "⚡",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "자연"
+      ],
+      "level": "어린이",
+      "priority": 6
+    },
+    {
+      "id": "sprache-en-kids-cactus",
+      "type": "word",
+      "language": "en",
+      "term": "cactus",
+      "meaning": "선인장",
+      "accepted_answers": [
+        "선인장"
+      ],
+      "emoji": "🌵",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "자연"
+      ],
+      "level": "어린이",
+      "priority": 6
+    },
+    {
+      "id": "sprache-en-kids-sunflower",
+      "type": "word",
+      "language": "en",
+      "term": "sunflower",
+      "meaning": "해바라기",
+      "accepted_answers": [
+        "해바라기"
+      ],
+      "emoji": "🌻",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "자연"
+      ],
+      "level": "어린이",
+      "priority": 6
+    },
+    {
+      "id": "sprache-en-kids-rose",
+      "type": "word",
+      "language": "en",
+      "term": "rose",
+      "meaning": "장미",
+      "accepted_answers": [
+        "장미"
+      ],
+      "emoji": "🌹",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "자연"
+      ],
+      "level": "어린이",
+      "priority": 6
+    },
+    {
+      "id": "sprache-en-kids-sprout",
+      "type": "word",
+      "language": "en",
+      "term": "sprout",
+      "meaning": "새싹",
+      "accepted_answers": [
+        "새싹"
+      ],
+      "emoji": "🌱",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "자연"
+      ],
+      "level": "어린이",
+      "priority": 6
+    },
+    {
+      "id": "sprache-en-kids-earth",
+      "type": "word",
+      "language": "en",
+      "term": "earth",
+      "meaning": "지구",
+      "accepted_answers": [
+        "지구"
+      ],
+      "emoji": "🌍",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "자연"
+      ],
+      "level": "어린이",
+      "priority": 6
+    },
+    {
+      "id": "sprache-en-kids-planet",
+      "type": "word",
+      "language": "en",
+      "term": "planet",
+      "meaning": "행성",
+      "accepted_answers": [
+        "행성"
+      ],
+      "emoji": "🪐",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "자연"
+      ],
+      "level": "어린이",
+      "priority": 6
+    },
+    {
+      "id": "sprache-en-kids-diamond",
+      "type": "word",
+      "language": "en",
+      "term": "diamond",
+      "meaning": "다이아몬드",
+      "accepted_answers": [
+        "다이아몬드"
+      ],
+      "emoji": "💎",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "자연"
+      ],
+      "level": "어린이",
+      "priority": 6
+    },
+    {
+      "id": "sprache-en-kids-autumn",
+      "type": "word",
+      "language": "en",
+      "term": "autumn",
+      "meaning": "가을",
+      "accepted_answers": [
+        "가을"
+      ],
+      "emoji": "🍂",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "자연"
+      ],
+      "level": "어린이",
+      "priority": 6
+    },
+    {
+      "id": "sprache-en-kids-light",
+      "type": "word",
+      "language": "en",
+      "term": "light",
+      "meaning": "전등, 빛",
+      "accepted_answers": [
+        "전등, 빛",
+        "전등",
+        "빛"
+      ],
+      "emoji": "💡",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "집과 물건"
+      ],
+      "level": "어린이",
+      "priority": 5
+    },
+    {
+      "id": "sprache-en-kids-flashlight",
+      "type": "word",
+      "language": "en",
+      "term": "flashlight",
+      "meaning": "손전등",
+      "accepted_answers": [
+        "손전등"
+      ],
+      "emoji": "🔦",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "집과 물건"
+      ],
+      "level": "어린이",
+      "priority": 5
+    },
+    {
+      "id": "sprache-en-kids-camera",
+      "type": "word",
+      "language": "en",
+      "term": "camera",
+      "meaning": "카메라",
+      "accepted_answers": [
+        "카메라"
+      ],
+      "emoji": "📷",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "집과 물건"
+      ],
+      "level": "어린이",
+      "priority": 5
+    },
+    {
+      "id": "sprache-en-kids-computer",
+      "type": "word",
+      "language": "en",
+      "term": "computer",
+      "meaning": "컴퓨터",
+      "accepted_answers": [
+        "컴퓨터"
+      ],
+      "emoji": "💻",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "집과 물건"
+      ],
+      "level": "어린이",
+      "priority": 5
+    },
+    {
+      "id": "sprache-en-kids-bathtub",
+      "type": "word",
+      "language": "en",
+      "term": "bathtub",
+      "meaning": "욕조",
+      "accepted_answers": [
+        "욕조"
+      ],
+      "emoji": "🛁",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "집과 물건"
+      ],
+      "level": "어린이",
+      "priority": 5
+    },
+    {
+      "id": "sprache-en-kids-shower",
+      "type": "word",
+      "language": "en",
+      "term": "shower",
+      "meaning": "샤워",
+      "accepted_answers": [
+        "샤워"
+      ],
+      "emoji": "🚿",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "집과 물건"
+      ],
+      "level": "어린이",
+      "priority": 5
+    },
+    {
+      "id": "sprache-en-kids-soap",
+      "type": "word",
+      "language": "en",
+      "term": "soap",
+      "meaning": "비누",
+      "accepted_answers": [
+        "비누"
+      ],
+      "emoji": "🧼",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "집과 물건"
+      ],
+      "level": "어린이",
+      "priority": 5
+    },
+    {
+      "id": "sprache-en-kids-sponge",
+      "type": "word",
+      "language": "en",
+      "term": "sponge",
+      "meaning": "스펀지",
+      "accepted_answers": [
+        "스펀지"
+      ],
+      "emoji": "🧽",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "집과 물건"
+      ],
+      "level": "어린이",
+      "priority": 5
+    },
+    {
+      "id": "sprache-en-kids-trash-can",
+      "type": "word",
+      "language": "en",
+      "term": "trash can",
+      "meaning": "쓰레기통",
+      "accepted_answers": [
+        "쓰레기통"
+      ],
+      "emoji": "🗑️",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "집과 물건"
+      ],
+      "level": "어린이",
+      "priority": 5
+    },
+    {
+      "id": "sprache-en-kids-basket",
+      "type": "word",
+      "language": "en",
+      "term": "basket",
+      "meaning": "바구니",
+      "accepted_answers": [
+        "바구니"
+      ],
+      "emoji": "🧺",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "집과 물건"
+      ],
+      "level": "어린이",
+      "priority": 5
+    },
+    {
+      "id": "sprache-en-kids-bell",
+      "type": "word",
+      "language": "en",
+      "term": "bell",
+      "meaning": "종",
+      "accepted_answers": [
+        "종"
+      ],
+      "emoji": "🔔",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "집과 물건"
+      ],
+      "level": "어린이",
+      "priority": 5
+    },
+    {
+      "id": "sprache-en-kids-candle",
+      "type": "word",
+      "language": "en",
+      "term": "candle",
+      "meaning": "양초",
+      "accepted_answers": [
+        "양초"
+      ],
+      "emoji": "🕯️",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "집과 물건"
+      ],
+      "level": "어린이",
+      "priority": 5
+    },
+    {
+      "id": "sprache-en-kids-magnet",
+      "type": "word",
+      "language": "en",
+      "term": "magnet",
+      "meaning": "자석",
+      "accepted_answers": [
+        "자석"
+      ],
+      "emoji": "🧲",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "집과 물건"
+      ],
+      "level": "어린이",
+      "priority": 5
+    },
+    {
+      "id": "sprache-en-kids-hammer",
+      "type": "word",
+      "language": "en",
+      "term": "hammer",
+      "meaning": "망치",
+      "accepted_answers": [
+        "망치"
+      ],
+      "emoji": "🔨",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "집과 물건"
+      ],
+      "level": "어린이",
+      "priority": 5
+    },
+    {
+      "id": "sprache-en-kids-letter",
+      "type": "word",
+      "language": "en",
+      "term": "letter",
+      "meaning": "편지",
+      "accepted_answers": [
+        "편지"
+      ],
+      "emoji": "✉️",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "집과 물건"
+      ],
+      "level": "어린이",
+      "priority": 5
+    },
+    {
+      "id": "sprache-en-kids-box",
+      "type": "word",
+      "language": "en",
+      "term": "box",
+      "meaning": "상자",
+      "accepted_answers": [
+        "상자"
+      ],
+      "emoji": "📦",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "집과 물건"
+      ],
+      "level": "어린이",
+      "priority": 5
+    },
+    {
+      "id": "sprache-en-kids-ribbon",
+      "type": "word",
+      "language": "en",
+      "term": "ribbon",
+      "meaning": "리본",
+      "accepted_answers": [
+        "리본"
+      ],
+      "emoji": "🎀",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "집과 물건"
+      ],
+      "level": "어린이",
+      "priority": 5
+    },
+    {
+      "id": "sprache-en-kids-money",
+      "type": "word",
+      "language": "en",
+      "term": "money",
+      "meaning": "돈",
+      "accepted_answers": [
+        "돈"
+      ],
+      "emoji": "💰",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "집과 물건"
+      ],
+      "level": "어린이",
+      "priority": 5
+    },
+    {
+      "id": "sprache-en-kids-map",
+      "type": "word",
+      "language": "en",
+      "term": "map",
+      "meaning": "지도",
+      "accepted_answers": [
+        "지도"
+      ],
+      "emoji": "🗺️",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "집과 물건"
+      ],
+      "level": "어린이",
+      "priority": 5
+    },
+    {
+      "id": "sprache-en-kids-watch",
+      "type": "word",
+      "language": "en",
+      "term": "watch",
+      "meaning": "손목시계",
+      "accepted_answers": [
+        "손목시계"
+      ],
+      "emoji": "⌚",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "집과 물건"
+      ],
+      "level": "어린이",
+      "priority": 5
+    },
+    {
+      "id": "sprache-en-kids-fork",
+      "type": "word",
+      "language": "en",
+      "term": "fork",
+      "meaning": "포크",
+      "accepted_answers": [
+        "포크"
+      ],
+      "emoji": "🍴",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "집과 물건"
+      ],
+      "level": "어린이",
+      "priority": 5
+    },
+    {
+      "id": "sprache-en-kids-spoon",
+      "type": "word",
+      "language": "en",
+      "term": "spoon",
+      "meaning": "숟가락",
+      "accepted_answers": [
+        "숟가락"
+      ],
+      "emoji": "🥄",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "집과 물건"
+      ],
+      "level": "어린이",
+      "priority": 5
+    },
+    {
+      "id": "sprache-en-kids-chopsticks",
+      "type": "word",
+      "language": "en",
+      "term": "chopsticks",
+      "meaning": "젓가락",
+      "accepted_answers": [
+        "젓가락"
+      ],
+      "emoji": "🥢",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "집과 물건"
+      ],
+      "level": "어린이",
+      "priority": 5
+    },
+    {
+      "id": "sprache-en-kids-coat",
+      "type": "word",
+      "language": "en",
+      "term": "coat",
+      "meaning": "외투, 코트",
+      "accepted_answers": [
+        "외투, 코트",
+        "외투",
+        "코트"
+      ],
+      "emoji": "🧥",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "옷"
+      ],
+      "level": "어린이",
+      "priority": 6
+    },
+    {
+      "id": "sprache-en-kids-hat",
+      "type": "word",
+      "language": "en",
+      "term": "hat",
+      "meaning": "모자",
+      "accepted_answers": [
+        "모자"
+      ],
+      "emoji": "🎩",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "옷"
+      ],
+      "level": "어린이",
+      "priority": 6
+    },
+    {
+      "id": "sprache-en-kids-scarf",
+      "type": "word",
+      "language": "en",
+      "term": "scarf",
+      "meaning": "목도리",
+      "accepted_answers": [
+        "목도리"
+      ],
+      "emoji": "🧣",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "옷"
+      ],
+      "level": "어린이",
+      "priority": 6
+    },
+    {
+      "id": "sprache-en-kids-shorts",
+      "type": "word",
+      "language": "en",
+      "term": "shorts",
+      "meaning": "반바지",
+      "accepted_answers": [
+        "반바지"
+      ],
+      "emoji": "🩳",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "옷"
+      ],
+      "level": "어린이",
+      "priority": 6
+    },
+    {
+      "id": "sprache-en-kids-boots",
+      "type": "word",
+      "language": "en",
+      "term": "boots",
+      "meaning": "부츠",
+      "accepted_answers": [
+        "부츠"
+      ],
+      "emoji": "👢",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "옷"
+      ],
+      "level": "어린이",
+      "priority": 6
+    },
+    {
+      "id": "sprache-en-kids-ring",
+      "type": "word",
+      "language": "en",
+      "term": "ring",
+      "meaning": "반지",
+      "accepted_answers": [
+        "반지"
+      ],
+      "emoji": "💍",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "옷"
+      ],
+      "level": "어린이",
+      "priority": 6
+    },
+    {
+      "id": "sprache-en-kids-necktie",
+      "type": "word",
+      "language": "en",
+      "term": "necktie",
+      "meaning": "넥타이",
+      "accepted_answers": [
+        "넥타이"
+      ],
+      "emoji": "👔",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "옷"
+      ],
+      "level": "어린이",
+      "priority": 6
+    },
+    {
+      "id": "sprache-en-kids-think",
+      "type": "word",
+      "language": "en",
+      "term": "think",
+      "meaning": "생각하다",
+      "accepted_answers": [
+        "생각하다"
+      ],
+      "emoji": "🤔",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "동작"
+      ],
+      "level": "어린이",
+      "priority": 4
+    },
+    {
+      "id": "sprache-en-kids-laugh",
+      "type": "word",
+      "language": "en",
+      "term": "laugh",
+      "meaning": "웃다",
+      "accepted_answers": [
+        "웃다"
+      ],
+      "emoji": "😂",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "동작"
+      ],
+      "level": "어린이",
+      "priority": 4
+    },
+    {
+      "id": "sprache-en-kids-cry",
+      "type": "word",
+      "language": "en",
+      "term": "cry",
+      "meaning": "울다",
+      "accepted_answers": [
+        "울다"
+      ],
+      "emoji": "😭",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "동작"
+      ],
+      "level": "어린이",
+      "priority": 4
+    },
+    {
+      "id": "sprache-en-kids-ride",
+      "type": "word",
+      "language": "en",
+      "term": "ride",
+      "meaning": "타다",
+      "accepted_answers": [
+        "타다"
+      ],
+      "emoji": "🚴",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "동작"
+      ],
+      "level": "어린이",
+      "priority": 4
+    },
+    {
+      "id": "sprache-en-kids-climb",
+      "type": "word",
+      "language": "en",
+      "term": "climb",
+      "meaning": "오르다",
+      "accepted_answers": [
+        "오르다"
+      ],
+      "emoji": "🧗",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "동작"
+      ],
+      "level": "어린이",
+      "priority": 4
+    },
+    {
+      "id": "sprache-en-kids-wave",
+      "type": "word",
+      "language": "en",
+      "term": "wave",
+      "meaning": "손을 흔들다",
+      "accepted_answers": [
+        "손을 흔들다"
+      ],
+      "emoji": "👋",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "동작"
+      ],
+      "level": "어린이",
+      "priority": 4
+    },
+    {
+      "id": "sprache-en-kids-fishing",
+      "type": "word",
+      "language": "en",
+      "term": "fishing",
+      "meaning": "낚시",
+      "accepted_answers": [
+        "낚시"
+      ],
+      "emoji": "🎣",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "동작"
+      ],
+      "level": "어린이",
+      "priority": 4
+    },
+    {
+      "id": "sprache-en-kids-buy",
+      "type": "word",
+      "language": "en",
+      "term": "buy",
+      "meaning": "사다",
+      "accepted_answers": [
+        "사다"
+      ],
+      "emoji": "🛍️",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "동작"
+      ],
+      "level": "어린이",
+      "priority": 4
+    },
+    {
+      "id": "sprache-en-kids-search",
+      "type": "word",
+      "language": "en",
+      "term": "search",
+      "meaning": "찾다",
+      "accepted_answers": [
+        "찾다"
+      ],
+      "emoji": "🔍",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "동작"
+      ],
+      "level": "어린이",
+      "priority": 4
+    },
+    {
+      "id": "sprache-en-kids-love",
+      "type": "word",
+      "language": "en",
+      "term": "love",
+      "meaning": "사랑하다",
+      "accepted_answers": [
+        "사랑하다"
+      ],
+      "emoji": "😍",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "기분"
+      ],
+      "level": "어린이",
+      "priority": 4
+    },
+    {
+      "id": "sprache-en-kids-cool",
+      "type": "word",
+      "language": "en",
+      "term": "cool",
+      "meaning": "멋진",
+      "accepted_answers": [
+        "멋진"
+      ],
+      "emoji": "😎",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "기분"
+      ],
+      "level": "어린이",
+      "priority": 4
+    },
+    {
+      "id": "sprache-en-kids-excited",
+      "type": "word",
+      "language": "en",
+      "term": "excited",
+      "meaning": "신이 난",
+      "accepted_answers": [
+        "신이 난"
+      ],
+      "emoji": "🤩",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "기분"
+      ],
+      "level": "어린이",
+      "priority": 4
+    },
+    {
+      "id": "sprache-en-kids-bored",
+      "type": "word",
+      "language": "en",
+      "term": "bored",
+      "meaning": "지루한",
+      "accepted_answers": [
+        "지루한"
+      ],
+      "emoji": "🥱",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "기분"
+      ],
+      "level": "어린이",
+      "priority": 4
+    },
+    {
+      "id": "sprache-en-kids-morning",
+      "type": "word",
+      "language": "en",
+      "term": "morning",
+      "meaning": "아침",
+      "accepted_answers": [
+        "아침"
+      ],
+      "emoji": "🌅",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "시간과 날"
+      ],
+      "level": "어린이",
+      "priority": 1
+    },
+    {
+      "id": "sprache-en-kids-night",
+      "type": "word",
+      "language": "en",
+      "term": "night",
+      "meaning": "밤",
+      "accepted_answers": [
+        "밤"
+      ],
+      "emoji": "🌃",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "시간과 날"
+      ],
+      "level": "어린이",
+      "priority": 1
+    },
+    {
+      "id": "sprache-en-kids-calendar",
+      "type": "word",
+      "language": "en",
+      "term": "calendar",
+      "meaning": "달력",
+      "accepted_answers": [
+        "달력"
+      ],
+      "emoji": "📅",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "시간과 날"
+      ],
+      "level": "어린이",
+      "priority": 1
+    },
+    {
+      "id": "sprache-en-kids-birthday",
+      "type": "word",
+      "language": "en",
+      "term": "birthday",
+      "meaning": "생일",
+      "accepted_answers": [
+        "생일"
+      ],
+      "emoji": "🎂",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "시간과 날"
+      ],
+      "level": "어린이",
+      "priority": 1
+    },
+    {
+      "id": "sprache-en-kids-christmas",
+      "type": "word",
+      "language": "en",
+      "term": "Christmas",
+      "meaning": "크리스마스",
+      "accepted_answers": [
+        "크리스마스"
+      ],
+      "emoji": "🎄",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "시간과 날"
+      ],
+      "level": "어린이",
+      "priority": 1
+    },
+    {
+      "id": "sprache-en-kids-halloween",
+      "type": "word",
+      "language": "en",
+      "term": "Halloween",
+      "meaning": "핼러윈",
+      "accepted_answers": [
+        "핼러윈"
+      ],
+      "emoji": "🎃",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "시간과 날"
+      ],
+      "level": "어린이",
+      "priority": 1
+    },
+    {
+      "id": "sprache-en-kids-hundred",
+      "type": "word",
+      "language": "en",
+      "term": "hundred",
+      "meaning": "백, 100",
+      "accepted_answers": [
+        "백, 100",
+        "백",
+        "100"
+      ],
+      "emoji": "💯",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "숫자"
+      ],
+      "level": "어린이",
+      "priority": 9
+    },
+    {
+      "id": "sprache-en-kids-pen",
+      "type": "word",
+      "language": "en",
+      "term": "pen",
+      "meaning": "펜",
+      "accepted_answers": [
+        "펜"
+      ],
+      "emoji": "🖊️",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "학교"
+      ],
+      "level": "어린이",
+      "priority": 5
+    },
+    {
+      "id": "sprache-en-kids-microscope",
+      "type": "word",
+      "language": "en",
+      "term": "microscope",
+      "meaning": "현미경",
+      "accepted_answers": [
+        "현미경"
+      ],
+      "emoji": "🔬",
+      "group": "어린이 그림 단어",
+      "tags": [
+        "어린이",
+        "학교"
+      ],
+      "level": "어린이",
+      "priority": 5
     }
   ]
 }

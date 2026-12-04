@@ -78,7 +78,8 @@ class _FamilySetupScreenState extends ConsumerState<FamilySetupScreen> {
                   emoji: '🧒',
                   title: '초등학생 모드',
                   lines: const [
-                    '그림을 보고 소리를 들으며 배우는 영단어 186개',
+                    '그림 영단어 345개 + 초등 필수 영단어 576개',
+                    '학년에 맞춰 그림·뜻·듣기·철자 문제 (보호자 탭에서 학년 설정)',
                     '짧은 레슨 · 칭찬 효과 · 스티커 모으기',
                     '보호자 확인 없이 설정을 바꿀 수 없어요',
                   ],

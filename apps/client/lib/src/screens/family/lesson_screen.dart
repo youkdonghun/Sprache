@@ -99,11 +99,14 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
     _startXp = app.totalXp;
     _plan = const LessonEngine().build(
       mode: _mode,
-      pool: lessonPoolFor(_mode, controller.courseItems),
+      pool: lessonPoolFor(_mode, controller.courseItems, grade: family.grade),
       progress: app.progress,
       now: _startedAt,
       skill: family.skill,
       random: _random,
+      // Older children get slightly longer lessons with more new words.
+      questionCount: _mode == LearnerMode.kid && family.grade >= 3 ? 8 : null,
+      maxNewItems: _mode == LearnerMode.kid && family.grade >= 3 ? 4 : null,
     );
     _queue = [
       for (final (index, question) in _plan.questions.indexed)

@@ -19,15 +19,42 @@ import 'app_state.dart';
 const kidsPackId = 'sprache-en-kids-picture-words-2026-12';
 const kidsPackGroup = '어린이 그림 단어';
 
+/// Curated reading and spelling words for elementary grades 3–6.
+const elementaryPackId = 'sprache-en-elementary-core-2026-12';
+const elementaryPackGroup = '초등 필수 영단어';
+const elementaryLowerLevel = '초등 3-4학년';
+const elementaryUpperLevel = '초등 5-6학년';
+
 /// NGSL-based core vocabulary for high school learners.
 const highSchoolPackId = 'sprache-en-highschool-ngsl-2026-12';
 const highSchoolPackGroup = '고등 필수 영단어';
 
-String packIdForMode(LearnerMode mode) => switch (mode) {
-  LearnerMode.kid => kidsPackId,
-  LearnerMode.teen => highSchoolPackId,
-  LearnerMode.classic => '',
+/// A word pack bundled with the app. Raising [revision] makes devices that
+/// installed an older copy import the new words once (existing words and
+/// their progress are kept).
+class BundledPack {
+  const BundledPack(this.id, this.revision);
+
+  final String id;
+  final int revision;
+
+  String get installKey => revision <= 1 ? id : '$id@$revision';
+}
+
+List<BundledPack> bundledPacksForMode(LearnerMode mode) => switch (mode) {
+  LearnerMode.kid => const [
+    BundledPack(kidsPackId, 2),
+    BundledPack(elementaryPackId, 1),
+  ],
+  LearnerMode.teen => const [BundledPack(highSchoolPackId, 1)],
+  LearnerMode.classic => const [],
 };
+
+/// The first bundled pack for [mode] (kept for callers that need one id).
+String packIdForMode(LearnerMode mode) {
+  final packs = bundledPacksForMode(mode);
+  return packs.isEmpty ? '' : packs.first.id;
+}
 
 class FamilyState {
   const FamilyState({
@@ -164,36 +191,38 @@ class FamilyController extends StateNotifier<FamilyState> {
     );
   }
 
-  /// Imports the bundled pack for [mode] once. Safe to call repeatedly.
+  void setGrade(int grade) =>
+      _save(state.settings.copyWith(grade: grade.clamp(1, 6)));
+
+  /// Imports the bundled packs for [mode] that this device has not installed
+  /// at their current revision. Safe to call repeatedly.
   Future<void> ensurePackInstalled(LearnerMode mode) async {
-    final packId = packIdForMode(mode);
-    if (packId.isEmpty || state.installingPack) return;
+    if (state.installingPack) return;
+    final missing = bundledPacksForMode(mode)
+        .where(
+          (pack) => !state.settings.installedPackIds.contains(pack.installKey),
+        )
+        .toList(growable: false);
+    if (missing.isEmpty) return;
     final app = _ref.read(appControllerProvider.notifier);
-    final alreadyPresent = _ref
-        .read(appControllerProvider)
-        .customItems
-        .any(
-          (item) => item.tags.contains(
-            learningGroupTag(
-              mode == LearnerMode.kid ? kidsPackGroup : highSchoolPackGroup,
-            ),
-          ),
-        );
-    if (alreadyPresent && state.settings.installedPackIds.contains(packId)) {
-      return;
-    }
     state = state.copyWith(installingPack: true);
     try {
-      final raw = await (loadAsset ?? rootBundle.loadString)(
-        'assets/content/$packId.json',
-      );
-      final items = await compute(_parseBundledPack, raw);
-      await app.importItems(items);
-      _save(
-        state.settings.copyWith(
-          installedPackIds: {...state.settings.installedPackIds, packId},
-        ),
-      );
+      for (final pack in missing) {
+        final raw = await (loadAsset ?? rootBundle.loadString)(
+          'assets/content/${pack.id}.json',
+        );
+        final items = await compute(_parseBundledPack, raw);
+        // Keeps existing words (and their progress); adds the new ones.
+        await app.importItems(items);
+        _save(
+          state.settings.copyWith(
+            installedPackIds: {
+              ...state.settings.installedPackIds,
+              pack.installKey,
+            },
+          ),
+        );
+      }
     } finally {
       if (mounted) state = state.copyWith(installingPack: false);
     }
@@ -204,11 +233,28 @@ List<LearningItem> _parseBundledPack(String raw) => const ContentImportParser()
     .parseJson(raw, defaultLanguage: LanguageTag.english)
     .items;
 
-/// Items a lesson draws from for the current mode.
-List<LearningItem> lessonPoolFor(LearnerMode mode, List<LearningItem> items) {
+/// Items a lesson draws from for the current mode. Kid lessons always use
+/// picture words; from grade 3 they add the elementary reading words, and
+/// from grade 5 the upper-grade words too.
+List<LearningItem> lessonPoolFor(
+  LearnerMode mode,
+  List<LearningItem> items, {
+  int grade = defaultKidGrade,
+}) {
   switch (mode) {
     case LearnerMode.kid:
-      return items.where((item) => item.hasPicture).toList(growable: false);
+      final levels = {
+        if (grade >= 3) elementaryLowerLevel,
+        if (grade >= 5) elementaryUpperLevel,
+      };
+      return items
+          .where(
+            (item) =>
+                item.hasPicture ||
+                (item.kind == LearningItemKind.word &&
+                    item.tags.any(levels.contains)),
+          )
+          .toList(growable: false);
     case LearnerMode.teen:
       final tag = learningGroupTag(highSchoolPackGroup);
       final pack = items

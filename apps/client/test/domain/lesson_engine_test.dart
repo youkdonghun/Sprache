@@ -48,9 +48,9 @@ void main() {
     expect(plan.questions, hasLength(6));
     expect(plan.questions.every((q) => q.target.hasPicture), isTrue);
     expect(
-      plan.questions.take(3).every(
-        (q) => q.type == LessonQuestionType.listenPickPicture,
-      ),
+      plan.questions
+          .take(3)
+          .every((q) => q.type == LessonQuestionType.listenPickPicture),
       isTrue,
     );
     for (final question in plan.questions) {
@@ -140,26 +140,100 @@ void main() {
     expect(restored.lessonsDoneOn(DateTime(2026, 12, 5)), 0);
     expect(restored.daysUntilExam(DateTime(2027, 11, 8)), 10);
     expect(restored.installedPackIds, contains(highSchoolPackId));
-    expect(FamilySettings.fromJson(const {'mode': 'nope'}).mode,
-        LearnerMode.classic);
+    expect(
+      FamilySettings.fromJson(const {'mode': 'nope'}).mode,
+      LearnerMode.classic,
+    );
   });
 
+  List<LearningItem> bundled(String packId) => const ContentImportParser()
+      .parseJson(
+        File('assets/content/$packId.json').readAsStringSync(),
+        defaultLanguage: LanguageTag.english,
+      )
+      .items;
+
   test('bundled family packs import with pictures and groups', () {
-    for (final (packId, mode, minimum) in [
-      (kidsPackId, LearnerMode.kid, 150),
-      (highSchoolPackId, LearnerMode.teen, 2500),
-    ]) {
-      final raw = File('assets/content/$packId.json').readAsStringSync();
-      final items = const ContentImportParser()
-          .parseJson(raw, defaultLanguage: LanguageTag.english)
-          .items;
-      expect(items.length, greaterThanOrEqualTo(minimum), reason: packId);
-      final pool = lessonPoolFor(mode, items);
-      expect(pool.length, items.length, reason: packId);
-      if (mode == LearnerMode.kid) {
-        expect(items.every((item) => item.hasPicture), isTrue);
-        expect(items.first.text, 'dog');
+    final pictureWords = bundled(kidsPackId);
+    final elementary = bundled(elementaryPackId);
+    final highSchool = bundled(highSchoolPackId);
+    expect(pictureWords.length, greaterThanOrEqualTo(300));
+    expect(pictureWords.every((item) => item.hasPicture), isTrue);
+    expect(pictureWords.first.text, 'dog');
+    expect(elementary.length, greaterThanOrEqualTo(500));
+    expect(elementary.any((item) => item.hasPicture), isFalse);
+    expect(highSchool.length, greaterThanOrEqualTo(2500));
+    expect(lessonPoolFor(LearnerMode.teen, highSchool), hasLength(2808));
+
+    // No elementary word repeats a picture word.
+    final pictureTerms = pictureWords.map((item) => item.text.toLowerCase());
+    expect(
+      elementary.where(
+        (item) => pictureTerms.contains(item.text.toLowerCase()),
+      ),
+      isEmpty,
+    );
+
+    // Grades widen the kid pool step by step.
+    final all = [...pictureWords, ...elementary];
+    final grade2 = lessonPoolFor(LearnerMode.kid, all, grade: 2);
+    final grade4 = lessonPoolFor(LearnerMode.kid, all, grade: 4);
+    final grade6 = lessonPoolFor(LearnerMode.kid, all, grade: 6);
+    expect(grade2.length, pictureWords.length);
+    expect(grade4.length, greaterThan(grade2.length));
+    expect(grade6.length, all.length);
+  });
+
+  test('every bundled pack is registered as an app asset', () {
+    final pubspec = File('pubspec.yaml').readAsStringSync();
+    for (final mode in LearnerMode.values) {
+      for (final pack in bundledPacksForMode(mode)) {
+        expect(
+          pubspec,
+          contains('assets/content/${pack.id}.json'),
+          reason: pack.id,
+        );
       }
     }
+  });
+
+  test('kid lessons mix reading words with picture words', () {
+    final pool = [
+      _word('happy', 'happy', '행복한'),
+      _word('school', 'school', '학교'),
+      _word('friend', 'friend', '친구'),
+      ...pictures,
+    ];
+    final textTypes = {
+      LessonQuestionType.wordToMeaning,
+      LessonQuestionType.listenToMeaning,
+      LessonQuestionType.meaningToWord,
+      LessonQuestionType.typeWord,
+    };
+    var sawText = false;
+    for (var seed = 0; seed < 20; seed++) {
+      final plan = const LessonEngine().build(
+        mode: LearnerMode.kid,
+        pool: pool,
+        progress: const {},
+        now: now,
+        skill: 0.9,
+        random: Random(seed),
+        questionCount: 8,
+        maxNewItems: 4,
+      );
+      expect(plan.questions.length, lessThanOrEqualTo(8));
+      for (final question in plan.questions) {
+        if (question.type.usesPictures) {
+          expect(question.target.hasPicture, isTrue);
+          expect(question.options.every((option) => option.hasPicture), isTrue);
+        }
+        if (!question.target.hasPicture) {
+          expect(textTypes, contains(question.type));
+          sawText = true;
+        }
+      }
+    }
+    expect(sawText, isTrue);
   });
 }

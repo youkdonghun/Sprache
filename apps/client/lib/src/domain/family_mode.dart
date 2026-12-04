@@ -26,6 +26,7 @@ class FamilySettings {
     this.installedPackIds = const {},
     this.soundEnabled = true,
     this.buddy = defaultBuddy,
+    this.grade = defaultKidGrade,
   });
 
   factory FamilySettings.fromJson(Map<String, Object?> json) {
@@ -75,6 +76,10 @@ class FamilySettings {
       soundEnabled: json['soundEnabled'] is bool
           ? json['soundEnabled']! as bool
           : true,
+      grade: switch (json['grade']) {
+        final num value => value.toInt().clamp(1, 6),
+        _ => defaultKidGrade,
+      },
       buddy: switch (json['buddy']) {
         final String value
             when value.isNotEmpty &&
@@ -110,6 +115,10 @@ class FamilySettings {
   /// The child's chosen companion: [defaultBuddy] or a collected sticker.
   final String buddy;
 
+  /// Elementary school grade (1–6). Grades 3+ add reading and spelling
+  /// words to the picture words and lengthen lessons.
+  final int grade;
+
   bool get isFamilyMode => mode != LearnerMode.classic;
 
   int get stickerCount => stickers.values.fold(0, (sum, count) => sum + count);
@@ -143,6 +152,7 @@ class FamilySettings {
     Set<String>? installedPackIds,
     bool? soundEnabled,
     String? buddy,
+    int? grade,
   }) {
     return FamilySettings(
       mode: mode ?? this.mode,
@@ -158,6 +168,7 @@ class FamilySettings {
       installedPackIds: installedPackIds ?? this.installedPackIds,
       soundEnabled: soundEnabled ?? this.soundEnabled,
       buddy: buddy ?? this.buddy,
+      grade: (grade ?? this.grade).clamp(1, 6),
     );
   }
 
@@ -173,12 +184,15 @@ class FamilySettings {
     'installedPackIds': installedPackIds.toList()..sort(),
     'soundEnabled': soundEnabled,
     'buddy': buddy,
+    'grade': grade,
   };
 }
 
 const Object _keep = Object();
 
 const defaultBuddy = '🐰';
+
+const defaultKidGrade = 3;
 
 /// What a finished lesson gave the learner.
 class LessonReward {

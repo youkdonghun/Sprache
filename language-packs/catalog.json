@@ -35,17 +35,17 @@
     {
       "id": "sprache-en-kids-picture-words-2026-12",
       "title": "어린이 그림 영단어",
-      "description": "그림과 소리로 배우는 초등 영단어 186개입니다. 동물·과일·색깔·숫자처럼 쉬운 묶음부터 차례로 나옵니다.",
+      "description": "그림과 소리로 배우는 초등 영단어 345개입니다. 동물·과일·색깔·숫자처럼 쉬운 묶음부터 차례로 나옵니다.",
       "language": "en",
-      "version": "1.0.0",
-      "revision": 1,
+      "version": "1.1.0",
+      "revision": 2,
       "publishedAt": "2026-12-04T00:00:00.000Z",
       "license": "CC0-1.0",
       "attribution": "Sprache 프로젝트 작성 (그림은 시스템 이모지)",
       "path": "packs/sprache-en-kids-picture-words-2026-12.json",
-      "itemCount": 186,
-      "sizeBytes": 72264,
-      "sha256": "31298367117af01d69325d5ad2193e9ba585386c723865b9b4dcb286f5f6a62b"
+      "itemCount": 345,
+      "sizeBytes": 133653,
+      "sha256": "ac3aa813519bd8760b0f2896a20c0aa64db7f877e4cf2ec6f0ad8dad23400970"
     },
     {
       "id": "sprache-en-tufs-core-2026-09",
@@ -61,6 +61,21 @@
       "itemCount": 459,
       "sizeBytes": 164296,
       "sha256": "61b287024669a68527d6a30380a0e022c40ab683ee7ff747d00059373bb37a1c"
+    },
+    {
+      "id": "sprache-en-elementary-core-2026-12",
+      "title": "초등 필수 영단어",
+      "description": "초등 3~6학년 교과 수준의 영단어 576개입니다. 3·4학년과 5·6학년 두 단계로 나뉘며, 그림 단어 팩과 겹치는 단어는 뺐습니다.",
+      "language": "en",
+      "version": "1.0.0",
+      "revision": 1,
+      "publishedAt": "2026-12-04T00:00:00.000Z",
+      "license": "CC0-1.0",
+      "attribution": "Sprache 프로젝트 작성 (초등 3~6학년 교과 수준 어휘)",
+      "path": "packs/sprache-en-elementary-core-2026-12.json",
+      "itemCount": 576,
+      "sizeBytes": 221375,
+      "sha256": "f1e410a818f59aef396ef5bd24724fe4aef81ff4ae91d4e08bc39754945c96fb"
     },
     {
       "id": "sprache-en-toeic-service-core-2026-09",

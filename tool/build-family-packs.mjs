@@ -116,6 +116,90 @@ const kidsWords = [
   ['⬅️', 'left', '왼쪽', '방향'], ['➡️', 'right', '오른쪽', '방향'],
   ['⚪', 'circle', '동그라미, 원', '모양'], ['🔺', 'triangle', '세모, 삼각형', '모양'],
   ['🟦', 'square', '네모, 사각형', '모양'], ['❤️', 'heart', '하트, 마음', '모양'],
+  // 1.41: more picture words for older children.
+  ['🐺', 'wolf', '늑대', '동물'], ['🦌', 'deer', '사슴', '동물'],
+  ['🐿️', 'squirrel', '다람쥐', '동물'], ['🦔', 'hedgehog', '고슴도치', '동물'],
+  ['🦓', 'zebra', '얼룩말', '동물'], ['🦛', 'hippo', '하마', '동물'],
+  ['🦏', 'rhino', '코뿔소', '동물'], ['🐊', 'crocodile', '악어', '동물'],
+  ['🦅', 'eagle', '독수리', '동물'], ['🦉', 'owl', '부엉이', '동물'],
+  ['🐌', 'snail', '달팽이', '동물'], ['🕷️', 'spider', '거미', '동물'],
+  ['🦀', 'crab', '게', '동물'], ['🦜', 'parrot', '앵무새', '동물'],
+  ['🐐', 'goat', '염소', '동물'], ['🐫', 'camel', '낙타', '동물'],
+  ['🐞', 'ladybug', '무당벌레', '동물'], ['🦩', 'flamingo', '홍학', '동물'],
+  ['🥝', 'kiwi', '키위', '과일'], ['🥭', 'mango', '망고', '과일'],
+  ['🍈', 'melon', '멜론', '과일'], ['🥥', 'coconut', '코코넛', '과일'],
+  ['🥑', 'avocado', '아보카도', '과일'],
+  ['🍆', 'eggplant', '가지', '음식'], ['🥦', 'broccoli', '브로콜리', '음식'],
+  ['🥒', 'cucumber', '오이', '음식'], ['🌶️', 'pepper', '고추', '음식'],
+  ['🧅', 'onion', '양파', '음식'], ['🍄', 'mushroom', '버섯', '음식'],
+  ['🥜', 'peanut', '땅콩', '음식'], ['🍯', 'honey', '꿀', '음식'],
+  ['🥞', 'pancake', '팬케이크', '음식'], ['🍟', 'French fries', '감자튀김', '음식'],
+  ['🌭', 'hot dog', '핫도그', '음식'], ['🥪', 'sandwich', '샌드위치', '음식'],
+  ['🍣', 'sushi', '초밥', '음식'], ['🍙', 'rice ball', '주먹밥', '음식'],
+  ['🍲', 'soup', '국, 수프', '음식'], ['🥗', 'salad', '샐러드', '음식'],
+  ['🍿', 'popcorn', '팝콘', '음식'], ['🍩', 'donut', '도넛', '음식'],
+  ['🧁', 'cupcake', '컵케이크', '음식'], ['🍵', 'tea', '차', '음식'],
+  ['🧂', 'salt', '소금', '음식'],
+  ['💇', 'hair', '머리카락', '몸'], ['👅', 'tongue', '혀', '몸'],
+  ['🦴', 'bone', '뼈', '몸'], ['👆', 'finger', '손가락', '몸'],
+  ['👩‍🍳', 'cook', '요리사', '사람'], ['👨‍🚒', 'firefighter', '소방관', '사람'],
+  ['👩‍🌾', 'farmer', '농부', '사람'], ['👨‍🔬', 'scientist', '과학자', '사람'],
+  ['👩‍🎨', 'artist', '화가, 예술가', '사람'], ['👨‍✈️', 'pilot', '조종사', '사람'],
+  ['👩‍🚀', 'astronaut', '우주 비행사', '사람'], ['🤴', 'prince', '왕자', '사람'],
+  ['👸', 'princess', '공주', '사람'], ['👑', 'king', '왕', '사람'],
+  ['🧙', 'wizard', '마법사', '사람'], ['🤡', 'clown', '광대', '사람'],
+  ['🏥', 'hospital', '병원', '장소'], ['🏦', 'bank', '은행', '장소'],
+  ['🏪', 'store', '가게', '장소'], ['🏰', 'castle', '성', '장소'],
+  ['🏞️', 'park', '공원', '장소'], ['🏖️', 'beach', '해변', '장소'],
+  ['🏛️', 'museum', '박물관', '장소'], ['⛪', 'church', '교회', '장소'],
+  ['🗼', 'tower', '탑', '장소'], ['🌉', 'bridge', '다리', '장소'],
+  ['🏙️', 'city', '도시', '장소'], ['🏝️', 'island', '섬', '장소'],
+  ['🌋', 'volcano', '화산', '장소'], ['🏜️', 'desert', '사막', '장소'],
+  ['🌲', 'forest', '숲', '장소'],
+  ['🛵', 'scooter', '스쿠터', '탈것'], ['🚑', 'ambulance', '구급차', '탈것'],
+  ['🚜', 'tractor', '트랙터', '탈것'], ['🚤', 'boat', '보트', '탈것'],
+  ['🛸', 'UFO', '유에프오, 비행접시', '탈것'], ['🚓', 'police car', '경찰차', '탈것'],
+  ['🚇', 'subway', '지하철', '탈것'], ['🛹', 'skateboard', '스케이트보드', '탈것'],
+  ['🏀', 'basketball', '농구', '운동과 음악'], ['⚾', 'baseball', '야구', '운동과 음악'],
+  ['🎾', 'tennis', '테니스', '운동과 음악'], ['🏸', 'badminton', '배드민턴', '운동과 음악'],
+  ['🏓', 'ping-pong', '탁구', '운동과 음악'], ['⛸️', 'skate', '스케이트', '운동과 음악'],
+  ['🎮', 'video game', '비디오 게임', '운동과 음악'], ['🎲', 'dice', '주사위', '운동과 음악'],
+  ['🎹', 'piano', '피아노', '운동과 음악'], ['🎸', 'guitar', '기타', '운동과 음악'],
+  ['🎻', 'violin', '바이올린', '운동과 음악'], ['🎺', 'trumpet', '트럼펫', '운동과 음악'],
+  ['🥇', 'medal', '메달', '운동과 음악'], ['🏆', 'trophy', '트로피', '운동과 음악'],
+  ['⛄', 'snowman', '눈사람', '자연'], ['⚡', 'lightning', '번개', '자연'],
+  ['🌵', 'cactus', '선인장', '자연'], ['🌻', 'sunflower', '해바라기', '자연'],
+  ['🌹', 'rose', '장미', '자연'], ['🌱', 'sprout', '새싹', '자연'],
+  ['🌍', 'earth', '지구', '자연'], ['🪐', 'planet', '행성', '자연'],
+  ['💎', 'diamond', '다이아몬드', '자연'], ['🍂', 'autumn', '가을', '자연'],
+  ['💡', 'light', '전등, 빛', '집과 물건'], ['🔦', 'flashlight', '손전등', '집과 물건'],
+  ['📷', 'camera', '카메라', '집과 물건'], ['💻', 'computer', '컴퓨터', '집과 물건'],
+  ['🛁', 'bathtub', '욕조', '집과 물건'], ['🚿', 'shower', '샤워', '집과 물건'],
+  ['🧼', 'soap', '비누', '집과 물건'], ['🧽', 'sponge', '스펀지', '집과 물건'],
+  ['🗑️', 'trash can', '쓰레기통', '집과 물건'], ['🧺', 'basket', '바구니', '집과 물건'],
+  ['🔔', 'bell', '종', '집과 물건'], ['🕯️', 'candle', '양초', '집과 물건'],
+  ['🧲', 'magnet', '자석', '집과 물건'], ['🔨', 'hammer', '망치', '집과 물건'],
+  ['✉️', 'letter', '편지', '집과 물건'], ['📦', 'box', '상자', '집과 물건'],
+  ['🎀', 'ribbon', '리본', '집과 물건'], ['💰', 'money', '돈', '집과 물건'],
+  ['🗺️', 'map', '지도', '집과 물건'], ['⌚', 'watch', '손목시계', '집과 물건'],
+  ['🍴', 'fork', '포크', '집과 물건'], ['🥄', 'spoon', '숟가락', '집과 물건'],
+  ['🥢', 'chopsticks', '젓가락', '집과 물건'],
+  ['🧥', 'coat', '외투, 코트', '옷'], ['🎩', 'hat', '모자', '옷'],
+  ['🧣', 'scarf', '목도리', '옷'], ['🩳', 'shorts', '반바지', '옷'],
+  ['👢', 'boots', '부츠', '옷'], ['💍', 'ring', '반지', '옷'],
+  ['👔', 'necktie', '넥타이', '옷'],
+  ['🤔', 'think', '생각하다', '동작'], ['😂', 'laugh', '웃다', '동작'],
+  ['😭', 'cry', '울다', '동작'], ['🚴', 'ride', '타다', '동작'],
+  ['🧗', 'climb', '오르다', '동작'], ['👋', 'wave', '손을 흔들다', '동작'],
+  ['🎣', 'fishing', '낚시', '동작'], ['🛍️', 'buy', '사다', '동작'],
+  ['🔍', 'search', '찾다', '동작'],
+  ['😍', 'love', '사랑하다', '기분'], ['😎', 'cool', '멋진', '기분'],
+  ['🤩', 'excited', '신이 난', '기분'], ['🥱', 'bored', '지루한', '기분'],
+  ['🌅', 'morning', '아침', '시간과 날'], ['🌃', 'night', '밤', '시간과 날'],
+  ['📅', 'calendar', '달력', '시간과 날'], ['🎂', 'birthday', '생일', '시간과 날'],
+  ['🎄', 'Christmas', '크리스마스', '시간과 날'], ['🎃', 'Halloween', '핼러윈', '시간과 날'],
+  ['💯', 'hundred', '백, 100', '숫자'],
+  ['🖊️', 'pen', '펜', '학교'], ['🔬', 'microscope', '현미경', '학교'],
 ];
 
 // Groups ordered from easiest to harder so new words arrive in a sensible
@@ -123,6 +207,7 @@ const kidsWords = [
 const kidsGroupOrder = [
   '동물', '과일', '색깔', '숫자', '가족', '음식', '몸', '탈것', '장난감',
   '자연', '옷', '학교', '집과 물건', '기분', '동작', '사람', '방향', '모양',
+  '장소', '운동과 음악', '시간과 날',
 ];
 
 function slug(value) {
@@ -174,8 +259,8 @@ function buildKidsPack() {
     title: '어린이 그림 영단어',
     description: `그림과 소리로 배우는 초등 영단어 ${items.length}개입니다. 동물·과일·색깔·숫자처럼 쉬운 묶음부터 차례로 나옵니다.`,
     language: 'en',
-    version: '1.0.0',
-    revision: 1,
+    version: '1.1.0',
+    revision: 2,
     publishedAt,
     license: 'CC0-1.0',
     attribution: 'Sprache 프로젝트 작성 (그림은 시스템 이모지)',
@@ -270,6 +355,55 @@ async function buildHighSchoolPack() {
   };
 }
 
+async function buildElementaryPack(kidsPack) {
+  // Curated by the Sprache project for Korean elementary grades 3–6.
+  const lines = (await readFile(join(sourceDir, 'elementary-core-words.txt'), 'utf8'))
+    .split(/\r?\n/u)
+    .map((line) => line.trim())
+    .filter((line) => line && !line.startsWith('#'));
+  const pictureTerms = new Set(kidsPack.items.map((item) => item.term.toLowerCase()));
+  const seen = new Set();
+  const rows = [];
+  for (const line of lines) {
+    const [stage, term, meaning] = line.split('|').map((part) => part?.trim());
+    if (!['34', '56'].includes(stage) || !term || !meaning) {
+      throw new Error(`bad elementary line: ${line}`);
+    }
+    const key = term.toLowerCase();
+    if (seen.has(key) || pictureTerms.has(key)) continue;
+    seen.add(key);
+    rows.push({ stage, term, meaning });
+  }
+  const items = rows.map(({ stage, term, meaning }, position) => {
+    const level = stage === '34' ? '초등 3-4학년' : '초등 5-6학년';
+    return {
+      id: `sprache-en-elem-${slug(term)}`,
+      type: 'word',
+      language: 'en',
+      term,
+      meaning,
+      accepted_answers: acceptedAnswers(meaning),
+      group: '초등 필수 영단어',
+      tags: ['초등', level],
+      level,
+      priority: 10 - Math.floor((position * 10) / rows.length),
+    };
+  });
+  return {
+    schemaVersion: 1,
+    id: 'sprache-en-elementary-core-2026-12',
+    title: '초등 필수 영단어',
+    description: `초등 3~6학년 교과 수준의 영단어 ${items.length}개입니다. 3·4학년과 5·6학년 두 단계로 나뉘며, 그림 단어 팩과 겹치는 단어는 뺐습니다.`,
+    language: 'en',
+    version: '1.0.0',
+    revision: 1,
+    publishedAt,
+    license: 'CC0-1.0',
+    attribution: 'Sprache 프로젝트 작성 (초등 3~6학년 교과 수준 어휘)',
+    items,
+  };
+}
+
 async function writeOrCheck(path, content) {
   if (check) {
     const current = await readFile(path, 'utf8').catch(() => '');
@@ -279,7 +413,12 @@ async function writeOrCheck(path, content) {
   await writeFile(path, content, 'utf8');
 }
 
-const packs = [buildKidsPack(), await buildHighSchoolPack()];
+const kidsPack = buildKidsPack();
+const packs = [
+  kidsPack,
+  await buildElementaryPack(kidsPack),
+  await buildHighSchoolPack(),
+];
 for (const pack of packs) {
   const content = `${JSON.stringify(pack, null, 2)}\n`;
   await writeOrCheck(join(packDir, `${pack.id}.json`), content);

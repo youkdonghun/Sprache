@@ -173,6 +173,11 @@ const _kidGroupOrder = [
   '사람',
   '방향',
   '모양',
+  '장소',
+  '운동과 음악',
+  '시간과 날',
+  elementaryLowerLevel,
+  elementaryUpperLevel,
 ];
 const _teenLevels = ['기초', '중급', '심화'];
 
@@ -206,6 +211,10 @@ _LearnSummary _summarize({
     pictures.putIfAbsent(group, () => item.picture ?? '');
   }
   const teenPictures = {'기초': '🌱', '중급': '🌿', '심화': '🌳'};
+  const kidLevelPictures = {
+    elementaryLowerLevel: '📘',
+    elementaryUpperLevel: '📗',
+  };
   return _LearnSummary(
     poolSize: pool.length,
     learned: learned,
@@ -217,7 +226,10 @@ _LearnSummary _summarize({
           _PathNode(
             label: group,
             picture: mode == LearnerMode.kid
-                ? (pictures[group] ?? '⭐')
+                ? (kidLevelPictures[group] ??
+                      (pictures[group]?.isNotEmpty == true
+                          ? pictures[group]!
+                          : '⭐'))
                 : teenPictures[group]!,
             total: totals[group]!,
             learned: learnedByGroup[group]!,
@@ -229,9 +241,13 @@ _LearnSummary _summarize({
 _LearnSummary _watchSummary(WidgetRef ref, LearnerMode mode) {
   final progress = ref.watch(appControllerProvider.select((s) => s.progress));
   ref.watch(appControllerProvider.select((s) => s.customItems));
+  final grade = ref.watch(
+    familyControllerProvider.select((state) => state.settings.grade),
+  );
   final pool = lessonPoolFor(
     mode,
     ref.read(appControllerProvider.notifier).courseItems,
+    grade: grade,
   );
   return _summarize(
     mode: mode,
@@ -970,6 +986,34 @@ class _FamilySettingsTab extends ConsumerWidget {
             if (name != null) controller.setLearnerName(name);
           },
         ),
+        if (kid)
+          ListTile(
+            key: const Key('family-grade'),
+            leading: const Icon(Icons.school_outlined),
+            title: const Text('학년'),
+            subtitle: Text(
+              '${settings.grade}학년 · ${_gradeDescription(settings.grade)}',
+            ),
+            trailing: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                IconButton(
+                  tooltip: '학년 내리기',
+                  onPressed: settings.grade <= 1
+                      ? null
+                      : () => controller.setGrade(settings.grade - 1),
+                  icon: const Icon(Icons.remove_circle_outline),
+                ),
+                IconButton(
+                  tooltip: '학년 올리기',
+                  onPressed: settings.grade >= 6
+                      ? null
+                      : () => controller.setGrade(settings.grade + 1),
+                  icon: const Icon(Icons.add_circle_outline),
+                ),
+              ],
+            ),
+          ),
         ListTile(
           leading: const Icon(Icons.flag_outlined),
           title: const Text('하루 목표'),
@@ -1081,6 +1125,12 @@ class _FamilySettingsTab extends ConsumerWidget {
       ),
     );
   }
+}
+
+String _gradeDescription(int grade) {
+  if (grade >= 5) return '그림 단어 + 초등 3~6학년 단어';
+  if (grade >= 3) return '그림 단어 + 초등 3·4학년 단어, 철자 쓰기';
+  return '그림 단어만';
 }
 
 /// A simple grown-up check (multiplication) before a child can leave the

@@ -92,11 +92,17 @@ class LessonEngine {
     int? maxNewItems,
   }) {
     final kid = mode == LearnerMode.kid;
-    final usable = kid
-        ? pool.where((item) => item.hasPicture).toList(growable: false)
-        : pool
-              .where((item) => item.kind == LearningItemKind.word)
-              .toList(growable: false);
+    // Kids learn picture words and, from grade 3, reading words without a
+    // picture (see lessonPoolFor).
+    final usable = pool
+        .where(
+          (item) =>
+              item.kind == LearningItemKind.word || (kid && item.hasPicture),
+        )
+        .toList(growable: false);
+    final pictures = usable
+        .where((item) => item.hasPicture)
+        .toList(growable: false);
     if (usable.length < 2) {
       return const LessonPlan(newItems: [], questions: []);
     }
@@ -158,15 +164,18 @@ class LessonEngine {
     final optionCount = kid ? optionCountForSkill(skill) : 4;
     final questions = [
       for (final item in ordered)
-        _question(
+        _questionFor(
           item: item,
           type: _typeFor(
             kid: kid,
+            item: item,
             isNew: newItems.contains(item),
             skill: skill,
             random: random,
+            canUsePictures: pictures.length >= 2,
           ),
-          pool: usable,
+          usable: usable,
+          pictures: pictures,
           optionCount: optionCount,
           random: random,
         ),
@@ -180,12 +189,13 @@ class LessonEngine {
     ) {
       final item = newItems[index % newItems.length];
       questions.add(
-        _question(
+        _questionFor(
           item: item,
-          type: kid
+          type: kid && item.hasPicture && pictures.length >= 2
               ? LessonQuestionType.wordToPicture
               : LessonQuestionType.meaningToWord,
-          pool: usable,
+          usable: usable,
+          pictures: pictures,
           optionCount: optionCount,
           random: random,
         ),
@@ -204,13 +214,33 @@ class LessonEngine {
   static double updatedSkill(double skill, {required bool correct}) =>
       (skill * 0.85 + (correct ? 0.15 : 0)).clamp(0.0, 1.0);
 
+  LessonQuestion _questionFor({
+    required LearningItem item,
+    required LessonQuestionType type,
+    required List<LearningItem> usable,
+    required List<LearningItem> pictures,
+    required int optionCount,
+    required Random random,
+  }) => _question(
+    item: item,
+    type: type,
+    // Picture choices must all have pictures.
+    pool: type.usesPictures || type == LessonQuestionType.pictureToWord
+        ? pictures
+        : usable,
+    optionCount: optionCount,
+    random: random,
+  );
+
   LessonQuestionType _typeFor({
     required bool kid,
+    required LearningItem item,
     required bool isNew,
     required double skill,
     required Random random,
+    required bool canUsePictures,
   }) {
-    if (kid) {
+    if (kid && item.hasPicture && canUsePictures) {
       if (isNew) return LessonQuestionType.listenPickPicture;
       const kidTypes = [
         LessonQuestionType.listenPickPicture,
@@ -218,6 +248,20 @@ class LessonEngine {
         LessonQuestionType.pictureToWord,
       ];
       return kidTypes[random.nextInt(kidTypes.length)];
+    }
+    if (kid) {
+      // Reading words: meaning first, spelling only for short words once
+      // the child is answering confidently.
+      if (isNew) return LessonQuestionType.wordToMeaning;
+      final spellable =
+          skill >= 0.85 && item.text.length <= 8 && !item.text.contains(' ');
+      final kidTextTypes = [
+        LessonQuestionType.wordToMeaning,
+        LessonQuestionType.listenToMeaning,
+        LessonQuestionType.meaningToWord,
+        if (spellable) LessonQuestionType.typeWord,
+      ];
+      return kidTextTypes[random.nextInt(kidTextTypes.length)];
     }
     if (isNew) return LessonQuestionType.wordToMeaning;
     final teenTypes = [
