@@ -22,11 +22,19 @@ class ConfettiBurst extends StatefulWidget {
 
 class _ConfettiBurstState extends State<ConfettiBurst>
     with SingleTickerProviderStateMixin {
-  late final AnimationController _controller = AnimationController(
-    vsync: this,
-    duration: widget.duration,
-  )..forward();
-  late final List<_Piece> _pieces = _generate();
+  // Created eagerly: a lazy controller would first be built in dispose()
+  // when reduced motion skipped painting, and creating a ticker on a
+  // deactivated element throws.
+  late final AnimationController _controller;
+  late final List<_Piece> _pieces;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(vsync: this, duration: widget.duration)
+      ..forward();
+    _pieces = _generate();
+  }
 
   List<_Piece> _generate() {
     final random = Random(widget.seed);
